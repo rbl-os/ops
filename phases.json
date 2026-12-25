@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8076,
+  "pending": 8097,
   "completed": 30,
   "phases": [
     {
@@ -129869,6 +129869,342 @@
       ],
       "depends_on": [
         "rbos-8109"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8111",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-acpi-srat-numa-affinity",
+      "title": "ACPI SRAT Parse & Local/Remote NUMA Affinity Map",
+      "goal": "ACPI SRAT Parse & Local/Remote NUMA Affinity Map",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-srat-numa-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-8110"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8112",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mce-injection-recovery",
+      "title": "Machine Check Exception Injection, Logging & Recovery Path",
+      "goal": "Machine Check Exception Injection, Logging & Recovery Path",
+      "accept": [
+        "ops-core/verify.sh x86-mce-injection-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-8111"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8113",
+      "tier": 2,
+      "layer": 2,
+      "component": "pci-aer-error-recovery",
+      "title": "PCI Express AER Error Detection & Slot Recovery",
+      "goal": "PCI Express AER Error Detection & Slot Recovery",
+      "accept": [
+        "ops-core/verify.sh pci-aer-error-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-8112"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8114",
+      "tier": 2,
+      "layer": 3,
+      "component": "ahci-sata-link-power",
+      "title": "AHCI SATA Link Power Management & Hotplug Handling",
+      "goal": "AHCI SATA Link Power Management & Hotplug Handling",
+      "accept": [
+        "ops-core/verify.sh ahci-sata-link-power exits 0"
+      ],
+      "depends_on": [
+        "rbos-8113"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8115",
+      "tier": 2,
+      "layer": 3,
+      "component": "nvme-admin-identify-controller",
+      "title": "NVMe Admin Queue Identify Controller & Namespace Enumeration",
+      "goal": "NVMe Admin Queue Identify Controller & Namespace Enumeration",
+      "accept": [
+        "ops-core/verify.sh nvme-admin-identify-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-8114"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8116",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-net-multiqueue-rx",
+      "title": "VirtIO Net Multi-Queue RX Steering & Interrupt Coalescing",
+      "goal": "VirtIO Net Multi-Queue RX Steering & Interrupt Coalescing",
+      "accept": [
+        "ops-core/verify.sh virtio-net-multiqueue-rx exits 0"
+      ],
+      "depends_on": [
+        "rbos-8115"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8117",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dcache-dentry-revalidate",
+      "title": "VFS Dentry Cache Revalidation & Shrink Under Memory Pressure",
+      "goal": "VFS Dentry Cache Revalidation & Shrink Under Memory Pressure",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-dentry-revalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-8116"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8118",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-overlayfs-metacopy",
+      "title": "OverlayFS Metadata Copy-Up & Whiteout Semantics",
+      "goal": "OverlayFS Metadata Copy-Up & Whiteout Semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-overlayfs-metacopy exits 0"
+      ],
+      "depends_on": [
+        "rbos-8117"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8119",
+      "tier": 1,
+      "layer": 5,
+      "component": "elf-dynamic-linker-reloc",
+      "title": "Userland ELF Dynamic Linker Relocation & Shared Library Loading",
+      "goal": "Userland ELF Dynamic Linker Relocation & Shared Library Loading",
+      "accept": [
+        "ops-core/verify.sh elf-dynamic-linker-reloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-8118"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8120",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-tcg-icount-dlog",
+      "title": "QEMU TCG ICount Deterministic Replay Logging",
+      "goal": "QEMU TCG ICount Deterministic Replay Logging",
+      "accept": [
+        "ops-core/verify.sh qemu-tcg-icount-dlog exits 0"
+      ],
+      "depends_on": [
+        "rbos-8119"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8121",
+      "tier": 2,
+      "layer": 1,
+      "component": "boot-efi-memory-map-coalesce",
+      "title": "UEFI Memory Map Coalescing and Reserved-Region Handoff",
+      "goal": "UEFI Memory Map Coalescing and Reserved-Region Handoff",
+      "accept": [
+        "ops-core/verify.sh boot-efi-memory-map-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-8120"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8122",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-percpu-tlb-shootdown-coalesce",
+      "title": "Batched Per-CPU TLB Shootdown with Generation Coalescing",
+      "goal": "Batched Per-CPU TLB Shootdown with Generation Coalescing",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-percpu-tlb-shootdown-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-8121"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8123",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-ahci-ncq-command-abort",
+      "title": "AHCI NCQ Command Abort and Slot Recovery",
+      "goal": "AHCI NCQ Command Abort and Slot Recovery",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-ncq-command-abort exits 0"
+      ],
+      "depends_on": [
+        "rbos-8122"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8124",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext2-block-bitmap-coalesce",
+      "title": "Ext2 Contiguous Block Allocation and Bitmap Coalescing",
+      "goal": "Ext2 Contiguous Block Allocation and Bitmap Coalescing",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-block-bitmap-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-8123"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8125",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-coreutils-statfs-fs-info",
+      "title": "Statfs and Filesystem Information Reporting",
+      "goal": "Statfs and Filesystem Information Reporting",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-statfs-fs-info exits 0"
+      ],
+      "depends_on": [
+        "rbos-8124"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8126",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-net-checksum-smoke",
+      "title": "QEMU RBOS VirtIO Net RX Checksum Smoke Test",
+      "goal": "QEMU RBOS VirtIO Net RX Checksum Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-net-checksum-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8125"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8127",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-ext2-alloc-fragmentation-smoke",
+      "title": "QEMU RBOS Ext2 Allocation Fragmentation Smoke Test",
+      "goal": "QEMU RBOS Ext2 Allocation Fragmentation Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ext2-alloc-fragmentation-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8126"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8128",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-pcid-tlb-tagging",
+      "title": "x86 VMM: PCID-Gated TLB Tagging & Targeted Range Invalidation",
+      "goal": "x86 VMM: PCID-Gated TLB Tagging & Targeted Range Invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pcid-tlb-tagging exits 0"
+      ],
+      "depends_on": [
+        "rbos-8127"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8129",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-balloon-page-hinting",
+      "title": "VirtIO Balloon: Page Hinting, Inflate/Deflate Queue & Free-Page Reporting",
+      "goal": "VirtIO Balloon: Page Hinting, Inflate/Deflate Queue & Free-Page Reporting",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-balloon-page-hinting exits 0"
+      ],
+      "depends_on": [
+        "rbos-8128"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8130",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-file-lock-lease-break",
+      "title": "VFS: POSIX Byte-Range Locks & Lease Break Notification",
+      "goal": "VFS: POSIX Byte-Range Locks & Lease Break Notification",
+      "accept": [
+        "ops-core/verify.sh vfs-file-lock-lease-break exits 0"
+      ],
+      "depends_on": [
+        "rbos-8129"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8131",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-procfs-self-status",
+      "title": "Userland: /proc/self Status, Statm & Fdinfo Introspection Tools",
+      "goal": "Userland: /proc/self Status, Statm & Fdinfo Introspection Tools",
+      "accept": [
+        "ops-core/verify.sh userland-procfs-self-status exits 0"
+      ],
+      "depends_on": [
+        "rbos-8130"
       ],
       "status": "pending",
       "timeout_min": 120
