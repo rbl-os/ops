@@ -304,9 +304,10 @@ ${eff_msg}"
         fi
 
         if [ "$quota_aborted" -eq 1 ] || tail -c "+$((pre + 1))" "$logfile" 2>/dev/null | grep -qiE             '(Free usage limit reached|free usage limit|balance is empty|insufficient quota|quota exceeded|429 Too Many Requests|rate limit exceeded)'; then
-            quota_seen=1
-            log "quota/rate limit hit on $m; trying next fallback model on this VM..."
-            continue
+            QUOTA_HIT=1
+            [ -z "$pfile" ] || rm -f "$pfile"
+            log "quota/rate limit hit on $m; terminating turn immediately to checkpoint WIP and respawn on a fresh VM (skipping model fallback)."
+            return 1
         fi
 
         if [ "$stalled" -eq 0 ] && [ "$code" -eq 0 ] && { [ "$growth" -ge "$min_output" ] || [ "${RBOPS_ALLOW_CLEAN_RESUME:-0}" = "1" ]; }; then
