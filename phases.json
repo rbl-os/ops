@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7811,
+  "pending": 7833,
   "completed": 30,
   "phases": [
     {
@@ -125575,6 +125575,358 @@
       ],
       "depends_on": [
         "rbos-7841"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7843",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-microcode-revision-sysfs",
+      "title": "x86 CPU microcode revision discovery and sysfs update interface",
+      "goal": "x86 CPU microcode revision discovery and sysfs update interface",
+      "accept": [
+        "ops-core/verify.sh x86-microcode-revision-sysfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-7842"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7844",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-zswap-multi-compressor-pool",
+      "title": "Per-pool zswap multi-compressor selection and fallback",
+      "goal": "Per-pool zswap multi-compressor selection and fallback",
+      "accept": [
+        "ops-core/verify.sh mm-zswap-multi-compressor-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-7843"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7845",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-cgroup-psi-stall-trigger",
+      "title": "cgroup v2 PSI threshold triggers with eventfd notification",
+      "goal": "cgroup v2 PSI threshold triggers with eventfd notification",
+      "accept": [
+        "ops-core/verify.sh kernel-cgroup-psi-stall-trigger exits 0"
+      ],
+      "depends_on": [
+        "rbos-7844"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7846",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-thunderbolt-retimer-route",
+      "title": "Thunderbolt and USB4 router retimer route discovery",
+      "goal": "Thunderbolt and USB4 router retimer route discovery",
+      "accept": [
+        "ops-core/verify.sh driver-thunderbolt-retimer-route exits 0"
+      ],
+      "depends_on": [
+        "rbos-7845"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7847",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-rtl8125-rx-ring",
+      "title": "RTL8125 2.5GbE receive descriptor ring and interrupt moderation",
+      "goal": "RTL8125 2.5GbE receive descriptor ring and interrupt moderation",
+      "accept": [
+        "ops-core/verify.sh driver-rtl8125-rx-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-7846"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7848",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-jfs-writable-dtree-allocation",
+      "title": "JFS writable dtree allocation and journal replay",
+      "goal": "JFS writable dtree allocation and journal replay",
+      "accept": [
+        "ops-core/verify.sh fs-jfs-writable-dtree-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-7847"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7849",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-move-mount-detached-subtree",
+      "title": "VFS move_mount for detached mount subtrees",
+      "goal": "VFS move_mount for detached mount subtrees",
+      "accept": [
+        "ops-core/verify.sh vfs-move-mount-detached-subtree exits 0"
+      ],
+      "depends_on": [
+        "rbos-7848"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7850",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-smack-policy-loader",
+      "title": "rbos SMACK policy loader and atomic rule reload",
+      "goal": "rbos SMACK policy loader and atomic rule reload",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-smack-policy-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-7849"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7851",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-swapfile-zram-setup",
+      "title": "rbos swapfile and zram provisioning tool",
+      "goal": "rbos swapfile and zram provisioning tool",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-swapfile-zram-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-7850"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7852",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-psi-zram-pressure-smoke",
+      "title": "QEMU smoke test for cgroup PSI triggers under zram swap pressure",
+      "goal": "QEMU smoke test for cgroup PSI triggers under zram swap pressure",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-psi-zram-pressure-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7851"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7853",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-64-pks-pkey-mprotect",
+      "title": "x86 PKS Protection Keys for User Pages",
+      "goal": "x86 PKS Protection Keys for User Pages",
+      "accept": [
+        "ops-core/verify.sh x86-64-pks-pkey-mprotect exits 0"
+      ],
+      "depends_on": [
+        "rbos-7852"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7854",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-64-amx-tile-context",
+      "title": "x86 AMX Tile State Context Switching",
+      "goal": "x86 AMX Tile State Context Switching",
+      "accept": [
+        "ops-core/verify.sh x86-64-amx-tile-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-7853"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7855",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-deferred-reclaim",
+      "title": "Deferred Page-Table Reclaim Under RCU",
+      "goal": "Deferred Page-Table Reclaim Under RCU",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-deferred-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-7854"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7856",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-msi-vector-affinity",
+      "title": "MSI/MSI-X Vector Affinity and Migration",
+      "goal": "MSI/MSI-X Vector Affinity and Migration",
+      "accept": [
+        "ops-core/verify.sh kernel-msi-vector-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-7855"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7857",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-bpf-ringbuf-reserve",
+      "title": "BPF Ring Buffer Reservation and Commit",
+      "goal": "BPF Ring Buffer Reservation and Commit",
+      "accept": [
+        "ops-core/verify.sh kernel-bpf-ringbuf-reserve exits 0"
+      ],
+      "depends_on": [
+        "rbos-7856"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7858",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-fence-export",
+      "title": "VirtIO-GPU Fence Export and Syncobj",
+      "goal": "VirtIO-GPU Fence Export and Syncobj",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-fence-export exits 0"
+      ],
+      "depends_on": [
+        "rbos-7857"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7859",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fhandle-reconnect-path",
+      "title": "VFS File-Handle Reconnect and Stale Handle Recovery",
+      "goal": "VFS File-Handle Reconnect and Stale Handle Recovery",
+      "accept": [
+        "ops-core/verify.sh vfs-fhandle-reconnect-path exits 0"
+      ],
+      "depends_on": [
+        "rbos-7858"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7860",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-erofs-compressed-tail",
+      "title": "EROFS Compressed Tail-Packed Inline Data",
+      "goal": "EROFS Compressed Tail-Packed Inline Data",
+      "accept": [
+        "ops-core/verify.sh fs-erofs-compressed-tail exits 0"
+      ],
+      "depends_on": [
+        "rbos-7859"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7861",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-udev-predictable-net",
+      "title": "rbos Predictable Network Interface Naming",
+      "goal": "rbos Predictable Network Interface Naming",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-udev-predictable-net exits 0"
+      ],
+      "depends_on": [
+        "rbos-7860"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7862",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-swap-table-folio-map",
+      "title": "Swap table folio mapping for lockless swap-entry lookup",
+      "goal": "Swap table folio mapping for lockless swap-entry lookup",
+      "accept": [
+        "ops-core/verify.sh mm-swap-table-folio-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-7861"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7863",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-cleancache-superblock-ops",
+      "title": "VFS cleancache superblock operations and page invalidation",
+      "goal": "VFS cleancache superblock operations and page invalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-cleancache-superblock-ops exits 0"
+      ],
+      "depends_on": [
+        "rbos-7862"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7864",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-cleancache-pr-smoke",
+      "title": "QEMU userland smoke harness for cleancache and SCSI reservations",
+      "goal": "QEMU userland smoke harness for cleancache and SCSI reservations",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-cleancache-pr-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7863"
       ],
       "status": "pending",
       "timeout_min": 120
