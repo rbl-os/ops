@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7934,
+  "pending": 7957,
   "completed": 30,
   "phases": [
     {
@@ -127543,6 +127543,374 @@
       ],
       "depends_on": [
         "rbos-7964"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7966",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-serialize-msr-ipi-fence",
+      "title": "x86 SERIALIZE instruction and MSR/IPI serialization fence",
+      "goal": "x86 SERIALIZE instruction and MSR/IPI serialization fence",
+      "accept": [
+        "ops-core/verify.sh x86-arch-serialize-msr-ipi-fence exits 0"
+      ],
+      "depends_on": [
+        "rbos-7965"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7967",
+      "tier": 1,
+      "layer": 2,
+      "component": "sim-mm-dirty-page-writeback",
+      "title": "Tier 1 simulator dirty page tracking and writeback",
+      "goal": "Tier 1 simulator dirty page tracking and writeback",
+      "accept": [
+        "ops-core/verify.sh sim-mm-dirty-page-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-7966"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7968",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-dirty-page-ratelimit-throttle",
+      "title": "Global dirty page ratelimiting and balance_dirty_pages throttle",
+      "goal": "Global dirty page ratelimiting and balance_dirty_pages throttle",
+      "accept": [
+        "ops-core/verify.sh mm-dirty-page-ratelimit-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-7967"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7969",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-idle-injection-throttle",
+      "title": "Scheduler idle injection for thermal and power throttling",
+      "goal": "Scheduler idle injection for thermal and power throttling",
+      "accept": [
+        "ops-core/verify.sh sched-idle-injection-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-7968"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7970",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-venus-context-create",
+      "title": "VirtIO-GPU Venus context creation and capset negotiation",
+      "goal": "VirtIO-GPU Venus context creation and capset negotiation",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-venus-context-create exits 0"
+      ],
+      "depends_on": [
+        "rbos-7969"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7971",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-ana-multipath-state",
+      "title": "NVMe ANA multipath state tracking and path selection",
+      "goal": "NVMe ANA multipath state tracking and path selection",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-ana-multipath-state exits 0"
+      ],
+      "depends_on": [
+        "rbos-7970"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7972",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-splice-page-cache-steal",
+      "title": "VFS splice zero-copy page-cache steal and pipe transfer",
+      "goal": "VFS splice zero-copy page-cache steal and pipe transfer",
+      "accept": [
+        "ops-core/verify.sh vfs-splice-page-cache-steal exits 0"
+      ],
+      "depends_on": [
+        "rbos-7971"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7973",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-sd-notify-watchdog",
+      "title": "Userland sd_notify readiness and watchdog protocol",
+      "goal": "Userland sd_notify readiness and watchdog protocol",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-sd-notify-watchdog exits 0"
+      ],
+      "depends_on": [
+        "rbos-7972"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7974",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-gpu-venus-context-smoke",
+      "title": "QEMU smoke test for VirtIO-GPU Venus context lifecycle",
+      "goal": "QEMU smoke test for VirtIO-GPU Venus context lifecycle",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-gpu-venus-context-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7973"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7975",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-dirty-writeback-reclaim-smoke",
+      "title": "QEMU smoke test for dirty writeback throttling and reclaim",
+      "goal": "QEMU smoke test for dirty writeback throttling and reclaim",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-dirty-writeback-reclaim-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7974"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7976",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-cet-ibt",
+      "title": "x86 CET indirect branch tracking enablement",
+      "goal": "x86 CET indirect branch tracking enablement",
+      "accept": [
+        "ops-core/verify.sh x86-arch-cet-ibt exits 0"
+      ],
+      "depends_on": [
+        "rbos-7975"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7977",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-memory-hotplug",
+      "title": "x86 memory hotplug add/remove lifecycle",
+      "goal": "x86 memory hotplug add/remove lifecycle",
+      "accept": [
+        "ops-core/verify.sh x86-mm-memory-hotplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-7976"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7978",
+      "tier": 1,
+      "layer": 3,
+      "component": "ipc-eventfd-signal-pipe",
+      "title": "eventfd semaphore and signal mode semantics",
+      "goal": "eventfd semaphore and signal mode semantics",
+      "accept": [
+        "ops-core/verify.sh ipc-eventfd-signal-pipe exits 0"
+      ],
+      "depends_on": [
+        "rbos-7977"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7979",
+      "tier": 1,
+      "layer": 3,
+      "component": "ipc-inotify-watch-queue",
+      "title": "inotify watch descriptors and event coalescing",
+      "goal": "inotify watch descriptors and event coalescing",
+      "accept": [
+        "ops-core/verify.sh ipc-inotify-watch-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-7978"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7980",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-vfio-pci-user",
+      "title": "VFIO PCI user-space device passthrough",
+      "goal": "VFIO PCI user-space device passthrough",
+      "accept": [
+        "ops-core/verify.sh driver-vfio-pci-user exits 0"
+      ],
+      "depends_on": [
+        "rbos-7979"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7981",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-erofs-read",
+      "title": "EROFS read-only filesystem mount and lookup",
+      "goal": "EROFS read-only filesystem mount and lookup",
+      "accept": [
+        "ops-core/verify.sh fs-erofs-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-7980"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7982",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-lease-fcntl-lock",
+      "title": "VFS POSIX record locks and file leases",
+      "goal": "VFS POSIX record locks and file leases",
+      "accept": [
+        "ops-core/verify.sh vfs-lease-fcntl-lock exits 0"
+      ],
+      "depends_on": [
+        "rbos-7981"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7983",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-openat2-mount-api",
+      "title": "openat2 RESOLVE_BENEATH and RESOLVE_IN_ROOT",
+      "goal": "openat2 RESOLVE_BENEATH and RESOLVE_IN_ROOT",
+      "accept": [
+        "ops-core/verify.sh vfs-openat2-mount-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-7982"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7984",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-sudo-setuid",
+      "title": "Redblue setuid privilege elevation utility",
+      "goal": "Redblue setuid privilege elevation utility",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-sudo-setuid exits 0"
+      ],
+      "depends_on": [
+        "rbos-7983"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7985",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-cet-ibt-smoke",
+      "title": "QEMU CET IBT boot and fault smoke test",
+      "goal": "QEMU CET IBT boot and fault smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-cet-ibt-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7984"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7986",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-gpu-syncobj-fence",
+      "title": "Virtio-GPU sync object and fence completion",
+      "goal": "Virtio-GPU sync object and fence completion",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-syncobj-fence exits 0"
+      ],
+      "depends_on": [
+        "rbos-7985"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7987",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext4-extent-unwritten-io",
+      "title": "Ext4 unwritten extent read and write conversion",
+      "goal": "Ext4 unwritten extent read and write conversion",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-extent-unwritten-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-7986"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7988",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-gpu-syncobj-smoke",
+      "title": "QEMU smoke test for virtio-gpu syncobj fences",
+      "goal": "QEMU smoke test for virtio-gpu syncobj fences",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-gpu-syncobj-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7987"
       ],
       "status": "pending",
       "timeout_min": 120
