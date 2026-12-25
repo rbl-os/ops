@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8528,
+  "pending": 8552,
   "completed": 30,
   "phases": [
     {
@@ -137101,6 +137101,390 @@
       ],
       "depends_on": [
         "rbos-8561"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8563",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-acpi-rsdp-checksum-validation",
+      "title": "Validate ACPI RSDP checksums and select XSDT or RSDT",
+      "goal": "Validate ACPI RSDP checksums and select XSDT or RSDT",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-rsdp-checksum-validation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8562"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8564",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-syscall-lstar-canonical-check",
+      "title": "Configure SYSCALL/SYSRET and validate canonical return targets",
+      "goal": "Configure SYSCALL/SYSRET and validate canonical return targets",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-lstar-canonical-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-8563"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8565",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-timer-wheel-cascade-rearm",
+      "title": "Cascade expired timer-wheel entries and rearm from callbacks",
+      "goal": "Cascade expired timer-wheel entries and rearm from callbacks",
+      "accept": [
+        "ops-core/verify.sh kernel-timer-wheel-cascade-rearm exits 0"
+      ],
+      "depends_on": [
+        "rbos-8564"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8566",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-msix-pending-bit-drain",
+      "title": "Mask MSI-X vectors and drain pending bits safely",
+      "goal": "Mask MSI-X vectors and drain pending bits safely",
+      "accept": [
+        "ops-core/verify.sh pci-msix-pending-bit-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-8565"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8567",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-net-rx-low-water-wakeup",
+      "title": "Refill virtio-net RX buffers at a low-water threshold",
+      "goal": "Refill virtio-net RX buffers at a low-water threshold",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-low-water-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-8566"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8568",
+      "tier": 2,
+      "layer": 4,
+      "component": "nvme-cq-phase-tag-wrap",
+      "title": "Handle NVMe CQ phase-tag wrap and command-ID recycling",
+      "goal": "Handle NVMe CQ phase-tag wrap and command-ID recycling",
+      "accept": [
+        "ops-core/verify.sh nvme-cq-phase-tag-wrap exits 0"
+      ],
+      "depends_on": [
+        "rbos-8567"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8569",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-pagecache-dirty-ratio-clamp",
+      "title": "Clamp page-cache dirty ratio and trigger writeback",
+      "goal": "Clamp page-cache dirty ratio and trigger writeback",
+      "accept": [
+        "ops-core/verify.sh vfs-pagecache-dirty-ratio-clamp exits 0"
+      ],
+      "depends_on": [
+        "rbos-8568"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8570",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-htree-collision-leaf-split",
+      "title": "Split ext2 htree leaves on hash collisions",
+      "goal": "Split ext2 htree leaves on hash collisions",
+      "accept": [
+        "ops-core/verify.sh ext2-htree-collision-leaf-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-8569"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8571",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dynamic-loader-symbol-version",
+      "title": "Resolve versioned ELF symbols and honor load-order interposition",
+      "goal": "Resolve versioned ELF symbols and honor load-order interposition",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-loader-symbol-version exits 0"
+      ],
+      "depends_on": [
+        "rbos-8570"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8572",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-syscall-ipc-smoke",
+      "title": "QEMU smoke test for syscall entry, IPC, and shutdown",
+      "goal": "QEMU smoke test for syscall entry, IPC, and shutdown",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-syscall-ipc-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8571"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8573",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-percpu-gs-base",
+      "title": "Configure Per-CPU GS Base and Kernel Segment State",
+      "goal": "Configure Per-CPU GS Base and Kernel Segment State",
+      "accept": [
+        "ops-core/verify.sh x86-percpu-gs-base exits 0"
+      ],
+      "depends_on": [
+        "rbos-8572"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8574",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-irq-domain-dispatch",
+      "title": "Hierarchical IRQ Domain Dispatch and Mapping",
+      "goal": "Hierarchical IRQ Domain Dispatch and Mapping",
+      "accept": [
+        "ops-core/verify.sh kernel-irq-domain-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-8573"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8575",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-lockdep-lock-order-check",
+      "title": "Lock Dependency and Ordering Verification",
+      "goal": "Lock Dependency and Ordering Verification",
+      "accept": [
+        "ops-core/verify.sh kernel-lockdep-lock-order-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-8574"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8576",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-msix-masking-table",
+      "title": "PCI MSI-X Vector Masking and Function State",
+      "goal": "PCI MSI-X Vector Masking and Function State",
+      "accept": [
+        "ops-core/verify.sh pci-msix-masking-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-8575"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8577",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-net-rx-buffer-reclaim",
+      "title": "VirtIO-Net RX Buffer Reclaim and Ring Refill",
+      "goal": "VirtIO-Net RX Buffer Reclaim and Ring Refill",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-buffer-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8576"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8578",
+      "tier": 1,
+      "layer": 3,
+      "component": "nvme-admin-queue-pair-create",
+      "title": "NVMe Admin Queue Pair Creation",
+      "goal": "NVMe Admin Queue Pair Creation",
+      "accept": [
+        "ops-core/verify.sh nvme-admin-queue-pair-create exits 0"
+      ],
+      "depends_on": [
+        "rbos-8577"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8579",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-inode-writeback-queue",
+      "title": "VFS Dirty Inode Writeback Queue",
+      "goal": "VFS Dirty Inode Writeback Queue",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-writeback-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8578"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8580",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext2-journal-revoke-block",
+      "title": "Ext2 Journal Revoke Block Replay Handling",
+      "goal": "Ext2 Journal Revoke Block Replay Handling",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-journal-revoke-block exits 0"
+      ],
+      "depends_on": [
+        "rbos-8579"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8581",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf-tls-variant-ii",
+      "title": "Userland ELF TLS Variant II Initialization",
+      "goal": "Userland ELF TLS Variant II Initialization",
+      "accept": [
+        "ops-core/verify.sh userland-elf-tls-variant-ii exits 0"
+      ],
+      "depends_on": [
+        "rbos-8580"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8582",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-rootfs-smoke",
+      "title": "QEMU NVMe Root Filesystem Boot Smoke",
+      "goal": "QEMU NVMe Root Filesystem Boot Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-rootfs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8581"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8583",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-runqueue-pick-next",
+      "title": "Runqueue pick-next selection with priority ordering",
+      "goal": "Runqueue pick-next selection with priority ordering",
+      "accept": [
+        "ops-core/verify.sh kernel-runqueue-pick-next exits 0"
+      ],
+      "depends_on": [
+        "rbos-8582"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8584",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-openat-path-resolve-dcache",
+      "title": "Openat path resolution through the dentry cache",
+      "goal": "Openat path resolution through the dentry cache",
+      "accept": [
+        "ops-core/verify.sh vfs-openat-path-resolve-dcache exits 0"
+      ],
+      "depends_on": [
+        "rbos-8583"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8585",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-pid1-execve-reap",
+      "title": "Init process execve bootstrap and orphan reaping",
+      "goal": "Init process execve bootstrap and orphan reaping",
+      "accept": [
+        "ops-core/verify.sh userland-pid1-execve-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-8584"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8586",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-context-switch-smoke",
+      "title": "QEMU context switch and scheduler smoke test",
+      "goal": "QEMU context switch and scheduler smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-context-switch-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8585"
       ],
       "status": "pending",
       "timeout_min": 120
