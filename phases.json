@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7863,
+  "pending": 7885,
   "completed": 30,
   "phases": [
     {
@@ -126407,6 +126407,358 @@
       ],
       "depends_on": [
         "rbos-7893"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7895",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-fsgsbase-swapgs-context",
+      "title": "Enable FSGSBASE and save/restore user GS base across context switches",
+      "goal": "Enable FSGSBASE and save/restore user GS base across context switches",
+      "accept": [
+        "ops-core/verify.sh x86-fsgsbase-swapgs-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-7894"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7896",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-owner-vma-rmap-walk",
+      "title": "Track page owners and walk VMA reverse mappings for reclaim and unmap",
+      "goal": "Track page owners and walk VMA reverse mappings for reclaim and unmap",
+      "accept": [
+        "ops-core/verify.sh mm-page-owner-vma-rmap-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-7895"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7897",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-table-free-batch-tlb",
+      "title": "Batch page-table teardown with deferred TLB flush",
+      "goal": "Batch page-table teardown with deferred TLB flush",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-free-batch-tlb exits 0"
+      ],
+      "depends_on": [
+        "rbos-7896"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7898",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-cfs-lag-tracking",
+      "title": "Fair-scheduler per-entity vlag and vruntime lag tracking",
+      "goal": "Fair-scheduler per-entity vlag and vruntime lag tracking",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-cfs-lag-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-7897"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7899",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-seccomp-tsync-flag",
+      "title": "Add SECCOMP_FILTER_FLAG_TSYNC filter synchronization across threads",
+      "goal": "Add SECCOMP_FILTER_FLAG_TSYNC filter synchronization across threads",
+      "accept": [
+        "ops-core/verify.sh kernel-seccomp-tsync-flag exits 0"
+      ],
+      "depends_on": [
+        "rbos-7898"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7900",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-sgl-descriptor-list",
+      "title": "NVMe scatter-gather list descriptor chain encoding",
+      "goal": "NVMe scatter-gather list descriptor chain encoding",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-sgl-descriptor-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-7899"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7901",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-e1000e-msix-rx-interrupt",
+      "title": "e1000e MSI-X receive queue interrupt handling",
+      "goal": "e1000e MSI-X receive queue interrupt handling",
+      "accept": [
+        "ops-core/verify.sh driver-e1000e-msix-rx-interrupt exits 0"
+      ],
+      "depends_on": [
+        "rbos-7900"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7902",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-iomap-extent-sharing",
+      "title": "Share file extent mappings through the VFS iomap interface",
+      "goal": "Share file extent mappings through the VFS iomap interface",
+      "accept": [
+        "ops-core/verify.sh vfs-iomap-extent-sharing exits 0"
+      ],
+      "depends_on": [
+        "rbos-7901"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7903",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-initramfs-cpio-unpack",
+      "title": "Userland initramfs cpio archive unpacker",
+      "goal": "Userland initramfs cpio archive unpacker",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-initramfs-cpio-unpack exits 0"
+      ],
+      "depends_on": [
+        "rbos-7902"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7904",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-tcg-icount-smp-smoke",
+      "title": "QEMU TCG icount SMP boot smoke test",
+      "goal": "QEMU TCG icount SMP boot smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-tcg-icount-smp-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7903"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7905",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-kernel-virtual-page-mapper",
+      "title": "Kernel virtual page mapper with permission and TLB management",
+      "goal": "Kernel virtual page mapper with permission and TLB management",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-virtual-page-mapper exits 0"
+      ],
+      "depends_on": [
+        "rbos-7904"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7906",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-slab-heap-allocator",
+      "title": "Kernel slab allocator for fixed-size and large objects",
+      "goal": "Kernel slab allocator for fixed-size and large objects",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-heap-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-7905"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7907",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-16550-uart-irq-ring",
+      "title": "Interrupt-driven 16550 UART driver with RX and TX ring buffers",
+      "goal": "Interrupt-driven 16550 UART driver with RX and TX ring buffers",
+      "accept": [
+        "ops-core/verify.sh driver-16550-uart-irq-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-7906"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7908",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-pci-config-space-enumeration",
+      "title": "PCI configuration-space enumeration and BAR resource discovery",
+      "goal": "PCI configuration-space enumeration and BAR resource discovery",
+      "accept": [
+        "ops-core/verify.sh driver-pci-config-space-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-7907"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7909",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-path-dentry-cache",
+      "title": "VFS path resolution with dentry and inode caching",
+      "goal": "VFS path resolution with dentry and inode caching",
+      "accept": [
+        "ops-core/verify.sh vfs-path-dentry-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-7908"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7910",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-ramfs-inode-operations",
+      "title": "In-memory ramfs with directory and file inode operations",
+      "goal": "In-memory ramfs with directory and file inode operations",
+      "accept": [
+        "ops-core/verify.sh vfs-ramfs-inode-operations exits 0"
+      ],
+      "depends_on": [
+        "rbos-7909"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7911",
+      "tier": 1,
+      "layer": 5,
+      "component": "kernel-process-fork-exec-reap",
+      "title": "Process lifecycle with fork, exec, wait, and zombie reaping",
+      "goal": "Process lifecycle with fork, exec, wait, and zombie reaping",
+      "accept": [
+        "ops-core/verify.sh kernel-process-fork-exec-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-7910"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7912",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-boot-init-smoke",
+      "title": "QEMU boot-to-init smoke test with serial markers and clean shutdown",
+      "goal": "QEMU boot-to-init smoke test with serial markers and clean shutdown",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-boot-init-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7911"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7913",
+      "tier": 2,
+      "layer": 1,
+      "component": "mm-page-table-pagewalk-batch",
+      "title": "Batched page-table walk and PTE update helper",
+      "goal": "Batched page-table walk and PTE update helper",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-pagewalk-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-7912"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7914",
+      "tier": 2,
+      "layer": 2,
+      "component": "driver-nvme-sq-cq-reclaim",
+      "title": "NVMe submission and completion queue reclamation",
+      "goal": "NVMe submission and completion queue reclamation",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-sq-cq-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-7913"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7915",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-inode-lease-break-grant",
+      "title": "VFS file lease grant and break handling",
+      "goal": "VFS file lease grant and break handling",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-lease-break-grant exits 0"
+      ],
+      "depends_on": [
+        "rbos-7914"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7916",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-writeback-smoke",
+      "title": "QEMU NVMe dirty writeback and reboot smoke test",
+      "goal": "QEMU NVMe dirty writeback and reboot smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-writeback-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7915"
       ],
       "status": "pending",
       "timeout_min": 120
