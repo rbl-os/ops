@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7708,
+  "pending": 7730,
   "completed": 30,
   "phases": [
     {
@@ -123909,6 +123909,358 @@
       ],
       "depends_on": [
         "rbos-7737"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7739",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-64-early-pic-remap",
+      "title": "Remap legacy 8259 PIC and route spurious IRQs before APIC handoff",
+      "goal": "Remap legacy 8259 PIC and route spurious IRQs before APIC handoff",
+      "accept": [
+        "ops-core/verify.sh x86-64-early-pic-remap exits 0"
+      ],
+      "depends_on": [
+        "rbos-7738"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7740",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-64-trap-frame-ptregs",
+      "title": "Unified x86-64 trap frame with full register capture and return validation",
+      "goal": "Unified x86-64 trap frame with full register capture and return validation",
+      "accept": [
+        "ops-core/verify.sh x86-64-trap-frame-ptregs exits 0"
+      ],
+      "depends_on": [
+        "rbos-7739"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7741",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-buddy-coalesce-order",
+      "title": "Buddy physical allocator with order splitting, coalescing, and free lists",
+      "goal": "Buddy physical allocator with order splitting, coalescing, and free lists",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-coalesce-order exits 0"
+      ],
+      "depends_on": [
+        "rbos-7740"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7742",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vma-split-merge-interval",
+      "title": "Interval-tree VMA split, merge, and permission invariant tracking",
+      "goal": "Interval-tree VMA split, merge, and permission invariant tracking",
+      "accept": [
+        "ops-core/verify.sh mm-vma-split-merge-interval exits 0"
+      ],
+      "depends_on": [
+        "rbos-7741"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7743",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-irq-workqueue-defer",
+      "title": "IRQ-safe deferred workqueue with ordered and unbound worker queues",
+      "goal": "IRQ-safe deferred workqueue with ordered and unbound worker queues",
+      "accept": [
+        "ops-core/verify.sh kernel-irq-workqueue-defer exits 0"
+      ],
+      "depends_on": [
+        "rbos-7742"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7744",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-msix-mask-route",
+      "title": "PCI MSI-X vector masking, per-entry routing, and teardown",
+      "goal": "PCI MSI-X vector masking, per-entry routing, and teardown",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msix-mask-route exits 0"
+      ],
+      "depends_on": [
+        "rbos-7743"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7745",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-pci-modern-notify",
+      "title": "VirtIO-PCI modern capability negotiation, notify, and queue reset",
+      "goal": "VirtIO-PCI modern capability negotiation, notify, and queue reset",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-pci-modern-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-7744"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7746",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-shrink-lru",
+      "title": "VFS dentry cache LRU with shrinker-driven reclaim",
+      "goal": "VFS dentry cache LRU with shrinker-driven reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-shrink-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-7745"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7747",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-malloc-slab-arena",
+      "title": "Userland libc malloc with slab size classes, arenas, and thread cache",
+      "goal": "Userland libc malloc with slab size classes, arenas, and thread cache",
+      "accept": [
+        "ops-core/verify.sh userland-libc-malloc-slab-arena exits 0"
+      ],
+      "depends_on": [
+        "rbos-7746"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7748",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-boot-verification",
+      "title": "Headless QEMU SMP boot verification for the bottom-up subsystem stack",
+      "goal": "Headless QEMU SMP boot verification for the bottom-up subsystem stack",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-boot-verification exits 0"
+      ],
+      "depends_on": [
+        "rbos-7747"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7749",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-64-gdt-tss-rsp0",
+      "title": "Per-CPU GDT/TSS with RSP0 and IST stacks",
+      "goal": "Per-CPU GDT/TSS with RSP0 and IST stacks",
+      "accept": [
+        "ops-core/verify.sh x86-64-gdt-tss-rsp0 exits 0"
+      ],
+      "depends_on": [
+        "rbos-7748"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7750",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-shootdown-ipis",
+      "title": "Remote TLB shootdown via IPI batched invalidation",
+      "goal": "Remote TLB shootdown via IPI batched invalidation",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-shootdown-ipis exits 0"
+      ],
+      "depends_on": [
+        "rbos-7749"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7751",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-hrtimer-wheel-expiry",
+      "title": "High-resolution timer wheel and expiry dispatch",
+      "goal": "High-resolution timer wheel and expiry dispatch",
+      "accept": [
+        "ops-core/verify.sh kernel-hrtimer-wheel-expiry exits 0"
+      ],
+      "depends_on": [
+        "rbos-7750"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7752",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-aer-storm-reset",
+      "title": "PCIe AER storm detection and function reset",
+      "goal": "PCIe AER storm detection and function reset",
+      "accept": [
+        "ops-core/verify.sh driver-pci-aer-storm-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-7751"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7753",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-virtqueue-rx",
+      "title": "Virtio-net RX/TX queues with checksum offload",
+      "goal": "Virtio-net RX/TX queues with checksum offload",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-virtqueue-rx exits 0"
+      ],
+      "depends_on": [
+        "rbos-7752"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7754",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-propagation-slave-master",
+      "title": "Mount propagation master/slave peer groups",
+      "goal": "Mount propagation master/slave peer groups",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-propagation-slave-master exits 0"
+      ],
+      "depends_on": [
+        "rbos-7753"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7755",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-negative-invalidation",
+      "title": "Negative dentry generation and invalidation",
+      "goal": "Negative dentry generation and invalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-negative-invalidation exits 0"
+      ],
+      "depends_on": [
+        "rbos-7754"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7756",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-dynamic-linker-reloc",
+      "title": "Dynamic linker relocation and init-array startup",
+      "goal": "Dynamic linker relocation and init-array startup",
+      "accept": [
+        "ops-core/verify.sh userland-libc-dynamic-linker-reloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-7755"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7757",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-udev-hotplug-manager",
+      "title": "Userspace hotplug device manager and /dev population",
+      "goal": "Userspace hotplug device manager and /dev population",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-udev-hotplug-manager exits 0"
+      ],
+      "depends_on": [
+        "rbos-7756"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7758",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-net-ping-harness",
+      "title": "QEMU virtio-net ping and scrape harness",
+      "goal": "QEMU virtio-net ping and scrape harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-net-ping-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-7757"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7759",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-buddy-pcp-refill-drain",
+      "title": "Per-CPU page-list refill and drain paths",
+      "goal": "Per-CPU page-list refill and drain paths",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-pcp-refill-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-7758"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7760",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-logind-session",
+      "title": "Session and service lifecycle manager",
+      "goal": "Session and service lifecycle manager",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-logind-session exits 0"
+      ],
+      "depends_on": [
+        "rbos-7759"
       ],
       "status": "pending",
       "timeout_min": 120
