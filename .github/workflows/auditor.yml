@@ -59,8 +59,9 @@ jobs:
           git config user.email "rbops-bot@users.noreply.github.com"
           ADDED_COUNT=0
           for attempt in 1 2 3 4 5; do
-            git checkout -- phases.json || true
-            git pull --rebase origin main || true
+            git rebase --abort 2>/dev/null || true
+            git fetch origin main || true
+            git reset --hard origin/main || true
             ADDED_COUNT=$(python3 - <<'PY'
           import json, os, subprocess
           from pathlib import Path
