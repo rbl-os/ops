@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7999,
+  "pending": 8022,
   "completed": 30,
   "phases": [
     {
@@ -128565,6 +128565,374 @@
       ],
       "depends_on": [
         "rbos-8028"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8030",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-arch-smap-supervisor-access-guard",
+      "title": "x86-64 SMAP supervisor access guard",
+      "goal": "x86-64 SMAP supervisor access guard",
+      "accept": [
+        "ops-core/verify.sh x86-arch-smap-supervisor-access-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-8029"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8031",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-hugetlb-migration-pte",
+      "title": "Hugetlb page migration and PTE remap",
+      "goal": "Hugetlb page migration and PTE remap",
+      "accept": [
+        "ops-core/verify.sh x86-mm-hugetlb-migration-pte exits 0"
+      ],
+      "depends_on": [
+        "rbos-8030"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8032",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-pci-ats-invalidation-queue",
+      "title": "PCIe ATS invalidation queue handling",
+      "goal": "PCIe ATS invalidation queue handling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-ats-invalidation-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8031"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8033",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-balloon-free-page-reporting",
+      "title": "VirtIO balloon free page reporting",
+      "goal": "VirtIO balloon free page reporting",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-balloon-free-page-reporting exits 0"
+      ],
+      "depends_on": [
+        "rbos-8032"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8034",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-fs-fanotify-permission-event",
+      "title": "Fanotify permission event gate",
+      "goal": "Fanotify permission event gate",
+      "accept": [
+        "ops-core/verify.sh x86-fs-fanotify-permission-event exits 0"
+      ],
+      "depends_on": [
+        "rbos-8033"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8035",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-io-uring-fixed-file-table",
+      "title": "io_uring registered fixed-file table",
+      "goal": "io_uring registered fixed-file table",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-fixed-file-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-8034"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8036",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-polled-queue-affinity",
+      "title": "NVMe polled queue CPU affinity",
+      "goal": "NVMe polled queue CPU affinity",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-polled-queue-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-8035"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8037",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-cgroup-memory-pressure-reclaim",
+      "title": "cgroup v2 memory pressure reclaim",
+      "goal": "cgroup v2 memory pressure reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cgroup-memory-pressure-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8036"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8038",
+      "tier": 2,
+      "layer": 4,
+      "component": "userland-rseq-vdso-getcpu-fastpath",
+      "title": "rseq and vDSO getcpu fast path",
+      "goal": "rseq and vDSO getcpu fast path",
+      "accept": [
+        "ops-core/verify.sh userland-rseq-vdso-getcpu-fastpath exits 0"
+      ],
+      "depends_on": [
+        "rbos-8037"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8039",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-io-uring-fixed-file-smoke",
+      "title": "QEMU boot smoke for io_uring fixed files",
+      "goal": "QEMU boot smoke for io_uring fixed files",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-io-uring-fixed-file-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8038"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8040",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-amx-fp16-tile",
+      "title": "x86-64 AMX-FP16 tile dot-product and XSAVE state",
+      "goal": "x86-64 AMX-FP16 tile dot-product and XSAVE state",
+      "accept": [
+        "ops-core/verify.sh x86-arch-amx-fp16-tile exits 0"
+      ],
+      "depends_on": [
+        "rbos-8039"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8041",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-bpf-token-fd-delegation",
+      "title": "x86-64 BPF token file descriptor delegation",
+      "goal": "x86-64 BPF token file descriptor delegation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-bpf-token-fd-delegation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8040"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8042",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-bpf-arena-shared-memory",
+      "title": "BPF arena map with shared user and kernel mmap",
+      "goal": "BPF arena map with shared user and kernel mmap",
+      "accept": [
+        "ops-core/verify.sh kernel-bpf-arena-shared-memory exits 0"
+      ],
+      "depends_on": [
+        "rbos-8041"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8043",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-io-uring-waitid-op",
+      "title": "io_uring waitid operation over pidfd and process state",
+      "goal": "io_uring waitid operation over pidfd and process state",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-waitid-op exits 0"
+      ],
+      "depends_on": [
+        "rbos-8042"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8044",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-compare-write-atomic",
+      "title": "NVMe compare-and-write atomic command",
+      "goal": "NVMe compare-and-write atomic command",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-compare-write-atomic exits 0"
+      ],
+      "depends_on": [
+        "rbos-8043"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8045",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-atomic-write-boundary",
+      "title": "x86-64 NVMe atomic write boundary discovery",
+      "goal": "x86-64 NVMe atomic write boundary discovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-atomic-write-boundary exits 0"
+      ],
+      "depends_on": [
+        "rbos-8044"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8046",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-bpf-token-syscall",
+      "title": "Userland libc BPF token and arena syscall wrappers",
+      "goal": "Userland libc BPF token and arena syscall wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-bpf-token-syscall exits 0"
+      ],
+      "depends_on": [
+        "rbos-8045"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8047",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-io-uring-waitid",
+      "title": "Userland libc io_uring waitid submission helper",
+      "goal": "Userland libc io_uring waitid submission helper",
+      "accept": [
+        "ops-core/verify.sh userland-libc-io-uring-waitid exits 0"
+      ],
+      "depends_on": [
+        "rbos-8046"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8048",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-rbos-bpftool-arena-inspect",
+      "title": "Redblue bpftool arena map inspect command",
+      "goal": "Redblue bpftool arena map inspect command",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-bpftool-arena-inspect exits 0"
+      ],
+      "depends_on": [
+        "rbos-8047"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8049",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-bpf-arena-token-smoke",
+      "title": "QEMU boot smoke: BPF token to arena map sharing",
+      "goal": "QEMU boot smoke: BPF token to arena map sharing",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-bpf-arena-token-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8048"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8050",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-kaslr-physical-relocation",
+      "title": "Early-boot KASLR with physical relocation",
+      "goal": "Early-boot KASLR with physical relocation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kaslr-physical-relocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8049"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8051",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-sriov-vf-provisioning",
+      "title": "NVMe SR-IOV virtual function provisioning",
+      "goal": "NVMe SR-IOV virtual function provisioning",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-sriov-vf-provisioning exits 0"
+      ],
+      "depends_on": [
+        "rbos-8050"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8052",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-openat2-resolve-smoke",
+      "title": "QEMU smoke test for openat2 resolution",
+      "goal": "QEMU smoke test for openat2 resolution",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-openat2-resolve-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8051"
       ],
       "status": "pending",
       "timeout_min": 120
