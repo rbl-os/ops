@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8097,
+  "pending": 8121,
   "completed": 30,
   "phases": [
     {
@@ -130205,6 +130205,390 @@
       ],
       "depends_on": [
         "rbos-8130"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8132",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-ioapic-vector-allocator",
+      "title": "x86 IOAPIC Per-IRQ Vector Allocator with Affinity and Mask Control",
+      "goal": "x86 IOAPIC Per-IRQ Vector Allocator with Affinity and Mask Control",
+      "accept": [
+        "ops-core/verify.sh x86-ioapic-vector-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-8131"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8133",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-transparent-hugepage-collapse",
+      "title": "Transparent Huge Page Collapse for Anonymous VMAs",
+      "goal": "Transparent Huge Page Collapse for Anonymous VMAs",
+      "accept": [
+        "ops-core/verify.sh mm-transparent-hugepage-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-8132"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8134",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-khugepaged-defrag-daemon",
+      "title": "Background khugepaged Scanner and Compaction Defrag Daemon",
+      "goal": "Background khugepaged Scanner and Compaction Defrag Daemon",
+      "accept": [
+        "ops-core/verify.sh mm-khugepaged-defrag-daemon exits 0"
+      ],
+      "depends_on": [
+        "rbos-8133"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8135",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-deadline-throttle",
+      "title": "SCHED_DEADLINE Bandwidth Throttling and Replenishment Timer",
+      "goal": "SCHED_DEADLINE Bandwidth Throttling and Replenishment Timer",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-deadline-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-8134"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8136",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rx-merge-buffer",
+      "title": "VirtIO-Net RX Mergeable Buffer Chain Assembly",
+      "goal": "VirtIO-Net RX Mergeable Buffer Chain Assembly",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-merge-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-8135"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8137",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-sq-cq-doorbell-batching",
+      "title": "NVMe SQ/CQ Doorbell Batching and Phase-Tag Polling",
+      "goal": "NVMe SQ/CQ Doorbell Batching and Phase-Tag Polling",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-sq-cq-doorbell-batching exits 0"
+      ],
+      "depends_on": [
+        "rbos-8136"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8138",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-tmpfs-swapout-reclaim",
+      "title": "tmpfs Shmem Swap-Out and Page Reclaim Integration",
+      "goal": "tmpfs Shmem Swap-Out and Page Reclaim Integration",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-swapout-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8137"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8139",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-fork-execve",
+      "title": "Userland POSIX fork, execve, and Wait4 Process Lifecycle",
+      "goal": "Userland POSIX fork, execve, and Wait4 Process Lifecycle",
+      "accept": [
+        "ops-core/verify.sh userland-posix-fork-execve exits 0"
+      ],
+      "depends_on": [
+        "rbos-8138"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8140",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-shell-pipeline-job-control",
+      "title": "Userland Shell Pipelines and POSIX Job Control",
+      "goal": "Userland Shell Pipelines and POSIX Job Control",
+      "accept": [
+        "ops-core/verify.sh userland-shell-pipeline-job-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-8139"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8141",
+      "tier": 1,
+      "layer": 1,
+      "component": "qemu-rbos-nvme-boot-smoke",
+      "title": "QEMU NVMe Root Disk Boot and I/O Smoke Harness",
+      "goal": "QEMU NVMe Root Disk Boot and I/O Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8140"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8142",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-hpet-monotonic-clock",
+      "title": "HPET monotonic clocksource and calibration",
+      "goal": "HPET monotonic clocksource and calibration",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-monotonic-clock exits 0"
+      ],
+      "depends_on": [
+        "rbos-8141"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8143",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-msi-msix-vector-dispatch",
+      "title": "MSI/MSI-X vector allocation and dispatch",
+      "goal": "MSI/MSI-X vector allocation and dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-msi-msix-vector-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-8142"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8144",
+      "tier": 2,
+      "layer": 3,
+      "component": "mm-anon-cow-fault",
+      "title": "Anonymous copy-on-write page faults",
+      "goal": "Anonymous copy-on-write page faults",
+      "accept": [
+        "ops-core/verify.sh mm-anon-cow-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-8143"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8145",
+      "tier": 2,
+      "layer": 3,
+      "component": "mm-page-cache-lru-reclaim",
+      "title": "File page-cache LRU reclaim",
+      "goal": "File page-cache LRU reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-page-cache-lru-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8144"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8146",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-ahci-port-dma",
+      "title": "AHCI port command engine and DMA",
+      "goal": "AHCI port command engine and DMA",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-port-dma exits 0"
+      ],
+      "depends_on": [
+        "rbos-8145"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8147",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-e1000-descriptor-rings",
+      "title": "E1000 TX/RX descriptor rings",
+      "goal": "E1000 TX/RX descriptor rings",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-descriptor-rings exits 0"
+      ],
+      "depends_on": [
+        "rbos-8146"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8148",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dcache-path-lookup",
+      "title": "VFS dentry cache and path lookup",
+      "goal": "VFS dentry cache and path lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-path-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-8147"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8149",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-inode-read-write",
+      "title": "Ext2 inode, directory, and block mapping",
+      "goal": "Ext2 inode, directory, and block mapping",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-inode-read-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-8148"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8150",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-signal-delivery",
+      "title": "POSIX signal delivery and return trampoline",
+      "goal": "POSIX signal delivery and return trampoline",
+      "accept": [
+        "ops-core/verify.sh userland-posix-signal-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-8149"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8151",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ext2-rootfs-smoke",
+      "title": "QEMU ext2 rootfs boot smoke test",
+      "goal": "QEMU ext2 rootfs boot smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ext2-rootfs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8150"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8152",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-ist-double-fault-stack",
+      "title": "x86-64 Kernel: Per-CPU IST Stacks and Double-Fault Recovery Path",
+      "goal": "x86-64 Kernel: Per-CPU IST Stacks and Double-Fault Recovery Path",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-ist-double-fault-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-8151"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8153",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-msix-interrupt-coalesce",
+      "title": "NVMe Driver: MSI-X Vector Setup and Interrupt Coalescing",
+      "goal": "NVMe Driver: MSI-X Vector Setup and Interrupt Coalescing",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-msix-interrupt-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-8152"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8154",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-pipe-ring-wakeup",
+      "title": "VFS: Bounded Pipe Ring Buffer with Blocking Wakeup Semantics",
+      "goal": "VFS: Bounded Pipe Ring Buffer with Blocking Wakeup Semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-pipe-ring-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-8153"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8155",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-posix-mmap-shared-file",
+      "title": "Userland libc: Shared File-Backed mmap, msync and munmap",
+      "goal": "Userland libc: Shared File-Backed mmap, msync and munmap",
+      "accept": [
+        "ops-core/verify.sh userland-posix-mmap-shared-file exits 0"
+      ],
+      "depends_on": [
+        "rbos-8154"
       ],
       "status": "pending",
       "timeout_min": 120
