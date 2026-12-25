@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7730,
+  "pending": 7754,
   "completed": 30,
   "phases": [
     {
@@ -124261,6 +124261,390 @@
       ],
       "depends_on": [
         "rbos-7759"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7761",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-64-cet-ibt-kernel-enforcement",
+      "title": "Kernel IBT enforcement and ENDBR validation",
+      "goal": "Kernel IBT enforcement and ENDBR validation",
+      "accept": [
+        "ops-core/verify.sh x86-64-cet-ibt-kernel-enforcement exits 0"
+      ],
+      "depends_on": [
+        "rbos-7760"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7762",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-table-deferred-tlb-flush",
+      "title": "Batched deferred TLB flush with generation epochs",
+      "goal": "Batched deferred TLB flush with generation epochs",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-deferred-tlb-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-7761"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7763",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-rt-mutex-pi-futex-chain",
+      "title": "Priority-inheritance futex chain walk and cleanup",
+      "goal": "Priority-inheritance futex chain walk and cleanup",
+      "accept": [
+        "ops-core/verify.sh kernel-rt-mutex-pi-futex-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-7762"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7764",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-scsi-hotplug-rescan",
+      "title": "Virtio-SCSI hotplug event handling and LUN rescan",
+      "goal": "Virtio-SCSI hotplug event handling and LUN rescan",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-scsi-hotplug-rescan exits 0"
+      ],
+      "depends_on": [
+        "rbos-7763"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7765",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-acpi-sleep-state-enter",
+      "title": "ACPI sleep-state entry and wake-vector restoration",
+      "goal": "ACPI sleep-state entry and wake-vector restoration",
+      "accept": [
+        "ops-core/verify.sh driver-acpi-sleep-state-enter exits 0"
+      ],
+      "depends_on": [
+        "rbos-7764"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7766",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-rename-exchange-rwc",
+      "title": "Atomic rename flags: EXCHANGE, NOREPLACE, and WHITEOUT",
+      "goal": "Atomic rename flags: EXCHANGE, NOREPLACE, and WHITEOUT",
+      "accept": [
+        "ops-core/verify.sh vfs-rename-exchange-rwc exits 0"
+      ],
+      "depends_on": [
+        "rbos-7765"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7767",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-readdir-cursor-seek",
+      "title": "Stable directory cursors for telldir and seekdir",
+      "goal": "Stable directory cursors for telldir and seekdir",
+      "accept": [
+        "ops-core/verify.sh vfs-readdir-cursor-seek exits 0"
+      ],
+      "depends_on": [
+        "rbos-7766"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7768",
+      "tier": 2,
+      "layer": 5,
+      "component": "ipc-pidfd-open-pidfd",
+      "title": "pidfd_open, pidfd signal delivery, and exit polling",
+      "goal": "pidfd_open, pidfd signal delivery, and exit polling",
+      "accept": [
+        "ops-core/verify.sh ipc-pidfd-open-pidfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-7767"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7769",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-init-cgroup-delegation",
+      "title": "rbos-init cgroup v2 tree setup and subtree delegation",
+      "goal": "rbos-init cgroup v2 tree setup and subtree delegation",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-init-cgroup-delegation exits 0"
+      ],
+      "depends_on": [
+        "rbos-7768"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7770",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-admin-io-harness",
+      "title": "QEMU NVMe admin and I/O queue verification harness",
+      "goal": "QEMU NVMe admin and I/O queue verification harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-admin-io-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-7769"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7771",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-64-svm-npt-entry",
+      "title": "AMD-V SVM NPT nested paging and ASID context switch",
+      "goal": "AMD-V SVM NPT nested paging and ASID context switch",
+      "accept": [
+        "ops-core/verify.sh x86-64-svm-npt-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-7770"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7772",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-swapin-readahead-cluster",
+      "title": "Cluster swap-in readahead with zswap and cgroup accounting",
+      "goal": "Cluster swap-in readahead with zswap and cgroup accounting",
+      "accept": [
+        "ops-core/verify.sh mm-swapin-readahead-cluster exits 0"
+      ],
+      "depends_on": [
+        "rbos-7771"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7773",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-adjtimex-ntp-pll",
+      "title": "adjtimex NTP PLL/FLL and leap-second state machine",
+      "goal": "adjtimex NTP PLL/FLL and leap-second state machine",
+      "accept": [
+        "ops-core/verify.sh kernel-adjtimex-ntp-pll exits 0"
+      ],
+      "depends_on": [
+        "rbos-7772"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7774",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-capacity-change",
+      "title": "Virtio-blk config capacity change and partition rescan",
+      "goal": "Virtio-blk config capacity change and partition rescan",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-capacity-change exits 0"
+      ],
+      "depends_on": [
+        "rbos-7773"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7775",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-pme-wakeup-resume",
+      "title": "PCIe PME wakeup arming and ordered resume",
+      "goal": "PCIe PME wakeup arming and ordered resume",
+      "accept": [
+        "ops-core/verify.sh driver-pci-pme-wakeup-resume exits 0"
+      ],
+      "depends_on": [
+        "rbos-7774"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7776",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-remount-readonly-drain",
+      "title": "Atomic read-only remount with writeback drain",
+      "goal": "Atomic read-only remount with writeback drain",
+      "accept": [
+        "ops-core/verify.sh vfs-remount-readonly-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-7775"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7777",
+      "tier": 2,
+      "layer": 5,
+      "component": "ipc-eventfd-semaphore-mode",
+      "title": "eventfd EFD_SEMAPHORE read and wakeup semantics",
+      "goal": "eventfd EFD_SEMAPHORE read and wakeup semantics",
+      "accept": [
+        "ops-core/verify.sh ipc-eventfd-semaphore-mode exits 0"
+      ],
+      "depends_on": [
+        "rbos-7776"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7778",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-pthread-atfork",
+      "title": "pthread_atfork ordering and fork rollback handling",
+      "goal": "pthread_atfork ordering and fork rollback handling",
+      "accept": [
+        "ops-core/verify.sh userland-libc-pthread-atfork exits 0"
+      ],
+      "depends_on": [
+        "rbos-7777"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7779",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-getpwnam-files-nss",
+      "title": "NSS files backend for user and group lookups",
+      "goal": "NSS files backend for user and group lookups",
+      "accept": [
+        "ops-core/verify.sh userland-libc-getpwnam-files-nss exits 0"
+      ],
+      "depends_on": [
+        "rbos-7778"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7780",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-blk-capacity-smoke",
+      "title": "QEMU virtio-blk dynamic capacity smoke harness",
+      "goal": "QEMU virtio-blk dynamic capacity smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-blk-capacity-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7779"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7781",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-ad-bit-aging",
+      "title": "Page-Table Accessed/Dirty Bit Aging and Reclaim Scan",
+      "goal": "Page-Table Accessed/Dirty Bit Aging and Reclaim Scan",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-ad-bit-aging exits 0"
+      ],
+      "depends_on": [
+        "rbos-7780"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7782",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-bridge-window-rebalance",
+      "title": "PCIe Bridge Window Sizing and Resource Rebalance",
+      "goal": "PCIe Bridge Window Sizing and Resource Rebalance",
+      "accept": [
+        "ops-core/verify.sh driver-pci-bridge-window-rebalance exits 0"
+      ],
+      "depends_on": [
+        "rbos-7781"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7783",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-name-to-handle-exportfs",
+      "title": "VFS name_to_handle_at and open_by_handle_at Export Support",
+      "goal": "VFS name_to_handle_at and open_by_handle_at Export Support",
+      "accept": [
+        "ops-core/verify.sh vfs-name-to-handle-exportfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-7782"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7784",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-pci-bridge-window-harness",
+      "title": "QEMU PCIe Bridge Window Rebalance Boot Harness",
+      "goal": "QEMU PCIe Bridge Window Rebalance Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pci-bridge-window-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-7783"
       ],
       "status": "pending",
       "timeout_min": 120
