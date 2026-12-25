@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8140,
+  "pending": 8160,
   "completed": 30,
   "phases": [
     {
@@ -130893,6 +130893,326 @@
       ],
       "depends_on": [
         "rbos-8173"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8175",
+      "tier": 1,
+      "layer": 1,
+      "component": "arm64-smccc-smc-call-interface",
+      "title": "ARM64 SMCCC SMC Call Interface",
+      "goal": "ARM64 SMCCC SMC Call Interface",
+      "accept": [
+        "ops-core/verify.sh arm64-smccc-smc-call-interface exits 0"
+      ],
+      "depends_on": [
+        "rbos-8174"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8176",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-tme-mktme-key-domain",
+      "title": "x86 TME/MKTME Key Domain Management",
+      "goal": "x86 TME/MKTME Key Domain Management",
+      "accept": [
+        "ops-core/verify.sh x86-tme-mktme-key-domain exits 0"
+      ],
+      "depends_on": [
+        "rbos-8175"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8177",
+      "tier": 1,
+      "layer": 2,
+      "component": "arm64-mte-address-tag-fault",
+      "title": "ARM64 MTE Address Tag Checking and Fault Handling",
+      "goal": "ARM64 MTE Address Tag Checking and Fault Handling",
+      "accept": [
+        "ops-core/verify.sh arm64-mte-address-tag-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-8176"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8178",
+      "tier": 2,
+      "layer": 2,
+      "component": "arm64-gicv3-lpi-its-table",
+      "title": "ARM64 GICv3 LPI and ITS Translation Tables",
+      "goal": "ARM64 GICv3 LPI and ITS Translation Tables",
+      "accept": [
+        "ops-core/verify.sh arm64-gicv3-lpi-its-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-8177"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8179",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-sched-ext-bpf-class",
+      "title": "sched_ext BPF Scheduler Class",
+      "goal": "sched_ext BPF Scheduler Class",
+      "accept": [
+        "ops-core/verify.sh sched-sched-ext-bpf-class exits 0"
+      ],
+      "depends_on": [
+        "rbos-8178"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8180",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-viot-virtio-iommu",
+      "title": "VirtIO-IOMMU VIOT Driver",
+      "goal": "VirtIO-IOMMU VIOT Driver",
+      "accept": [
+        "ops-core/verify.sh driver-viot-virtio-iommu exits 0"
+      ],
+      "depends_on": [
+        "rbos-8179"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8181",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-arm-smmu-v3-ste",
+      "title": "ARM SMMUv3 Stream Table Entry Management",
+      "goal": "ARM SMMUv3 Stream Table Entry Management",
+      "accept": [
+        "ops-core/verify.sh driver-arm-smmu-v3-ste exits 0"
+      ],
+      "depends_on": [
+        "rbos-8180"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8182",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-file-range-atomic-swap",
+      "title": "VFS Atomic File Range Swap",
+      "goal": "VFS Atomic File Range Swap",
+      "accept": [
+        "ops-core/verify.sh vfs-file-range-atomic-swap exits 0"
+      ],
+      "depends_on": [
+        "rbos-8181"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8183",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-vulkan-swiftshader",
+      "title": "Userland Vulkan Software Renderer",
+      "goal": "Userland Vulkan Software Renderer",
+      "accept": [
+        "ops-core/verify.sh userland-vulkan-swiftshader exits 0"
+      ],
+      "depends_on": [
+        "rbos-8182"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8184",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-mttcg-smp-smoke",
+      "title": "QEMU MTTCG SMP Boot Smoke Harness",
+      "goal": "QEMU MTTCG SMP Boot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-mttcg-smp-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8183"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8185",
+      "tier": 2,
+      "layer": 1,
+      "component": "boot-acpi-rsdp-discovery",
+      "title": "Tier 2 Boot: Multiboot2 RSDP Discovery & ACPI Table Enumeration",
+      "goal": "Tier 2 Boot: Multiboot2 RSDP Discovery & ACPI Table Enumeration",
+      "accept": [
+        "ops-core/verify.sh boot-acpi-rsdp-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-8184"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8186",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-tsc-deadline-timer",
+      "title": "x86 Kernel: Local APIC TSC-Deadline One-Shot Timer",
+      "goal": "x86 Kernel: Local APIC TSC-Deadline One-Shot Timer",
+      "accept": [
+        "ops-core/verify.sh x86-tsc-deadline-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-8185"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8187",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-memcg-page-charge",
+      "title": "Memory Management: Page-Level Memcg Charge & Uncharge Accounting",
+      "goal": "Memory Management: Page-Level Memcg Charge & Uncharge Accounting",
+      "accept": [
+        "ops-core/verify.sh mm-memcg-page-charge exits 0"
+      ],
+      "depends_on": [
+        "rbos-8186"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8188",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-runqueue-idle-balance",
+      "title": "Scheduler: Per-CPU Runqueue Idle & Periodic Load Balancing",
+      "goal": "Scheduler: Per-CPU Runqueue Idle & Periodic Load Balancing",
+      "accept": [
+        "ops-core/verify.sh sched-runqueue-idle-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-8187"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8189",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-rtc-cmos-wallclock",
+      "title": "Driver: CMOS/RTC Wall-Clock Read, UIP Handling & Epoch Sync",
+      "goal": "Driver: CMOS/RTC Wall-Clock Read, UIP Handling & Epoch Sync",
+      "accept": [
+        "ops-core/verify.sh driver-rtc-cmos-wallclock exits 0"
+      ],
+      "depends_on": [
+        "rbos-8188"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8190",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-pit-channel0-tick",
+      "title": "Driver: i8253/8254 PIT Channel 0 Tick Source",
+      "goal": "Driver: i8253/8254 PIT Channel 0 Tick Source",
+      "accept": [
+        "ops-core/verify.sh driver-pit-channel0-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-8189"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8191",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-i8042-ps2-keyboard",
+      "title": "Driver: i8042 PS/2 Keyboard Scancode Set 1 Decode & Input Ring",
+      "goal": "Driver: i8042 PS/2 Keyboard Scancode Set 1 Decode & Input Ring",
+      "accept": [
+        "ops-core/verify.sh driver-i8042-ps2-keyboard exits 0"
+      ],
+      "depends_on": [
+        "rbos-8190"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8192",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-splice-sendfile-pipe",
+      "title": "VFS: splice() and sendfile() Zero-Copy Pipeline Transfers",
+      "goal": "VFS: splice() and sendfile() Zero-Copy Pipeline Transfers",
+      "accept": [
+        "ops-core/verify.sh vfs-splice-sendfile-pipe exits 0"
+      ],
+      "depends_on": [
+        "rbos-8191"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8193",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-posix-acl-permission",
+      "title": "VFS: POSIX ACL xattr Storage & Inode Permission Evaluation",
+      "goal": "VFS: POSIX ACL xattr Storage & Inode Permission Evaluation",
+      "accept": [
+        "ops-core/verify.sh vfs-posix-acl-permission exits 0"
+      ],
+      "depends_on": [
+        "rbos-8192"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8194",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-clone-tls",
+      "title": "Userland: Clone Thread Creation with Per-Thread TLS & Stack Setup",
+      "goal": "Userland: Clone Thread Creation with Per-Thread TLS & Stack Setup",
+      "accept": [
+        "ops-core/verify.sh userland-posix-clone-tls exits 0"
+      ],
+      "depends_on": [
+        "rbos-8193"
       ],
       "status": "pending",
       "timeout_min": 120
