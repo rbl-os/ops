@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8175,
+  "pending": 8195,
   "completed": 30,
   "phases": [
     {
@@ -131453,6 +131453,326 @@
       ],
       "depends_on": [
         "rbos-8208"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8210",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vtd-dmar-fault-queue",
+      "title": "VT-d fault queue recording and recovery",
+      "goal": "VT-d fault queue recording and recovery",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-fault-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8209"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8211",
+      "tier": 1,
+      "layer": 4,
+      "component": "xhci-ring-cycle-bit-wrap",
+      "title": "xHCI ring cycle-bit wrap and link TRB handling",
+      "goal": "xHCI ring cycle-bit wrap and link TRB handling",
+      "accept": [
+        "ops-core/verify.sh xhci-ring-cycle-bit-wrap exits 0"
+      ],
+      "depends_on": [
+        "rbos-8210"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8212",
+      "tier": 1,
+      "layer": 4,
+      "component": "xhci-scratchpad-buffers",
+      "title": "xHCI scratchpad buffer allocation and programming",
+      "goal": "xHCI scratchpad buffer allocation and programming",
+      "accept": [
+        "ops-core/verify.sh xhci-scratchpad-buffers exits 0"
+      ],
+      "depends_on": [
+        "rbos-8211"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8213",
+      "tier": 1,
+      "layer": 4,
+      "component": "xhci-port-connect-status",
+      "title": "xHCI port connect and status change handling",
+      "goal": "xHCI port connect and status change handling",
+      "accept": [
+        "ops-core/verify.sh xhci-port-connect-status exits 0"
+      ],
+      "depends_on": [
+        "rbos-8212"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8214",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-elf64-exec",
+      "title": "ELF64 userland loader and initial ring-3 entry",
+      "goal": "ELF64 userland loader and initial ring-3 entry",
+      "accept": [
+        "ops-core/verify.sh userland-elf64-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-8213"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8215",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-boot-e2e",
+      "title": "QEMU x86-64 end-to-end boot verification",
+      "goal": "QEMU x86-64 end-to-end boot verification",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-boot-e2e exits 0"
+      ],
+      "depends_on": [
+        "rbos-8214"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8216",
+      "tier": 1,
+      "layer": 1,
+      "component": "boot-acpi-madt-x2apic-topology",
+      "title": "ACPI MADT x2APIC and CPU Topology Discovery",
+      "goal": "ACPI MADT x2APIC and CPU Topology Discovery",
+      "accept": [
+        "ops-core/verify.sh boot-acpi-madt-x2apic-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-8215"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8217",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pti-kernel-page-table-isolation",
+      "title": "x86 Kernel Page-Table Isolation with Kernel/User CR3 Split",
+      "goal": "x86 Kernel Page-Table Isolation with Kernel/User CR3 Split",
+      "accept": [
+        "ops-core/verify.sh x86-pti-kernel-page-table-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8216"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8218",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-contiguous-memory-cma-allocator",
+      "title": "CMA Contiguous Physical Memory Reservations and Allocation",
+      "goal": "CMA Contiguous Physical Memory Reservations and Allocation",
+      "accept": [
+        "ops-core/verify.sh mm-contiguous-memory-cma-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-8217"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8219",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-uclamp-frequency-invariance",
+      "title": "Scheduler Utilization Clamping and Frequency Invariance",
+      "goal": "Scheduler Utilization Clamping and Frequency Invariance",
+      "accept": [
+        "ops-core/verify.sh sched-uclamp-frequency-invariance exits 0"
+      ],
+      "depends_on": [
+        "rbos-8218"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8220",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-xhci-msix",
+      "title": "xHCI MSI-X Interrupt Allocation and Event Completion",
+      "goal": "xHCI MSI-X Interrupt Allocation and Event Completion",
+      "accept": [
+        "ops-core/verify.sh driver-usb-xhci-msix exits 0"
+      ],
+      "depends_on": [
+        "rbos-8219"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8221",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-net-rx-napi",
+      "title": "VirtIO-Net NAPI-Style RX Polling and Refill",
+      "goal": "VirtIO-Net NAPI-Style RX Polling and Refill",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-napi exits 0"
+      ],
+      "depends_on": [
+        "rbos-8220"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8222",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-statx-mount-info",
+      "title": "VFS statx(2) Mount ID and Attribute Reporting",
+      "goal": "VFS statx(2) Mount ID and Attribute Reporting",
+      "accept": [
+        "ops-core/verify.sh vfs-statx-mount-info exits 0"
+      ],
+      "depends_on": [
+        "rbos-8221"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8223",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-pthread-condition-variable",
+      "title": "Userland POSIX Condition Variable with Futex Wait/Wake",
+      "goal": "Userland POSIX Condition Variable with Futex Wait/Wake",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-condition-variable exits 0"
+      ],
+      "depends_on": [
+        "rbos-8222"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8224",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rseq-fast-syscall",
+      "title": "Userland rseq Fast Syscall and CPU-ID Path",
+      "goal": "Userland rseq Fast Syscall and CPU-ID Path",
+      "accept": [
+        "ops-core/verify.sh userland-rseq-fast-syscall exits 0"
+      ],
+      "depends_on": [
+        "rbos-8223"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8225",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-smp-selftest",
+      "title": "QEMU SMP Boot and Kernel Self-Test Harness",
+      "goal": "QEMU SMP Boot and Kernel Self-Test Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-selftest exits 0"
+      ],
+      "depends_on": [
+        "rbos-8224"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8226",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-directory-write",
+      "title": "ext2 directory entry creation, removal and directory block allocation",
+      "goal": "ext2 directory entry creation, removal and directory block allocation",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-directory-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-8225"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8227",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-truncate-writeback",
+      "title": "ext2 truncate, block freeing and sparse size extension",
+      "goal": "ext2 truncate, block freeing and sparse size extension",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-truncate-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-8226"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8228",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-fsync-syncfs",
+      "title": "Userland fsync, fdatasync, syncfs and global sync syscall wrappers",
+      "goal": "Userland fsync, fdatasync, syncfs and global sync syscall wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-fsync-syncfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-8227"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8229",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-ext2-write-smoke",
+      "title": "QEMU ext2 write lifecycle and persistence smoke harness",
+      "goal": "QEMU ext2 write lifecycle and persistence smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ext2-write-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8228"
       ],
       "status": "pending",
       "timeout_min": 120
