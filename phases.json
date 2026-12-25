@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8291,
+  "pending": 8314,
   "completed": 30,
   "phases": [
     {
@@ -133309,6 +133309,374 @@
       ],
       "depends_on": [
         "rbos-8324"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8326",
+      "tier": 2,
+      "layer": 3,
+      "component": "net-tcp-three-way-handshake",
+      "title": "TCP Three-Way Handshake & Connection State Machine",
+      "goal": "TCP Three-Way Handshake & Connection State Machine",
+      "accept": [
+        "ops-core/verify.sh net-tcp-three-way-handshake exits 0"
+      ],
+      "depends_on": [
+        "rbos-8325"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8327",
+      "tier": 2,
+      "layer": 3,
+      "component": "nvme-write-zeroes-flush",
+      "title": "NVMe Write Zeroes & Flush Command Support",
+      "goal": "NVMe Write Zeroes & Flush Command Support",
+      "accept": [
+        "ops-core/verify.sh nvme-write-zeroes-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-8326"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8328",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dcache-lookup",
+      "title": "VFS Dentry Cache with Parent-Child Lookup & Invalidation",
+      "goal": "VFS Dentry Cache with Parent-Child Lookup & Invalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-8327"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8329",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-xattr-inode-block",
+      "title": "ext2 Extended Attribute Inline and Block Storage",
+      "goal": "ext2 Extended Attribute Inline and Block Storage",
+      "accept": [
+        "ops-core/verify.sh ext2-xattr-inode-block exits 0"
+      ],
+      "depends_on": [
+        "rbos-8328"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8330",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-bind-mount-subtree",
+      "title": "VFS Bind Mounts & Subtree Mount Propagation",
+      "goal": "VFS Bind Mounts & Subtree Mount Propagation",
+      "accept": [
+        "ops-core/verify.sh vfs-bind-mount-subtree exits 0"
+      ],
+      "depends_on": [
+        "rbos-8329"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8331",
+      "tier": 2,
+      "layer": 4,
+      "component": "procfs-process-status",
+      "title": "procfs Process Status Files",
+      "goal": "procfs Process Status Files",
+      "accept": [
+        "ops-core/verify.sh procfs-process-status exits 0"
+      ],
+      "depends_on": [
+        "rbos-8330"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8332",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-signal-delivery-frame",
+      "title": "Userland Signal Delivery & sigreturn Frame",
+      "goal": "Userland Signal Delivery & sigreturn Frame",
+      "accept": [
+        "ops-core/verify.sh userland-signal-delivery-frame exits 0"
+      ],
+      "depends_on": [
+        "rbos-8331"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8333",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-elf-relocation-tls",
+      "title": "ELF Relocation Processing & Thread-Local Storage",
+      "goal": "ELF Relocation Processing & Thread-Local Storage",
+      "accept": [
+        "ops-core/verify.sh userland-elf-relocation-tls exits 0"
+      ],
+      "depends_on": [
+        "rbos-8332"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8334",
+      "tier": 2,
+      "layer": 5,
+      "component": "tty-pty-master-slave",
+      "title": "TTY Pseudo-Terminal Master/Slave Pair",
+      "goal": "TTY Pseudo-Terminal Master/Slave Pair",
+      "accept": [
+        "ops-core/verify.sh tty-pty-master-slave exits 0"
+      ],
+      "depends_on": [
+        "rbos-8333"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8335",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ext2-ls-cat-smoke",
+      "title": "QEMU Smoke Test: ext2 ls & cat Pipeline",
+      "goal": "QEMU Smoke Test: ext2 ls & cat Pipeline",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ext2-ls-cat-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8334"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8336",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-pat-memtype-wc",
+      "title": "x86 PAT and Write-Combining Memory Types",
+      "goal": "x86 PAT and Write-Combining Memory Types",
+      "accept": [
+        "ops-core/verify.sh x86-pat-memtype-wc exits 0"
+      ],
+      "depends_on": [
+        "rbos-8335"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8337",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-tlb-shootdown-ipi",
+      "title": "Cross-CPU TLB Shootdown IPI Coordination",
+      "goal": "Cross-CPU TLB Shootdown IPI Coordination",
+      "accept": [
+        "ops-core/verify.sh x86-tlb-shootdown-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-8336"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8338",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kernel-page-table-isolation",
+      "title": "Kernel/User Page-Table Isolation and KPTI Switch",
+      "goal": "Kernel/User Page-Table Isolation and KPTI Switch",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-page-table-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8337"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8339",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-cfs-vruntime-fair",
+      "title": "Fair VRuntime Scheduler with Red-Black Runqueue",
+      "goal": "Fair VRuntime Scheduler with Red-Black Runqueue",
+      "accept": [
+        "ops-core/verify.sh sched-cfs-vruntime-fair exits 0"
+      ],
+      "depends_on": [
+        "rbos-8338"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8340",
+      "tier": 2,
+      "layer": 3,
+      "component": "nvme-admin-async-event",
+      "title": "NVMe Asynchronous Event Request and Health Monitoring",
+      "goal": "NVMe Asynchronous Event Request and Health Monitoring",
+      "accept": [
+        "ops-core/verify.sh nvme-admin-async-event exits 0"
+      ],
+      "depends_on": [
+        "rbos-8339"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8341",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-udp-socket-datagram",
+      "title": "UDP IPv4 Datagram Socket Transport",
+      "goal": "UDP IPv4 Datagram Socket Transport",
+      "accept": [
+        "ops-core/verify.sh net-udp-socket-datagram exits 0"
+      ],
+      "depends_on": [
+        "rbos-8340"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8342",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-hardlink-symlink-support",
+      "title": "Ext2 Hard Links, Fast and Slow Symlinks",
+      "goal": "Ext2 Hard Links, Fast and Slow Symlinks",
+      "accept": [
+        "ops-core/verify.sh ext2-hardlink-symlink-support exits 0"
+      ],
+      "depends_on": [
+        "rbos-8341"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8343",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-epoll-event-loop",
+      "title": "Userland epoll Interface and Event Loop Wrapper",
+      "goal": "Userland epoll Interface and Event Loop Wrapper",
+      "accept": [
+        "ops-core/verify.sh userland-epoll-event-loop exits 0"
+      ],
+      "depends_on": [
+        "rbos-8342"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8344",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-tlb-shootdown-smoke",
+      "title": "QEMU SMP TLB Shootdown and KPTI Smoke Harness",
+      "goal": "QEMU SMP TLB Shootdown and KPTI Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-tlb-shootdown-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8343"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8345",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dentry-negative-revalidate",
+      "title": "VFS Negative Dentry Cache Revalidation and Invalidation",
+      "goal": "VFS Negative Dentry Cache Revalidation and Invalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-negative-revalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-8344"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8346",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-inode-block-allocation-bitmap",
+      "title": "Ext2 Inode and Block Allocation Bitmap Writeback",
+      "goal": "Ext2 Inode and Block Allocation Bitmap Writeback",
+      "accept": [
+        "ops-core/verify.sh ext2-inode-block-allocation-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-8345"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8347",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-fork-wait-exec",
+      "title": "Userland Fork, Exec, Wait and Exit Status Semantics",
+      "goal": "Userland Fork, Exec, Wait and Exit Status Semantics",
+      "accept": [
+        "ops-core/verify.sh userland-fork-wait-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-8346"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8348",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-userland-pipeline-redirect-smoke",
+      "title": "QEMU Userland Shell Pipeline and Redirection Smoke Test",
+      "goal": "QEMU Userland Shell Pipeline and Redirection Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-userland-pipeline-redirect-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8347"
       ],
       "status": "pending",
       "timeout_min": 120
