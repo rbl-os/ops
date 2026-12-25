@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8438,
+  "pending": 8449,
   "completed": 30,
   "phases": [
     {
@@ -135661,6 +135661,182 @@
       ],
       "depends_on": [
         "rbos-8471"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8473",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-gpu-resource-flush",
+      "title": "VirtIO-GPU 2D Resource Attach and Flush Pipeline",
+      "goal": "VirtIO-GPU 2D Resource Attach and Flush Pipeline",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-resource-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-8472"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8474",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kstack-guard-page",
+      "title": "Kernel Stack Guard Pages and Overflow Diagnostics",
+      "goal": "Kernel Stack Guard Pages and Overflow Diagnostics",
+      "accept": [
+        "ops-core/verify.sh mm-kstack-guard-page exits 0"
+      ],
+      "depends_on": [
+        "rbos-8473"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8475",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-msr-speculation-control",
+      "title": "x86 Speculation Control MSR Enumeration and Mitigation",
+      "goal": "x86 Speculation Control MSR Enumeration and Mitigation",
+      "accept": [
+        "ops-core/verify.sh x86-msr-speculation-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-8474"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8476",
+      "tier": 2,
+      "layer": 5,
+      "component": "ipc-posix-mqueue-notify",
+      "title": "POSIX Message Queue Notification and Priority Ordering",
+      "goal": "POSIX Message Queue Notification and Priority Ordering",
+      "accept": [
+        "ops-core/verify.sh ipc-posix-mqueue-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-8475"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8477",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-scsi-boot-smoke",
+      "title": "QEMU VirtIO-SCSI Root Disk Boot Smoke",
+      "goal": "QEMU VirtIO-SCSI Root Disk Boot Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-scsi-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8476"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8478",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-idt-double-fault-ist",
+      "title": "x86 double-fault IST stack",
+      "goal": "x86 double-fault IST stack",
+      "accept": [
+        "ops-core/verify.sh x86-idt-double-fault-ist exits 0"
+      ],
+      "depends_on": [
+        "rbos-8477"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8479",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-buddy-allocator-coalesce",
+      "title": "Buddy allocator block coalescing",
+      "goal": "Buddy allocator block coalescing",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-allocator-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-8478"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8480",
+      "tier": 2,
+      "layer": 2,
+      "component": "sched-smp-load-balance-pull",
+      "title": "SMP scheduler load-balance pull",
+      "goal": "SMP scheduler load-balance pull",
+      "accept": [
+        "ops-core/verify.sh sched-smp-load-balance-pull exits 0"
+      ],
+      "depends_on": [
+        "rbos-8479"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8481",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-pci-config-mmio-map",
+      "title": "PCI config and MMIO mapping",
+      "goal": "PCI config and MMIO mapping",
+      "accept": [
+        "ops-core/verify.sh driver-pci-config-mmio-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-8480"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8482",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-uefi-serial-console-boot",
+      "title": "QEMU UEFI serial console boot",
+      "goal": "QEMU UEFI serial console boot",
+      "accept": [
+        "ops-core/verify.sh qemu-uefi-serial-console-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-8481"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8483",
+      "tier": 1,
+      "layer": 2,
+      "component": "sched-percpu-runqueue-init",
+      "title": "Initialize per-CPU scheduler runqueues",
+      "goal": "Initialize per-CPU scheduler runqueues",
+      "accept": [
+        "ops-core/verify.sh sched-percpu-runqueue-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-8482"
       ],
       "status": "pending",
       "timeout_min": 120
