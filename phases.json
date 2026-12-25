@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7976,
+  "pending": 7998,
   "completed": 30,
   "phases": [
     {
@@ -128215,6 +128215,358 @@
       ],
       "depends_on": [
         "rbos-8006"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8008",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-user-access-fastcopy",
+      "title": "Hardened x86-64 user-memory copy primitives",
+      "goal": "Hardened x86-64 user-memory copy primitives",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-user-access-fastcopy exits 0"
+      ],
+      "depends_on": [
+        "rbos-8007"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8009",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-slab-random-freelist",
+      "title": "Randomized and hardened slab freelists",
+      "goal": "Randomized and hardened slab freelists",
+      "accept": [
+        "ops-core/verify.sh mm-slab-random-freelist exits 0"
+      ],
+      "depends_on": [
+        "rbos-8008"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8010",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-timer-slack-coalescing",
+      "title": "Timer slack coalescing and deferrable expiry",
+      "goal": "Timer slack coalescing and deferrable expiry",
+      "accept": [
+        "ops-core/verify.sh kernel-timer-slack-coalescing exits 0"
+      ],
+      "depends_on": [
+        "rbos-8009"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8011",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-sriov-vf-admin",
+      "title": "NVMe SR-IOV virtual function administration",
+      "goal": "NVMe SR-IOV virtual function administration",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-sriov-vf-admin exits 0"
+      ],
+      "depends_on": [
+        "rbos-8010"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8012",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-host-visible-blob",
+      "title": "VirtIO-GPU host-visible blob resources",
+      "goal": "VirtIO-GPU host-visible blob resources",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-host-visible-blob exits 0"
+      ],
+      "depends_on": [
+        "rbos-8011"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8013",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-casefold-unicode-normalization",
+      "title": "Per-directory Unicode casefold lookup",
+      "goal": "Per-directory Unicode casefold lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-casefold-unicode-normalization exits 0"
+      ],
+      "depends_on": [
+        "rbos-8012"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8014",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-writeback-folio-batch",
+      "title": "Batched folio writeback with error tracking",
+      "goal": "Batched folio writeback with error tracking",
+      "accept": [
+        "ops-core/verify.sh vfs-writeback-folio-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-8013"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8015",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-rbos-ldconfig-cache",
+      "title": "Dynamic linker cache generator and reader",
+      "goal": "Dynamic linker cache generator and reader",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-ldconfig-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-8014"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8016",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-polkit-authority",
+      "title": "Policy authorization daemon for privileged actions",
+      "goal": "Policy authorization daemon for privileged actions",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-polkit-authority exits 0"
+      ],
+      "depends_on": [
+        "rbos-8015"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8017",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-gpu-blob-smoke",
+      "title": "QEMU host-visible blob smoke harness",
+      "goal": "QEMU host-visible blob smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-gpu-blob-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8016"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8018",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-lam-u48",
+      "title": "x86 LAM U48 user pointer masking",
+      "goal": "x86 LAM U48 user pointer masking",
+      "accept": [
+        "ops-core/verify.sh x86-arch-lam-u48 exits 0"
+      ],
+      "depends_on": [
+        "rbos-8017"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8019",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-pks-pkey-protection",
+      "title": "x86 protection keys supervisor mode",
+      "goal": "x86 protection keys supervisor mode",
+      "accept": [
+        "ops-core/verify.sh x86-arch-pks-pkey-protection exits 0"
+      ],
+      "depends_on": [
+        "rbos-8018"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8020",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-khugepaged-madvise-collapse",
+      "title": "khugepaged MADV_COLLAPSE synchronous collapse",
+      "goal": "khugepaged MADV_COLLAPSE synchronous collapse",
+      "accept": [
+        "ops-core/verify.sh mm-khugepaged-madvise-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-8019"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8021",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-stack-depot-reclaim",
+      "title": "Kernel stack depot slab reclaim",
+      "goal": "Kernel stack depot slab reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-stack-depot-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8020"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8022",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-latency-nice-inherit",
+      "title": "Scheduler latency nice inheritance",
+      "goal": "Scheduler latency nice inheritance",
+      "accept": [
+        "ops-core/verify.sh sched-latency-nice-inherit exits 0"
+      ],
+      "depends_on": [
+        "rbos-8021"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8023",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-pidfd-getfd-reopen",
+      "title": "pidfd getfd reopen for files",
+      "goal": "pidfd getfd reopen for files",
+      "accept": [
+        "ops-core/verify.sh ipc-pidfd-getfd-reopen exits 0"
+      ],
+      "depends_on": [
+        "rbos-8022"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8024",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-bcachefs-reflink-range",
+      "title": "Bcachefs reflink range clone",
+      "goal": "Bcachefs reflink range clone",
+      "accept": [
+        "ops-core/verify.sh fs-bcachefs-reflink-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-8023"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8025",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fanotify-fid-events",
+      "title": "VFS fanotify FID event reporting",
+      "goal": "VFS fanotify FID event reporting",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-fid-events exits 0"
+      ],
+      "depends_on": [
+        "rbos-8024"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8026",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-sysext-merge",
+      "title": "Redblue sysext merge and unmerge",
+      "goal": "Redblue sysext merge and unmerge",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-sysext-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-8025"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8027",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-arch-kpti-user-page-tables",
+      "title": "x86-64 KPTI User Page Table Split",
+      "goal": "x86-64 KPTI User Page Table Split",
+      "accept": [
+        "ops-core/verify.sh x86-arch-kpti-user-page-tables exits 0"
+      ],
+      "depends_on": [
+        "rbos-8026"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8028",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-rng-chacha20",
+      "title": "VirtIO RNG Driver with ChaCha20 Entropy Pool",
+      "goal": "VirtIO RNG Driver with ChaCha20 Entropy Pool",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-rng-chacha20 exits 0"
+      ],
+      "depends_on": [
+        "rbos-8027"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8029",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-rng-entropy-smoke",
+      "title": "QEMU Boot Smoke: VirtIO RNG to Kernel Entropy",
+      "goal": "QEMU Boot Smoke: VirtIO RNG to Kernel Entropy",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-rng-entropy-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8028"
       ],
       "status": "pending",
       "timeout_min": 120
