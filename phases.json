@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8195,
+  "pending": 8208,
   "completed": 30,
   "phases": [
     {
@@ -131773,6 +131773,214 @@
       ],
       "depends_on": [
         "rbos-8228"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8230",
+      "tier": 2,
+      "layer": 2,
+      "component": "qemu-virt-acpi-madt-parse",
+      "title": "QEMU virt ACPI MADT and PCI MCFG table discovery",
+      "goal": "QEMU virt ACPI MADT and PCI MCFG table discovery",
+      "accept": [
+        "ops-core/verify.sh qemu-virt-acpi-madt-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-8229"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8231",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-pci-ecam-enumeration",
+      "title": "PCIe ECAM bus walk and BAR resource assignment",
+      "goal": "PCIe ECAM bus walk and BAR resource assignment",
+      "accept": [
+        "ops-core/verify.sh x86-pci-ecam-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-8230"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8232",
+      "tier": 2,
+      "layer": 4,
+      "component": "xhci-msix-interrupt-moderation",
+      "title": "xHCI MSI-X vector allocation and interrupt moderation",
+      "goal": "xHCI MSI-X vector allocation and interrupt moderation",
+      "accept": [
+        "ops-core/verify.sh xhci-msix-interrupt-moderation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8231"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8233",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-path-resolution-walk",
+      "title": "VFS path walk with mount crossing and dot resolution",
+      "goal": "VFS path walk with mount crossing and dot resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-path-resolution-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-8232"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8234",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-init-process-spawn",
+      "title": "Userland init spawn, wait, and PID reaping",
+      "goal": "Userland init spawn, wait, and PID reaping",
+      "accept": [
+        "ops-core/verify.sh userland-init-process-spawn exits 0"
+      ],
+      "depends_on": [
+        "rbos-8233"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8235",
+      "tier": 1,
+      "layer": 1,
+      "component": "qemu-virt-machine-console-bootstrap",
+      "title": "QEMU virt machine console bootstrap",
+      "goal": "QEMU virt machine console bootstrap",
+      "accept": [
+        "ops-core/verify.sh qemu-virt-machine-console-bootstrap exits 0"
+      ],
+      "depends_on": [
+        "rbos-8234"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8236",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-lapic-timer-preemption",
+      "title": "LAPIC timer preemption tick",
+      "goal": "LAPIC timer preemption tick",
+      "accept": [
+        "ops-core/verify.sh x86-lapic-timer-preemption exits 0"
+      ],
+      "depends_on": [
+        "rbos-8235"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8237",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-serial-uart-console-driver",
+      "title": "Serial UART console driver",
+      "goal": "Serial UART console driver",
+      "accept": [
+        "ops-core/verify.sh x86-serial-uart-console-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-8236"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8238",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-virtio-block-device-probe",
+      "title": "PCI virtio block device probe",
+      "goal": "PCI virtio block device probe",
+      "accept": [
+        "ops-core/verify.sh pci-virtio-block-device-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-8237"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8239",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-open-file-descriptor-table",
+      "title": "VFS open file descriptor table",
+      "goal": "VFS open file descriptor table",
+      "accept": [
+        "ops-core/verify.sh vfs-open-file-descriptor-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-8238"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8240",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-init-shell-loop",
+      "title": "Userland init shell command loop",
+      "goal": "Userland init shell command loop",
+      "accept": [
+        "ops-core/verify.sh userland-init-shell-loop exits 0"
+      ],
+      "depends_on": [
+        "rbos-8239"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8241",
+      "tier": 2,
+      "layer": 4,
+      "component": "sched-round-robin-preempt",
+      "title": "Preemptive Per-CPU Round-Robin Scheduler",
+      "goal": "Preemptive Per-CPU Round-Robin Scheduler",
+      "accept": [
+        "ops-core/verify.sh sched-round-robin-preempt exits 0"
+      ],
+      "depends_on": [
+        "rbos-8240"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8242",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-fork-wait-exit",
+      "title": "Userland fork, waitpid, and Exit Status Reaping",
+      "goal": "Userland fork, waitpid, and Exit Status Reaping",
+      "accept": [
+        "ops-core/verify.sh userland-fork-wait-exit exits 0"
+      ],
+      "depends_on": [
+        "rbos-8241"
       ],
       "status": "pending",
       "timeout_min": 120
