@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7886,
+  "pending": 7901,
   "completed": 30,
   "phases": [
     {
@@ -126757,6 +126757,246 @@
       ],
       "depends_on": [
         "rbos-7915"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7917",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-msr-syscall-entry",
+      "title": "SYSCALL/SYSRET MSR setup and canonical entry stub",
+      "goal": "SYSCALL/SYSRET MSR setup and canonical entry stub",
+      "accept": [
+        "ops-core/verify.sh x86-msr-syscall-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-7916"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7918",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-gdt-tss-ist",
+      "title": "Per-CPU GDT, TSS, and IST stack bring-up",
+      "goal": "Per-CPU GDT, TSS, and IST stack bring-up",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-tss-ist exits 0"
+      ],
+      "depends_on": [
+        "rbos-7917"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7919",
+      "tier": 2,
+      "layer": 5,
+      "component": "fat32-readonly-driver",
+      "title": "Read-only FAT32 block driver with directory traversal",
+      "goal": "Read-only FAT32 block driver with directory traversal",
+      "accept": [
+        "ops-core/verify.sh fat32-readonly-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-7918"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7920",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-initramfs-user-shell",
+      "title": "QEMU bootable initramfs with ring-3 user shell",
+      "goal": "QEMU bootable initramfs with ring-3 user shell",
+      "accept": [
+        "ops-core/verify.sh qemu-initramfs-user-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-7919"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7921",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-paging-4level",
+      "title": "4-level x86-64 paging and higher-half kernel map",
+      "goal": "4-level x86-64 paging and higher-half kernel map",
+      "accept": [
+        "ops-core/verify.sh x86-paging-4level exits 0"
+      ],
+      "depends_on": [
+        "rbos-7920"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7922",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-page-fault-handler",
+      "title": "Kernel page-fault decode and demand mapping",
+      "goal": "Kernel page-fault decode and demand mapping",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-page-fault-handler exits 0"
+      ],
+      "depends_on": [
+        "rbos-7921"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7923",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-pci-queue-transport",
+      "title": "Virtio PCI modern transport and virtqueue setup",
+      "goal": "Virtio PCI modern transport and virtqueue setup",
+      "accept": [
+        "ops-core/verify.sh virtio-pci-queue-transport exits 0"
+      ],
+      "depends_on": [
+        "rbos-7922"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7924",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-blk-block-device",
+      "title": "Virtio block device read/write driver",
+      "goal": "Virtio block device read/write driver",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-block-device exits 0"
+      ],
+      "depends_on": [
+        "rbos-7923"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7925",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-path-walk-mount",
+      "title": "VFS path resolution with mount points and dentry cache",
+      "goal": "VFS path resolution with mount points and dentry cache",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-7924"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7926",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-regular-file-read-write",
+      "title": "VFS regular-file open/read/write/close pipeline",
+      "goal": "VFS regular-file open/read/write/close pipeline",
+      "accept": [
+        "ops-core/verify.sh vfs-regular-file-read-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-7925"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7927",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-smoke-test",
+      "title": "QEMU headless boot and userland smoke gate",
+      "goal": "QEMU headless boot and userland smoke gate",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-smoke-test exits 0"
+      ],
+      "depends_on": [
+        "rbos-7926"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7928",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-tss-rsp0-ring-transition-stack",
+      "title": "x86 TSS RSP0 ring-transition stack setup",
+      "goal": "x86 TSS RSP0 ring-transition stack setup",
+      "accept": [
+        "ops-core/verify.sh x86-tss-rsp0-ring-transition-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-7927"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7929",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-ioapic-legacy-irq-mask",
+      "title": "IOAPIC legacy IRQ mask and EOI routing",
+      "goal": "IOAPIC legacy IRQ mask and EOI routing",
+      "accept": [
+        "ops-core/verify.sh driver-ioapic-legacy-irq-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-7928"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7930",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-negative-dentry-lookup-cache",
+      "title": "VFS negative dentry lookup cache",
+      "goal": "VFS negative dentry lookup cache",
+      "accept": [
+        "ops-core/verify.sh vfs-negative-dentry-lookup-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-7929"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7931",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-serial-getty-smoke",
+      "title": "QEMU serial getty and login prompt smoke test",
+      "goal": "QEMU serial getty and login prompt smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-serial-getty-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7930"
       ],
       "status": "pending",
       "timeout_min": 120
