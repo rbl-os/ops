@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7754,
+  "pending": 7772,
   "completed": 30,
   "phases": [
     {
@@ -124645,6 +124645,294 @@
       ],
       "depends_on": [
         "rbos-7783"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7785",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-smap-smep-guard",
+      "title": "x86 SMAP/SMEP Supervisor Access Guard",
+      "goal": "x86 SMAP/SMEP Supervisor Access Guard",
+      "accept": [
+        "ops-core/verify.sh x86-smap-smep-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-7784"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7786",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-migration-numa",
+      "title": "NUMA-Aware Page Migration and Placement",
+      "goal": "NUMA-Aware Page Migration and Placement",
+      "accept": [
+        "ops-core/verify.sh mm-page-migration-numa exits 0"
+      ],
+      "depends_on": [
+        "rbos-7785"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7787",
+      "tier": 1,
+      "layer": 3,
+      "component": "nvme-prp-sgl-dma",
+      "title": "NVMe PRP and SGL DMA Descriptor Builder",
+      "goal": "NVMe PRP and SGL DMA Descriptor Builder",
+      "accept": [
+        "ops-core/verify.sh nvme-prp-sgl-dma exits 0"
+      ],
+      "depends_on": [
+        "rbos-7786"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7788",
+      "tier": 2,
+      "layer": 3,
+      "component": "ahci-ncq-command-slot",
+      "title": "AHCI Native Command Queuing Command Slots",
+      "goal": "AHCI Native Command Queuing Command Slots",
+      "accept": [
+        "ops-core/verify.sh ahci-ncq-command-slot exits 0"
+      ],
+      "depends_on": [
+        "rbos-7787"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7789",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fscrypt-keyring",
+      "title": "VFS fscrypt Per-File Encryption with Keyring",
+      "goal": "VFS fscrypt Per-File Encryption with Keyring",
+      "accept": [
+        "ops-core/verify.sh vfs-fscrypt-keyring exits 0"
+      ],
+      "depends_on": [
+        "rbos-7788"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7790",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-iommu-dma-isolation-harness",
+      "title": "QEMU IOMMU DMA Isolation Verification Harness",
+      "goal": "QEMU IOMMU DMA Isolation Verification Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-iommu-dma-isolation-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-7789"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7791",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-svm-vmcb-launch",
+      "title": "AMD-V SVM VMCB Launch and Exit Dispatch",
+      "goal": "AMD-V SVM VMCB Launch and Exit Dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-svm-vmcb-launch exits 0"
+      ],
+      "depends_on": [
+        "rbos-7790"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7792",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-owner-lru",
+      "title": "Per-Cgroup Page Owner Tracking and LRU Eviction",
+      "goal": "Per-Cgroup Page Owner Tracking and LRU Eviction",
+      "accept": [
+        "ops-core/verify.sh mm-page-owner-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-7791"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7793",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-rcu-nocb",
+      "title": "RCU NOCB Offloaded Callback Threads",
+      "goal": "RCU NOCB Offloaded Callback Threads",
+      "accept": [
+        "ops-core/verify.sh kernel-rcu-nocb exits 0"
+      ],
+      "depends_on": [
+        "rbos-7792"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7794",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-pressure-psi",
+      "title": "Pressure Stall Information Counters and Triggers",
+      "goal": "Pressure Stall Information Counters and Triggers",
+      "accept": [
+        "ops-core/verify.sh sched-pressure-psi exits 0"
+      ],
+      "depends_on": [
+        "rbos-7793"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7795",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-i2c-hid",
+      "title": "I2C HID Transport and Report Descriptor Parsing",
+      "goal": "I2C HID Transport and Report Descriptor Parsing",
+      "accept": [
+        "ops-core/verify.sh driver-i2c-hid exits 0"
+      ],
+      "depends_on": [
+        "rbos-7794"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7796",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-zns",
+      "title": "NVMe Zoned Namespace Command Support",
+      "goal": "NVMe Zoned Namespace Command Support",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-zns exits 0"
+      ],
+      "depends_on": [
+        "rbos-7795"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7797",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fuse-passthrough",
+      "title": "FUSE Passthrough File Descriptor Backing",
+      "goal": "FUSE Passthrough File Descriptor Backing",
+      "accept": [
+        "ops-core/verify.sh vfs-fuse-passthrough exits 0"
+      ],
+      "depends_on": [
+        "rbos-7796"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7798",
+      "tier": 2,
+      "layer": 5,
+      "component": "ipc-pidfd-open",
+      "title": "pidfd_open and Process Handle Signaling",
+      "goal": "pidfd_open and Process Handle Signaling",
+      "accept": [
+        "ops-core/verify.sh ipc-pidfd-open exits 0"
+      ],
+      "depends_on": [
+        "rbos-7797"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7799",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-resolver",
+      "title": "Libc Stub Resolver with Search Domains and Retry",
+      "goal": "Libc Stub Resolver with Search Domains and Retry",
+      "accept": [
+        "ops-core/verify.sh userland-libc-resolver exits 0"
+      ],
+      "depends_on": [
+        "rbos-7798"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7800",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-boot",
+      "title": "QEMU SMP Boot and Per-CPU Startup Harness",
+      "goal": "QEMU SMP Boot and Per-CPU Startup Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-7799"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7801",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-virtio-rng-driver",
+      "title": "Kernel virtio-rng driver and entropy feed",
+      "goal": "Kernel virtio-rng driver and entropy feed",
+      "accept": [
+        "ops-core/verify.sh kernel-virtio-rng-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-7800"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7802",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-crng-chacha20",
+      "title": "Kernel CRNG with ChaCha20 and per-CPU reseeding",
+      "goal": "Kernel CRNG with ChaCha20 and per-CPU reseeding",
+      "accept": [
+        "ops-core/verify.sh kernel-crng-chacha20 exits 0"
+      ],
+      "depends_on": [
+        "rbos-7801"
       ],
       "status": "pending",
       "timeout_min": 120
