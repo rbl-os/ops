@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7792,
+  "pending": 7811,
   "completed": 30,
   "phases": [
     {
@@ -125271,6 +125271,310 @@
       ],
       "depends_on": [
         "rbos-7822"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7824",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-64-vmx-apicv-interrupt-window",
+      "title": "VMX APICv virtual interrupt delivery and interrupt-window exiting",
+      "goal": "VMX APICv virtual interrupt delivery and interrupt-window exiting",
+      "accept": [
+        "ops-core/verify.sh x86-64-vmx-apicv-interrupt-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-7823"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7825",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-slab-memcg-charge-reclaim",
+      "title": "Per-memcg slab accounting, charging, and reclaim",
+      "goal": "Per-memcg slab accounting, charging, and reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-slab-memcg-charge-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-7824"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7826",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-cgroup-cpu-max-burst",
+      "title": "Cgroup v2 cpu.max quota with burstable runtime borrowing",
+      "goal": "Cgroup v2 cpu.max quota with burstable runtime borrowing",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-cgroup-cpu-max-burst exits 0"
+      ],
+      "depends_on": [
+        "rbos-7825"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7827",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-xhci-usb-hid-nkro-led",
+      "title": "XHCI USB HID NKRO report parsing and LED output reports",
+      "goal": "XHCI USB HID NKRO report parsing and LED output reports",
+      "accept": [
+        "ops-core/verify.sh driver-xhci-usb-hid-nkro-led exits 0"
+      ],
+      "depends_on": [
+        "rbos-7826"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7828",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-snd-pcm-stream",
+      "title": "Virtio-snd PCM playback and capture stream lifecycle",
+      "goal": "Virtio-snd PCM playback and capture stream lifecycle",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-snd-pcm-stream exits 0"
+      ],
+      "depends_on": [
+        "rbos-7827"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7829",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-erofs-dax-shared-mmap",
+      "title": "EROFS DAX direct access and shared file mmap",
+      "goal": "EROFS DAX direct access and shared file mmap",
+      "accept": [
+        "ops-core/verify.sh fs-erofs-dax-shared-mmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-7828"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7830",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-setattr-propagation",
+      "title": "VFS mount_setattr propagation and attribute updates",
+      "goal": "VFS mount_setattr propagation and attribute updates",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-setattr-propagation exits 0"
+      ],
+      "depends_on": [
+        "rbos-7829"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7831",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-systemd-resolved-cache",
+      "title": "systemd-resolved-compatible caching stub resolver daemon",
+      "goal": "systemd-resolved-compatible caching stub resolver daemon",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-systemd-resolved-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-7830"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7832",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-efi-stub-measure",
+      "title": "EFI unified kernel image measurement and stub verification tool",
+      "goal": "EFI unified kernel image measurement and stub verification tool",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-efi-stub-measure exits 0"
+      ],
+      "depends_on": [
+        "rbos-7831"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7833",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-snd-pcm-smoke",
+      "title": "QEMU virtio-snd PCM playback and capture smoke harness",
+      "goal": "QEMU virtio-snd PCM playback and capture smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-snd-pcm-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7832"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7834",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pat-mtrr-wc-mapping",
+      "title": "x86 PAT/MTRR write-combining memory type validation",
+      "goal": "x86 PAT/MTRR write-combining memory type validation",
+      "accept": [
+        "ops-core/verify.sh x86-pat-mtrr-wc-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-7833"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7835",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-table-soft-dirty-walk",
+      "title": "Page-table soft-dirty bit tracking and write-protect walk",
+      "goal": "Page-table soft-dirty bit tracking and write-protect walk",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-soft-dirty-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-7834"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7836",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-soft-dirty-proc-reset",
+      "title": "Per-mm soft-dirty state and proc reset interface",
+      "goal": "Per-mm soft-dirty state and proc reset interface",
+      "accept": [
+        "ops-core/verify.sh kernel-soft-dirty-proc-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-7835"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7837",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-fw-slot-activate",
+      "title": "NVMe firmware download and slot activation flow",
+      "goal": "NVMe firmware download and slot activation flow",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-fw-slot-activate exits 0"
+      ],
+      "depends_on": [
+        "rbos-7836"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7838",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-open-by-handle-capability",
+      "title": "VFS open-by-handle resolution with capability checks",
+      "goal": "VFS open-by-handle resolution with capability checks",
+      "accept": [
+        "ops-core/verify.sh vfs-open-by-handle-capability exits 0"
+      ],
+      "depends_on": [
+        "rbos-7837"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7839",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-coredump-pipe-capture",
+      "title": "rbos coredump pipe capture and metadata writer",
+      "goal": "rbos coredump pipe capture and metadata writer",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coredump-pipe-capture exits 0"
+      ],
+      "depends_on": [
+        "rbos-7838"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7840",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-kexec-crashkernel-loader",
+      "title": "rbos kexec crashkernel segment loader",
+      "goal": "rbos kexec crashkernel segment loader",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-kexec-crashkernel-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-7839"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7841",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-soft-dirty-migrate-smoke",
+      "title": "QEMU smoke test for soft-dirty migration tracking",
+      "goal": "QEMU smoke test for soft-dirty migration tracking",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-soft-dirty-migrate-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7840"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7842",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-coredump-pipe-smoke",
+      "title": "QEMU smoke test for coredump pipe completion",
+      "goal": "QEMU smoke test for coredump pipe completion",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-coredump-pipe-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7841"
       ],
       "status": "pending",
       "timeout_min": 120
