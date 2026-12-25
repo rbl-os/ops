@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7771,
+  "pending": 7792,
   "completed": 30,
   "phases": [
     {
@@ -124935,6 +124935,342 @@
       ],
       "depends_on": [
         "rbos-7801"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7803",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-64-fred-return-stack",
+      "title": "FRED Return-Stack Switching and Event Stack Validation",
+      "goal": "FRED Return-Stack Switching and Event Stack Validation",
+      "accept": [
+        "ops-core/verify.sh x86-64-fred-return-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-7802"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7804",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-writeback-dirty-throttle",
+      "title": "Dirty-Page Writeback Throttling and Per-BDI Ratelimiting",
+      "goal": "Dirty-Page Writeback Throttling and Per-BDI Ratelimiting",
+      "accept": [
+        "ops-core/verify.sh mm-page-writeback-dirty-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-7803"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7805",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-uclamp-min",
+      "title": "Per-Task Utilization Clamping with Minimum and Maximum Bounds",
+      "goal": "Per-Task Utilization Clamping with Minimum and Maximum Bounds",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-uclamp-min exits 0"
+      ],
+      "depends_on": [
+        "rbos-7804"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7806",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-fs-shared-dir",
+      "title": "Virtio-FS Shared Directory Transport and Tag Discovery",
+      "goal": "Virtio-FS Shared Directory Transport and Tag Discovery",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-fs-shared-dir exits 0"
+      ],
+      "depends_on": [
+        "rbos-7805"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7807",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-sgl-metadata",
+      "title": "NVMe SGL Data and Metadata Descriptor Encoding",
+      "goal": "NVMe SGL Data and Metadata Descriptor Encoding",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-sgl-metadata exits 0"
+      ],
+      "depends_on": [
+        "rbos-7806"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7808",
+      "tier": 2,
+      "layer": 5,
+      "component": "ipc-timerfd-absolute",
+      "title": "Absolute TFD_TIMER_ABSTIME Timerfd Expirations",
+      "goal": "Absolute TFD_TIMER_ABSTIME Timerfd Expirations",
+      "accept": [
+        "ops-core/verify.sh ipc-timerfd-absolute exits 0"
+      ],
+      "depends_on": [
+        "rbos-7807"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7809",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-openat2-dirfd-resolve",
+      "title": "openat2 RESOLVE_IN_ROOT and Dirfd Scoped Path Resolution",
+      "goal": "openat2 RESOLVE_IN_ROOT and Dirfd Scoped Path Resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-openat2-dirfd-resolve exits 0"
+      ],
+      "depends_on": [
+        "rbos-7808"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7810",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-sh-job-notify",
+      "title": "Shell Job-State Notifications for Interactive Foreground/Background Control",
+      "goal": "Shell Job-State Notifications for Interactive Foreground/Background Control",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-sh-job-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-7809"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7811",
+      "tier": 2,
+      "layer": 6,
+      "component": "kernel-vdso-clock-gettime",
+      "title": "Kernel vDSO Clock_gettime and Time Namespace Data Page",
+      "goal": "Kernel vDSO Clock_gettime and Time Namespace Data Page",
+      "accept": [
+        "ops-core/verify.sh kernel-vdso-clock-gettime exits 0"
+      ],
+      "depends_on": [
+        "rbos-7810"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7812",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtiofs-mount-harness",
+      "title": "QEMU Virtio-FS Mount and Host-Share Verification Harness",
+      "goal": "QEMU Virtio-FS Mount and Host-Share Verification Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtiofs-mount-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-7811"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7813",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-fsgs-base-swap",
+      "title": "x86 FSGSBASE swapgs and per-CPU base switching",
+      "goal": "x86 FSGSBASE swapgs and per-CPU base switching",
+      "accept": [
+        "ops-core/verify.sh x86-fsgs-base-swap exits 0"
+      ],
+      "depends_on": [
+        "rbos-7812"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7814",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-64-shadow-stack-cet",
+      "title": "x86-64 CET shadow stack enablement and #CP handling",
+      "goal": "x86-64 CET shadow stack enablement and #CP handling",
+      "accept": [
+        "ops-core/verify.sh x86-64-shadow-stack-cet exits 0"
+      ],
+      "depends_on": [
+        "rbos-7813"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7815",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-kaslr-physmap-randomize",
+      "title": "Kernel physmap and kernel text KASLR randomization",
+      "goal": "Kernel physmap and kernel text KASLR randomization",
+      "accept": [
+        "ops-core/verify.sh mm-kaslr-physmap-randomize exits 0"
+      ],
+      "depends_on": [
+        "rbos-7814"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7816",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-preempt-rt-mutex-pi",
+      "title": "Priority-inheritance rt-mutex with deadline boosting",
+      "goal": "Priority-inheritance rt-mutex with deadline boosting",
+      "accept": [
+        "ops-core/verify.sh kernel-preempt-rt-mutex-pi exits 0"
+      ],
+      "depends_on": [
+        "rbos-7815"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7817",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-hrtimer-cpu-migration",
+      "title": "High-resolution timer migration and CPU hotplug rebinding",
+      "goal": "High-resolution timer migration and CPU hotplug rebinding",
+      "accept": [
+        "ops-core/verify.sh kernel-hrtimer-cpu-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-7816"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7818",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-xhci-iso-ring",
+      "title": "USB audio isochronous transfer ring scheduling",
+      "goal": "USB audio isochronous transfer ring scheduling",
+      "accept": [
+        "ops-core/verify.sh driver-usb-xhci-iso-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-7817"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7819",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-cet-iso-audio-harness",
+      "title": "QEMU boot harness for CET shadow stack and USB audio ISO streams",
+      "goal": "QEMU boot harness for CET shadow stack and USB audio ISO streams",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-cet-iso-audio-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-7818"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7820",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-pcp-drain-high-order",
+      "title": "Per-CPU page-list high-order drain and watermark batching",
+      "goal": "Per-CPU page-list high-order drain and watermark batching",
+      "accept": [
+        "ops-core/verify.sh kernel-pcp-drain-high-order exits 0"
+      ],
+      "depends_on": [
+        "rbos-7819"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7821",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-mq-irq-affinity",
+      "title": "Virtio-net multiqueue receive steering and per-queue MSI-X affinity",
+      "goal": "Virtio-net multiqueue receive steering and per-queue MSI-X affinity",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-mq-irq-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-7820"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7822",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-remount-atomic-reconfigure",
+      "title": "Atomic VFS remount and mount-flag reconfiguration",
+      "goal": "Atomic VFS remount and mount-flag reconfiguration",
+      "accept": [
+        "ops-core/verify.sh vfs-remount-atomic-reconfigure exits 0"
+      ],
+      "depends_on": [
+        "rbos-7821"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7823",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-userland-shell-virtio-console",
+      "title": "QEMU userland shell and virtio-console boot verification harness",
+      "goal": "QEMU userland shell and virtio-console boot verification harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-userland-shell-virtio-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-7822"
       ],
       "status": "pending",
       "timeout_min": 120
