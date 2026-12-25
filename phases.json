@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7852,
+  "pending": 7863,
   "completed": 30,
   "phases": [
     {
@@ -126231,6 +126231,182 @@
       ],
       "depends_on": [
         "rbos-7882"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7884",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-gdt-tss-ist-bootstrap",
+      "title": "x86 GDT, TSS, and IST bootstrap",
+      "goal": "x86 GDT, TSS, and IST bootstrap",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-tss-ist-bootstrap exits 0"
+      ],
+      "depends_on": [
+        "rbos-7883"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7885",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-physical-frame-bitmap",
+      "title": "Physical frame allocator with reserved-region bitmap",
+      "goal": "Physical frame allocator with reserved-region bitmap",
+      "accept": [
+        "ops-core/verify.sh x86-physical-frame-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-7884"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7886",
+      "tier": 1,
+      "layer": 3,
+      "component": "ahci-port-dma-engine",
+      "title": "AHCI port DMA command and completion engine",
+      "goal": "AHCI port DMA command and completion engine",
+      "accept": [
+        "ops-core/verify.sh ahci-port-dma-engine exits 0"
+      ],
+      "depends_on": [
+        "rbos-7885"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7887",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-elf64-loader",
+      "title": "ELF64 userland loader and initial process image",
+      "goal": "ELF64 userland loader and initial process image",
+      "accept": [
+        "ops-core/verify.sh userland-elf64-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-7886"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7888",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-fw-cfg-exit-status",
+      "title": "QEMU fw_cfg and test-exit harness integration",
+      "goal": "QEMU fw_cfg and test-exit harness integration",
+      "accept": [
+        "ops-core/verify.sh qemu-fw-cfg-exit-status exits 0"
+      ],
+      "depends_on": [
+        "rbos-7887"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7889",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-higher-half-paging",
+      "title": "Higher-half kernel virtual address space mapping",
+      "goal": "Higher-half kernel virtual address space mapping",
+      "accept": [
+        "ops-core/verify.sh x86-higher-half-paging exits 0"
+      ],
+      "depends_on": [
+        "rbos-7888"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7890",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-smp-startup-ipi",
+      "title": "SMP application processor startup via INIT-SIPI-SIPI",
+      "goal": "SMP application processor startup via INIT-SIPI-SIPI",
+      "accept": [
+        "ops-core/verify.sh x86-smp-startup-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-7889"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7891",
+      "tier": 1,
+      "layer": 4,
+      "component": "block-bio-request-layer",
+      "title": "Block I/O request abstraction and device routing",
+      "goal": "Block I/O request abstraction and device routing",
+      "accept": [
+        "ops-core/verify.sh block-bio-request-layer exits 0"
+      ],
+      "depends_on": [
+        "rbos-7890"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7892",
+      "tier": 1,
+      "layer": 5,
+      "component": "scheduler-runqueue-context-switch",
+      "title": "Preemptive runqueue scheduler and context switch",
+      "goal": "Preemptive runqueue scheduler and context switch",
+      "accept": [
+        "ops-core/verify.sh scheduler-runqueue-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-7891"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7893",
+      "tier": 1,
+      "layer": 5,
+      "component": "elf64-user-stack-argv",
+      "title": "ELF64 user process stack setup with argv and auxv",
+      "goal": "ELF64 user process stack setup with argv and auxv",
+      "accept": [
+        "ops-core/verify.sh elf64-user-stack-argv exits 0"
+      ],
+      "depends_on": [
+        "rbos-7892"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7894",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-serial-console-harness",
+      "title": "QEMU serial console test harness and structured boot markers",
+      "goal": "QEMU serial console test harness and structured boot markers",
+      "accept": [
+        "ops-core/verify.sh qemu-serial-console-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-7893"
       ],
       "status": "pending",
       "timeout_min": 120
