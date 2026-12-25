@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8160,
+  "pending": 8175,
   "completed": 30,
   "phases": [
     {
@@ -131213,6 +131213,246 @@
       ],
       "depends_on": [
         "rbos-8193"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8195",
+      "tier": 2,
+      "layer": 1,
+      "component": "boot-multiboot2-module-manifest",
+      "title": "Multiboot2 Boot: Module Manifest Parsing & Initrd Handoff",
+      "goal": "Multiboot2 Boot: Module Manifest Parsing & Initrd Handoff",
+      "accept": [
+        "ops-core/verify.sh boot-multiboot2-module-manifest exits 0"
+      ],
+      "depends_on": [
+        "rbos-8194"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8196",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kernel-page-table-audit",
+      "title": "Memory Management: Kernel Mapping Audit & W^X Page-Table Validation",
+      "goal": "Memory Management: Kernel Mapping Audit & W^X Page-Table Validation",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-page-table-audit exits 0"
+      ],
+      "depends_on": [
+        "rbos-8195"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8197",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-unix-socket-pair",
+      "title": "IPC: AF_UNIX Stream Socket Pair & SCM_RIGHTS Handoff",
+      "goal": "IPC: AF_UNIX Stream Socket Pair & SCM_RIGHTS Handoff",
+      "accept": [
+        "ops-core/verify.sh ipc-unix-socket-pair exits 0"
+      ],
+      "depends_on": [
+        "rbos-8196"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8198",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-io-namespace",
+      "title": "Driver: NVMe I/O Queue, PRP Mapping & Namespace Block Requests",
+      "goal": "Driver: NVMe I/O Queue, PRP Mapping & Namespace Block Requests",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-io-namespace exits 0"
+      ],
+      "depends_on": [
+        "rbos-8197"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8199",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dynamic-elf-loader",
+      "title": "Userland: ELF64 Dynamic Linker with DT_NEEDED Resolution & RELRO",
+      "goal": "Userland: ELF64 Dynamic Linker with DT_NEEDED Resolution & RELRO",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-elf-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-8198"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8200",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-rootfs-boot",
+      "title": "QEMU Harness: NVMe Root Filesystem Boot & Init Smoke Test",
+      "goal": "QEMU Harness: NVMe Root Filesystem Boot & Init Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-rootfs-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-8199"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8201",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-idt-page-fault-decode",
+      "title": "IDT vector table and page-fault diagnostics",
+      "goal": "IDT vector table and page-fault diagnostics",
+      "accept": [
+        "ops-core/verify.sh x86-idt-page-fault-decode exits 0"
+      ],
+      "depends_on": [
+        "rbos-8200"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8202",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vma-mmap-munmap",
+      "title": "Per-process VMA map with mmap and munmap",
+      "goal": "Per-process VMA map with mmap and munmap",
+      "accept": [
+        "ops-core/verify.sh mm-vma-mmap-munmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-8201"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8203",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-rbtree-cfs-runqueue",
+      "title": "Red-black-tree fair scheduler runqueue",
+      "goal": "Red-black-tree fair scheduler runqueue",
+      "accept": [
+        "ops-core/verify.sh sched-rbtree-cfs-runqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8202"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8204",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-blk-queue",
+      "title": "Virtio block device request queue",
+      "goal": "Virtio block device request queue",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8203"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8205",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-spawn-wait",
+      "title": "Userland process spawn and wait lifecycle",
+      "goal": "Userland process spawn and wait lifecycle",
+      "accept": [
+        "ops-core/verify.sh userland-posix-spawn-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-8204"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8206",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-rootfs-smoke",
+      "title": "QEMU virtio rootfs boot smoke phase",
+      "goal": "QEMU virtio rootfs boot smoke phase",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-rootfs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8205"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8207",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-slab-kernel-allocator",
+      "title": "Slab and kmalloc kernel heap over buddy PFNs",
+      "goal": "Slab and kmalloc kernel heap over buddy PFNs",
+      "accept": [
+        "ops-core/verify.sh mm-slab-kernel-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-8206"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8208",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-nvme-msix-interrupts",
+      "title": "NVMe MSI-X queue completion interrupts",
+      "goal": "NVMe MSI-X queue completion interrupts",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-msix-interrupts exits 0"
+      ],
+      "depends_on": [
+        "rbos-8207"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8209",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-write-allocate",
+      "title": "ext2 write allocation and metadata commit",
+      "goal": "ext2 write allocation and metadata commit",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-write-allocate exits 0"
+      ],
+      "depends_on": [
+        "rbos-8208"
       ],
       "status": "pending",
       "timeout_min": 120
