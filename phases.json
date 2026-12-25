@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8243,
+  "pending": 8267,
   "completed": 30,
   "phases": [
     {
@@ -132541,6 +132541,390 @@
       ],
       "depends_on": [
         "rbos-8276"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8278",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vtd-dmar-context-cache-invalidate",
+      "title": "VT-d DMAR Context Cache Invalidation",
+      "goal": "VT-d DMAR Context Cache Invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-context-cache-invalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-8277"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8279",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vtd-dmar-iotlb-sync",
+      "title": "VT-d DMAR IOTLB Synchronization",
+      "goal": "VT-d DMAR IOTLB Synchronization",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-iotlb-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-8278"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8280",
+      "tier": 2,
+      "layer": 4,
+      "component": "xhci-transfer-ring-dequeue",
+      "title": "xHCI Transfer Ring Dequeue Advancement",
+      "goal": "xHCI Transfer Ring Dequeue Advancement",
+      "accept": [
+        "ops-core/verify.sh xhci-transfer-ring-dequeue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8279"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8281",
+      "tier": 2,
+      "layer": 4,
+      "component": "xhci-interrupter-event-ring-ack",
+      "title": "xHCI Interrupter Event Ring Acknowledgement",
+      "goal": "xHCI Interrupter Event Ring Acknowledgement",
+      "accept": [
+        "ops-core/verify.sh xhci-interrupter-event-ring-ack exits 0"
+      ],
+      "depends_on": [
+        "rbos-8280"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8282",
+      "tier": 2,
+      "layer": 4,
+      "component": "xhci-usb-bot-scsi-command",
+      "title": "xHCI USB Bulk-Only SCSI Command Transport",
+      "goal": "xHCI USB Bulk-Only SCSI Command Transport",
+      "accept": [
+        "ops-core/verify.sh xhci-usb-bot-scsi-command exits 0"
+      ],
+      "depends_on": [
+        "rbos-8281"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8283",
+      "tier": 2,
+      "layer": 4,
+      "component": "usb-scsi-inquiry-command",
+      "title": "USB SCSI INQUIRY Command Builder",
+      "goal": "USB SCSI INQUIRY Command Builder",
+      "accept": [
+        "ops-core/verify.sh usb-scsi-inquiry-command exits 0"
+      ],
+      "depends_on": [
+        "rbos-8282"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8284",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-devtmpfs-usb-device-nodes",
+      "title": "VFS devtmpfs USB Device Node Publication",
+      "goal": "VFS devtmpfs USB Device Node Publication",
+      "accept": [
+        "ops-core/verify.sh vfs-devtmpfs-usb-device-nodes exits 0"
+      ],
+      "depends_on": [
+        "rbos-8283"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8285",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-usb-hotplug-daemon",
+      "title": "Userland USB Hotplug Daemon",
+      "goal": "Userland USB Hotplug Daemon",
+      "accept": [
+        "ops-core/verify.sh userland-usb-hotplug-daemon exits 0"
+      ],
+      "depends_on": [
+        "rbos-8284"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8286",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-xhci-hub-smoke",
+      "title": "QEMU xHCI Hub Enumeration Smoke Harness",
+      "goal": "QEMU xHCI Hub Enumeration Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-xhci-hub-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8285"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8287",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-usb-storage-smoke",
+      "title": "QEMU USB Storage Read Smoke Harness",
+      "goal": "QEMU USB Storage Read Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-usb-storage-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8286"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8288",
+      "tier": 1,
+      "layer": 2,
+      "component": "acpi-madt-cpu-apic-enumeration",
+      "title": "ACPI MADT CPU and IOAPIC Enumeration",
+      "goal": "ACPI MADT CPU and IOAPIC Enumeration",
+      "accept": [
+        "ops-core/verify.sh acpi-madt-cpu-apic-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-8287"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8289",
+      "tier": 1,
+      "layer": 3,
+      "component": "nvme-io-submission-queue",
+      "title": "NVMe I/O Completion and Submission Queue Pair Setup",
+      "goal": "NVMe I/O Completion and Submission Queue Pair Setup",
+      "accept": [
+        "ops-core/verify.sh nvme-io-submission-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8288"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8290",
+      "tier": 2,
+      "layer": 3,
+      "component": "nvme-block-device-registration",
+      "title": "NVMe Namespace Block Device Registration and Request Dispatch",
+      "goal": "NVMe Namespace Block Device Registration and Request Dispatch",
+      "accept": [
+        "ops-core/verify.sh nvme-block-device-registration exits 0"
+      ],
+      "depends_on": [
+        "rbos-8289"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8291",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-path-permission-check",
+      "title": "VFS Path Walk Permission Enforcement",
+      "goal": "VFS Path Walk Permission Enforcement",
+      "accept": [
+        "ops-core/verify.sh vfs-path-permission-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-8290"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8292",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dcache-invalidation",
+      "title": "VFS Dentry Cache Invalidation and Revalidation",
+      "goal": "VFS Dentry Cache Invalidation and Revalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-invalidation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8291"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8293",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-block-allocation-bitmap",
+      "title": "Ext2 Inode and Block Bitmap Allocation",
+      "goal": "Ext2 Inode and Block Bitmap Allocation",
+      "accept": [
+        "ops-core/verify.sh ext2-block-allocation-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-8292"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8294",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-file-write-path",
+      "title": "Ext2 Buffered File Write and Truncate Path",
+      "goal": "Ext2 Buffered File Write and Truncate Path",
+      "accept": [
+        "ops-core/verify.sh ext2-file-write-path exits 0"
+      ],
+      "depends_on": [
+        "rbos-8293"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8295",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-directory-create-unlink",
+      "title": "Ext2 Directory Entry Creation, Lookup, and Unlink",
+      "goal": "Ext2 Directory Entry Creation, Lookup, and Unlink",
+      "accept": [
+        "ops-core/verify.sh ext2-directory-create-unlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-8294"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8296",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-shell-pipeline-redirection",
+      "title": "Userland Shell Pipelines and File Redirection",
+      "goal": "Userland Shell Pipelines and File Redirection",
+      "accept": [
+        "ops-core/verify.sh userland-shell-pipeline-redirection exits 0"
+      ],
+      "depends_on": [
+        "rbos-8295"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8297",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ext2-write-persistence-smoke",
+      "title": "QEMU Ext2 Write and Reboot Persistence Smoke Test",
+      "goal": "QEMU Ext2 Write and Reboot Persistence Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ext2-write-persistence-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8296"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8298",
+      "tier": 2,
+      "layer": 3,
+      "component": "nvme-namespace-identify",
+      "title": "NVMe Identify Namespace geometry and LBA format discovery",
+      "goal": "NVMe Identify Namespace geometry and LBA format discovery",
+      "accept": [
+        "ops-core/verify.sh nvme-namespace-identify exits 0"
+      ],
+      "depends_on": [
+        "rbos-8297"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8299",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-inode-lifecycle",
+      "title": "VFS inode allocation, reference counting and eviction lifecycle",
+      "goal": "VFS inode allocation, reference counting and eviction lifecycle",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-lifecycle exits 0"
+      ],
+      "depends_on": [
+        "rbos-8298"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8300",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-inode-allocation-bitmap",
+      "title": "Ext2 inode bitmap allocation and deallocation",
+      "goal": "Ext2 inode bitmap allocation and deallocation",
+      "accept": [
+        "ops-core/verify.sh ext2-inode-allocation-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-8299"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8301",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-console-tty-line-discipline",
+      "title": "Userland console TTY line discipline over serial input",
+      "goal": "Userland console TTY line discipline over serial input",
+      "accept": [
+        "ops-core/verify.sh userland-console-tty-line-discipline exits 0"
+      ],
+      "depends_on": [
+        "rbos-8300"
       ],
       "status": "pending",
       "timeout_min": 120
