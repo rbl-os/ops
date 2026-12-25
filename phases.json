@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8489,
+  "pending": 8512,
   "completed": 30,
   "phases": [
     {
@@ -136477,6 +136477,374 @@
       ],
       "depends_on": [
         "rbos-8522"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8524",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-double-fault-stack",
+      "title": "x86-64 Double-Fault IST Stack and Panic Diagnostics",
+      "goal": "x86-64 Double-Fault IST Stack and Panic Diagnostics",
+      "accept": [
+        "ops-core/verify.sh x86-double-fault-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-8523"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8525",
+      "tier": 2,
+      "layer": 2,
+      "component": "slab-percpu-cache",
+      "title": "Per-CPU Slab Caches and Magazine Refill Drain",
+      "goal": "Per-CPU Slab Caches and Magazine Refill Drain",
+      "accept": [
+        "ops-core/verify.sh slab-percpu-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-8524"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8526",
+      "tier": 2,
+      "layer": 3,
+      "component": "smp-tlb-shootdown",
+      "title": "SMP TLB Shootdown IPI and Generation Counter",
+      "goal": "SMP TLB Shootdown IPI and Generation Counter",
+      "accept": [
+        "ops-core/verify.sh smp-tlb-shootdown exits 0"
+      ],
+      "depends_on": [
+        "rbos-8525"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8527",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-msi-x-vector-alloc",
+      "title": "PCI MSI-X Table Allocation and Vector Routing",
+      "goal": "PCI MSI-X Table Allocation and Vector Routing",
+      "accept": [
+        "ops-core/verify.sh pci-msi-x-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-8526"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8528",
+      "tier": 2,
+      "layer": 4,
+      "component": "nvme-admin-queue-init",
+      "title": "NVMe Admin Queue Pair Initialization and Identify Probe",
+      "goal": "NVMe Admin Queue Pair Initialization and Identify Probe",
+      "accept": [
+        "ops-core/verify.sh nvme-admin-queue-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-8527"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8529",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dentry-revalidate",
+      "title": "VFS Dentry Revalidation and Mount Crossing",
+      "goal": "VFS Dentry Revalidation and Mount Crossing",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-revalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-8528"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8530",
+      "tier": 2,
+      "layer": 6,
+      "component": "elf-auxv-stack-builder",
+      "title": "ELF User Stack Construction with Auxiliary Vector",
+      "goal": "ELF User Stack Construction with Auxiliary Vector",
+      "accept": [
+        "ops-core/verify.sh elf-auxv-stack-builder exits 0"
+      ],
+      "depends_on": [
+        "rbos-8529"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8531",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-init-reap",
+      "title": "Userland Init Child Reaping and Signal Forwarding",
+      "goal": "Userland Init Child Reaping and Signal Forwarding",
+      "accept": [
+        "ops-core/verify.sh userland-init-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-8530"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8532",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-snapshot-runner",
+      "title": "QEMU Snapshot Boot and Deterministic Test Runner",
+      "goal": "QEMU Snapshot Boot and Deterministic Test Runner",
+      "accept": [
+        "ops-core/verify.sh qemu-snapshot-runner exits 0"
+      ],
+      "depends_on": [
+        "rbos-8531"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8533",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-kobjfs-object-export",
+      "title": "Kobject Filesystem Object Export and Attribute Snapshot",
+      "goal": "Kobject Filesystem Object Export and Attribute Snapshot",
+      "accept": [
+        "ops-core/verify.sh vfs-kobjfs-object-export exits 0"
+      ],
+      "depends_on": [
+        "rbos-8532"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8534",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-procfs-self-mountinfo",
+      "title": "Procfs /proc/self/mountinfo Namespace View",
+      "goal": "Procfs /proc/self/mountinfo Namespace View",
+      "accept": [
+        "ops-core/verify.sh vfs-procfs-self-mountinfo exits 0"
+      ],
+      "depends_on": [
+        "rbos-8533"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8535",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-devfs-uevent-sequence",
+      "title": "Devfs Uevent Sequence Counter and Netlink Broadcast",
+      "goal": "Devfs Uevent Sequence Counter and Netlink Broadcast",
+      "accept": [
+        "ops-core/verify.sh vfs-devfs-uevent-sequence exits 0"
+      ],
+      "depends_on": [
+        "rbos-8534"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8536",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-context-detach",
+      "title": "VirtIO-GPU Virgl Context Detach and Resource Cleanup",
+      "goal": "VirtIO-GPU Virgl Context Detach and Resource Cleanup",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-context-detach exits 0"
+      ],
+      "depends_on": [
+        "rbos-8535"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8537",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-kernel-vmalloc-guard-page",
+      "title": "Kernel vmalloc Guard-Page Detection for Overflow Writes",
+      "goal": "Kernel vmalloc Guard-Page Detection for Overflow Writes",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-vmalloc-guard-page exits 0"
+      ],
+      "depends_on": [
+        "rbos-8536"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8538",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext2-orphan-list-replay",
+      "title": "Ext2 Orphan Inode List Journaled Replay on Mount",
+      "goal": "Ext2 Orphan Inode List Journaled Replay on Mount",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-orphan-list-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-8537"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8539",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-tmpfs-xattr-security-label",
+      "title": "Tmpfs Extended Attribute Security Label Storage",
+      "goal": "Tmpfs Extended Attribute Security Label Storage",
+      "accept": [
+        "ops-core/verify.sh fs-tmpfs-xattr-security-label exits 0"
+      ],
+      "depends_on": [
+        "rbos-8538"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8540",
+      "tier": 1,
+      "layer": 5,
+      "component": "ipc-pipe-poll-hangup-drain",
+      "title": "Pipe Poll Hangup and Residual Drain Semantics",
+      "goal": "Pipe Poll Hangup and Residual Drain Semantics",
+      "accept": [
+        "ops-core/verify.sh ipc-pipe-poll-hangup-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-8539"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8541",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dlinker-symbol-interpose",
+      "title": "Userland Dynamic Linker Symbol Interposition Ordering",
+      "goal": "Userland Dynamic Linker Symbol Interposition Ordering",
+      "accept": [
+        "ops-core/verify.sh userland-dlinker-symbol-interpose exits 0"
+      ],
+      "depends_on": [
+        "rbos-8540"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8542",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-kobjfs-virtio-gpu-smoke",
+      "title": "QEMU Smoke for Kobjfs Export and VirtIO-GPU Context Teardown",
+      "goal": "QEMU Smoke for Kobjfs Export and VirtIO-GPU Context Teardown",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-kobjfs-virtio-gpu-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8541"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8543",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-uaccess-extable-fixup",
+      "title": "Tier 2 Layer 2: Exception-Table Fixup for SMAP-Safe User Copies",
+      "goal": "Tier 2 Layer 2: Exception-Table Fixup for SMAP-Safe User Copies",
+      "accept": [
+        "ops-core/verify.sh x86-uaccess-extable-fixup exits 0"
+      ],
+      "depends_on": [
+        "rbos-8542"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8544",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-fence-completion",
+      "title": "Tier 2 Layer 4: VirtIO-GPU Fence Completion and Stale-Resource Guard",
+      "goal": "Tier 2 Layer 4: VirtIO-GPU Fence Completion and Stale-Resource Guard",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-fence-completion exits 0"
+      ],
+      "depends_on": [
+        "rbos-8543"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8545",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext2-indirect-block-cycle-guard",
+      "title": "Tier 2 Layer 5: Ext2 Indirect-Block Cycle and Bounds Validation",
+      "goal": "Tier 2 Layer 5: Ext2 Indirect-Block Cycle and Bounds Validation",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-indirect-block-cycle-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-8544"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8546",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-user-copy-fault-smoke",
+      "title": "Tier 2 Layer 6: QEMU SMP User-Copy Fault-Injection Smoke",
+      "goal": "Tier 2 Layer 6: QEMU SMP User-Copy Fault-Injection Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-user-copy-fault-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8545"
       ],
       "status": "pending",
       "timeout_min": 120
