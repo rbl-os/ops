@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8314,
+  "pending": 8336,
   "completed": 30,
   "phases": [
     {
@@ -133677,6 +133677,358 @@
       ],
       "depends_on": [
         "rbos-8347"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8349",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pku-protection-keys",
+      "title": "x86 PKU Protection Keys and PKRU Access Rights",
+      "goal": "x86 PKU Protection Keys and PKRU Access Rights",
+      "accept": [
+        "ops-core/verify.sh x86-pku-protection-keys exits 0"
+      ],
+      "depends_on": [
+        "rbos-8348"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8350",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pcid-invpcid-context",
+      "title": "x86 PCID Address Space IDs and INVPCID Invalidation",
+      "goal": "x86 PCID Address Space IDs and INVPCID Invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-pcid-invpcid-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-8349"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8351",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-ksm-page-merging",
+      "title": "Kernel Samepage Merging and Copy-on-Write Breakup",
+      "goal": "Kernel Samepage Merging and Copy-on-Write Breakup",
+      "accept": [
+        "ops-core/verify.sh mm-ksm-page-merging exits 0"
+      ],
+      "depends_on": [
+        "rbos-8350"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8352",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-reclaim-lru-shrinker",
+      "title": "LRU Page Reclaim and Registered Shrinker Framework",
+      "goal": "LRU Page Reclaim and Registered Shrinker Framework",
+      "accept": [
+        "ops-core/verify.sh mm-reclaim-lru-shrinker exits 0"
+      ],
+      "depends_on": [
+        "rbos-8351"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8353",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-eevdf-deadline",
+      "title": "EEVDF Deadline Scheduling with Eligible Runqueue",
+      "goal": "EEVDF Deadline Scheduling with Eligible Runqueue",
+      "accept": [
+        "ops-core/verify.sh sched-eevdf-deadline exits 0"
+      ],
+      "depends_on": [
+        "rbos-8352"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8354",
+      "tier": 2,
+      "layer": 3,
+      "component": "nvme-sriov-vf",
+      "title": "NVMe SR-IOV Virtual Function Discovery and Namespace Assignment",
+      "goal": "NVMe SR-IOV Virtual Function Discovery and Namespace Assignment",
+      "accept": [
+        "ops-core/verify.sh nvme-sriov-vf exits 0"
+      ],
+      "depends_on": [
+        "rbos-8353"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8355",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fanotify-notify",
+      "title": "VFS fanotify Event Notification and Permission Events",
+      "goal": "VFS fanotify Event Notification and Permission Events",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-8354"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8356",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-file-lease-locks",
+      "title": "VFS File Leases and POSIX Whole-File Locking",
+      "goal": "VFS File Leases and POSIX Whole-File Locking",
+      "accept": [
+        "ops-core/verify.sh vfs-file-lease-locks exits 0"
+      ],
+      "depends_on": [
+        "rbos-8355"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8357",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-journal-jbd",
+      "title": "Ext2 Metadata Journaling via JBD Transaction Log",
+      "goal": "Ext2 Metadata Journaling via JBD Transaction Log",
+      "accept": [
+        "ops-core/verify.sh ext2-journal-jbd exits 0"
+      ],
+      "depends_on": [
+        "rbos-8356"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8358",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-malloc-arenas",
+      "title": "Userland libc Multi-Arena Allocator with Thread Caching",
+      "goal": "Userland libc Multi-Arena Allocator with Thread Caching",
+      "accept": [
+        "ops-core/verify.sh userland-libc-malloc-arenas exits 0"
+      ],
+      "depends_on": [
+        "rbos-8357"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8359",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vtd-iotlb-invalidation",
+      "title": "VT-d IOTLB invalidation and context-cache flush",
+      "goal": "VT-d IOTLB invalidation and context-cache flush",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-iotlb-invalidation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8358"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8360",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vtd-msi-remapping",
+      "title": "VT-d MSI interrupt remapping table management",
+      "goal": "VT-d MSI interrupt remapping table management",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-msi-remapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-8359"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8361",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-x2apic-oneshot-timer",
+      "title": "x2APIC one-shot timer calibration and deadline programming",
+      "goal": "x2APIC one-shot timer calibration and deadline programming",
+      "accept": [
+        "ops-core/verify.sh x86-x2apic-oneshot-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-8360"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8362",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-memory-cgroup-accounting",
+      "title": "Per-cgroup memory accounting and reclaim thresholds",
+      "goal": "Per-cgroup memory accounting and reclaim thresholds",
+      "accept": [
+        "ops-core/verify.sh mm-memory-cgroup-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-8361"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8363",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-rt-runtime-throttling",
+      "title": "Real-time task runtime throttling and replenishment",
+      "goal": "Real-time task runtime throttling and replenishment",
+      "accept": [
+        "ops-core/verify.sh sched-rt-runtime-throttling exits 0"
+      ],
+      "depends_on": [
+        "rbos-8362"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8364",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-posix-acl-enforcement",
+      "title": "POSIX ACL parsing, enforcement, and default inheritance",
+      "goal": "POSIX ACL parsing, enforcement, and default inheritance",
+      "accept": [
+        "ops-core/verify.sh vfs-posix-acl-enforcement exits 0"
+      ],
+      "depends_on": [
+        "rbos-8363"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8365",
+      "tier": 2,
+      "layer": 4,
+      "component": "nvme-multipath-failover",
+      "title": "NVMe namespace multipath discovery and I/O failover",
+      "goal": "NVMe namespace multipath discovery and I/O failover",
+      "accept": [
+        "ops-core/verify.sh nvme-multipath-failover exits 0"
+      ],
+      "depends_on": [
+        "rbos-8364"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8366",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-thread-local-storage",
+      "title": "Thread-local storage and pthread key destructors",
+      "goal": "Thread-local storage and pthread key destructors",
+      "accept": [
+        "ops-core/verify.sh userland-libc-thread-local-storage exits 0"
+      ],
+      "depends_on": [
+        "rbos-8365"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8367",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-msix-vector-mask",
+      "title": "PCI MSI-X Vector Masking and Function-Level Interrupt Suppression",
+      "goal": "PCI MSI-X Vector Masking and Function-Level Interrupt Suppression",
+      "accept": [
+        "ops-core/verify.sh pci-msix-vector-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-8366"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8368",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-openat2-resolve-in-root",
+      "title": "VFS openat2 RESOLVE_IN_ROOT and RESOLVE_BENEATH Path Confinement",
+      "goal": "VFS openat2 RESOLVE_IN_ROOT and RESOLVE_BENEATH Path Confinement",
+      "accept": [
+        "ops-core/verify.sh vfs-openat2-resolve-in-root exits 0"
+      ],
+      "depends_on": [
+        "rbos-8367"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8369",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-coroutine-ucontext",
+      "title": "Userland ucontext Coroutine Switching and Guarded Stack Pool",
+      "goal": "Userland ucontext Coroutine Switching and Guarded Stack Pool",
+      "accept": [
+        "ops-core/verify.sh userland-coroutine-ucontext exits 0"
+      ],
+      "depends_on": [
+        "rbos-8368"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8370",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-openat2-traversal-smoke",
+      "title": "QEMU Smoke Harness for openat2 Path Traversal Confinement",
+      "goal": "QEMU Smoke Harness for openat2 Path Traversal Confinement",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-openat2-traversal-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8369"
       ],
       "status": "pending",
       "timeout_min": 120
