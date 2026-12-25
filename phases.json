@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8018,
+  "pending": 8034,
   "completed": 30,
   "phases": [
     {
@@ -128941,6 +128941,262 @@
       ],
       "depends_on": [
         "rbos-8051"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8053",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-dma-contiguous-coherent-pool",
+      "title": "Contiguous DMA Coherent Pool with Bounce Buffers",
+      "goal": "Contiguous DMA Coherent Pool with Bounce Buffers",
+      "accept": [
+        "ops-core/verify.sh mm-dma-contiguous-coherent-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-8052"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8054",
+      "tier": 2,
+      "layer": 3,
+      "component": "irq-hierarchical-domain-routing",
+      "title": "Hierarchical IRQ Domain Mapping and Affinity Routing",
+      "goal": "Hierarchical IRQ Domain Mapping and Affinity Routing",
+      "accept": [
+        "ops-core/verify.sh irq-hierarchical-domain-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-8053"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8055",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-mq-rss",
+      "title": "VirtIO-Net Multi-Queue RSS and Flow Steering",
+      "goal": "VirtIO-Net Multi-Queue RSS and Flow Steering",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-mq-rss exits 0"
+      ],
+      "depends_on": [
+        "rbos-8054"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8056",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-boot-reproducible-harness",
+      "title": "Deterministic QEMU Boot and Timing-Reproducible CI Harness",
+      "goal": "Deterministic QEMU Boot and Timing-Reproducible CI Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-reproducible-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-8055"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8057",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-kaslr-direct-map-randomization",
+      "title": "Randomize kernel direct-map and image placement at boot",
+      "goal": "Randomize kernel direct-map and image placement at boot",
+      "accept": [
+        "ops-core/verify.sh mm-kaslr-direct-map-randomization exits 0"
+      ],
+      "depends_on": [
+        "rbos-8056"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8058",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kpti-user-page-isolation",
+      "title": "Isolate user and kernel page tables with PCID-aware switches",
+      "goal": "Isolate user and kernel page tables with PCID-aware switches",
+      "accept": [
+        "ops-core/verify.sh x86-kpti-user-page-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8057"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8059",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-edf-deadline-queue",
+      "title": "Add per-CPU earliest-deadline-first scheduling class",
+      "goal": "Add per-CPU earliest-deadline-first scheduling class",
+      "accept": [
+        "ops-core/verify.sh sched-edf-deadline-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8058"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8060",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-futex-priority-inheritance",
+      "title": "Support priority-inheriting and robust futexes",
+      "goal": "Support priority-inheriting and robust futexes",
+      "accept": [
+        "ops-core/verify.sh ipc-futex-priority-inheritance exits 0"
+      ],
+      "depends_on": [
+        "rbos-8059"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8061",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-e1000-rx-reclaim-backpressure",
+      "title": "Add RX descriptor reclaim and backpressure to e1000",
+      "goal": "Add RX descriptor reclaim and backpressure to e1000",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-rx-reclaim-backpressure exits 0"
+      ],
+      "depends_on": [
+        "rbos-8060"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8062",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-atomic-whiteout-rename",
+      "title": "Implement atomic whiteout-generating rename in overlay VFS",
+      "goal": "Implement atomic whiteout-generating rename in overlay VFS",
+      "accept": [
+        "ops-core/verify.sh vfs-atomic-whiteout-rename exits 0"
+      ],
+      "depends_on": [
+        "rbos-8061"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8063",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-dlopen-symbol-versioning",
+      "title": "Implement versioned dynamic symbol lookup and unloading",
+      "goal": "Implement versioned dynamic symbol lookup and unloading",
+      "accept": [
+        "ops-core/verify.sh userland-dlopen-symbol-versioning exits 0"
+      ],
+      "depends_on": [
+        "rbos-8062"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8064",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-reproducible-boot-snapshot-replay",
+      "title": "Add deterministic QEMU boot and snapshot replay harness",
+      "goal": "Add deterministic QEMU boot and snapshot replay harness",
+      "accept": [
+        "ops-core/verify.sh qemu-reproducible-boot-snapshot-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-8063"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8065",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-mem-user-copy-fault-retry",
+      "title": "Fault-tolerant copy_to_user/copy_from_user retry for demand-paged buffers",
+      "goal": "Fault-tolerant copy_to_user/copy_from_user retry for demand-paged buffers",
+      "accept": [
+        "ops-core/verify.sh kernel-mem-user-copy-fault-retry exits 0"
+      ],
+      "depends_on": [
+        "rbos-8064"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8066",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-timeout-reset-recovery",
+      "title": "VirtIO-block request timeout with device reset and queue recovery",
+      "goal": "VirtIO-block request timeout with device reset and queue recovery",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-timeout-reset-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-8065"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8067",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-readonly-mount-write-guard",
+      "title": "Read-only mount write guard across VFS mutation paths",
+      "goal": "Read-only mount write guard across VFS mutation paths",
+      "accept": [
+        "ops-core/verify.sh vfs-readonly-mount-write-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-8066"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8068",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-sh-pipeline-status-wait",
+      "title": "Shell pipeline exit-status propagation and child reaping",
+      "goal": "Shell pipeline exit-status propagation and child reaping",
+      "accept": [
+        "ops-core/verify.sh userland-sh-pipeline-status-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-8067"
       ],
       "status": "pending",
       "timeout_min": 120
