@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8512,
+  "pending": 8528,
   "completed": 30,
   "phases": [
     {
@@ -136845,6 +136845,262 @@
       ],
       "depends_on": [
         "rbos-8545"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8547",
+      "tier": 1,
+      "layer": 2,
+      "component": "acpi-hpet-monotonic-clock",
+      "title": "Expose monotonic nanoseconds from ACPI HPET",
+      "goal": "Expose monotonic nanoseconds from ACPI HPET",
+      "accept": [
+        "ops-core/verify.sh acpi-hpet-monotonic-clock exits 0"
+      ],
+      "depends_on": [
+        "rbos-8546"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8548",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-msix-vector-allocation",
+      "title": "Program PCI MSI-X tables and route vectors",
+      "goal": "Program PCI MSI-X tables and route vectors",
+      "accept": [
+        "ops-core/verify.sh pci-msix-vector-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8547"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8549",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-blk-request-completion",
+      "title": "Submit virtio-blk requests and complete interrupts",
+      "goal": "Submit virtio-blk requests and complete interrupts",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-request-completion exits 0"
+      ],
+      "depends_on": [
+        "rbos-8548"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8550",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dentry-path-walk",
+      "title": "Resolve absolute and relative paths with dentry cache",
+      "goal": "Resolve absolute and relative paths with dentry cache",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-path-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-8549"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8551",
+      "tier": 2,
+      "layer": 4,
+      "component": "tmpfs-page-cache-files",
+      "title": "Back tmpfs files with reclaimable page cache",
+      "goal": "Back tmpfs files with reclaimable page cache",
+      "accept": [
+        "ops-core/verify.sh tmpfs-page-cache-files exits 0"
+      ],
+      "depends_on": [
+        "rbos-8550"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8552",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-gdt-selector-reload",
+      "title": "Load 64-bit GDT and reload segment selectors",
+      "goal": "Load 64-bit GDT and reload segment selectors",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-selector-reload exits 0"
+      ],
+      "depends_on": [
+        "rbos-8551"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8553",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-idt-exception-stubs",
+      "title": "Install IDT and typed x86 exception stubs",
+      "goal": "Install IDT and typed x86 exception stubs",
+      "accept": [
+        "ops-core/verify.sh x86-idt-exception-stubs exits 0"
+      ],
+      "depends_on": [
+        "rbos-8552"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8554",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-physical-frame-allocator",
+      "title": "Allocate physical frames from the boot memory map",
+      "goal": "Allocate physical frames from the boot memory map",
+      "accept": [
+        "ops-core/verify.sh kernel-physical-frame-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-8553"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8555",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-page-table-activation",
+      "title": "Build, activate, and verify kernel 4-level page tables",
+      "goal": "Build, activate, and verify kernel 4-level page tables",
+      "accept": [
+        "ops-core/verify.sh x86-page-table-activation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8554"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8556",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-kmalloc-size-classes",
+      "title": "Provide size-class kernel allocation with reuse checks",
+      "goal": "Provide size-class kernel allocation with reuse checks",
+      "accept": [
+        "ops-core/verify.sh kernel-kmalloc-size-classes exits 0"
+      ],
+      "depends_on": [
+        "rbos-8555"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8557",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-bus-scan-registry",
+      "title": "Scan PCI/PCIe buses and register device resources",
+      "goal": "Scan PCI/PCIe buses and register device resources",
+      "accept": [
+        "ops-core/verify.sh pci-bus-scan-registry exits 0"
+      ],
+      "depends_on": [
+        "rbos-8556"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8558",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-net-split-ring-pair",
+      "title": "Transmit and receive frames over virtio-net split rings",
+      "goal": "Transmit and receive frames over virtio-net split rings",
+      "accept": [
+        "ops-core/verify.sh virtio-net-split-ring-pair exits 0"
+      ],
+      "depends_on": [
+        "rbos-8557"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8559",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-open-file-description-table",
+      "title": "Implement per-process file descriptors and shared file descriptions",
+      "goal": "Implement per-process file descriptors and shared file descriptions",
+      "accept": [
+        "ops-core/verify.sh vfs-open-file-description-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-8558"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8560",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-process-lifecycle",
+      "title": "Support fork, execve, wait4, and exit for ring-3 processes",
+      "goal": "Support fork, execve, wait4, and exit for ring-3 processes",
+      "accept": [
+        "ops-core/verify.sh userland-posix-process-lifecycle exits 0"
+      ],
+      "depends_on": [
+        "rbos-8559"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8561",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rootfs-shell-boot",
+      "title": "Boot QEMU from a root filesystem image into an interactive shell",
+      "goal": "Boot QEMU from a root filesystem image into an interactive shell",
+      "accept": [
+        "ops-core/verify.sh qemu-rootfs-shell-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-8560"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8562",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-preemptive-timer-scheduler",
+      "title": "Preemptive timer-tick scheduler",
+      "goal": "Preemptive timer-tick scheduler",
+      "accept": [
+        "ops-core/verify.sh kernel-preemptive-timer-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-8561"
       ],
       "status": "pending",
       "timeout_min": 120
