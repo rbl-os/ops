@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8055,
+  "pending": 8076,
   "completed": 30,
   "phases": [
     {
@@ -129533,6 +129533,342 @@
       ],
       "depends_on": [
         "rbos-8088"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8090",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-msi-msix-vector-route",
+      "title": "Route PCI MSI/MSI-X vectors through the local APIC",
+      "goal": "Route PCI MSI/MSI-X vectors through the local APIC",
+      "accept": [
+        "ops-core/verify.sh x86-msi-msix-vector-route exits 0"
+      ],
+      "depends_on": [
+        "rbos-8089"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8091",
+      "tier": 1,
+      "layer": 2,
+      "component": "pci-bar-resource-assigner",
+      "title": "Assign and map PCI BAR resources",
+      "goal": "Assign and map PCI BAR resources",
+      "accept": [
+        "ops-core/verify.sh pci-bar-resource-assigner exits 0"
+      ],
+      "depends_on": [
+        "rbos-8090"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8092",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-pci-modern-queue",
+      "title": "Initialize virtio-pci modern queues",
+      "goal": "Initialize virtio-pci modern queues",
+      "accept": [
+        "ops-core/verify.sh virtio-pci-modern-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8091"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8093",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-symlink-walk-budget",
+      "title": "Enforce symlink traversal budgets",
+      "goal": "Enforce symlink traversal budgets",
+      "accept": [
+        "ops-core/verify.sh vfs-symlink-walk-budget exits 0"
+      ],
+      "depends_on": [
+        "rbos-8092"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8094",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-block-bitmap-alloc",
+      "title": "Allocate and free ext2 data blocks",
+      "goal": "Allocate and free ext2 data blocks",
+      "accept": [
+        "ops-core/verify.sh ext2-block-bitmap-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-8093"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8095",
+      "tier": 2,
+      "layer": 3,
+      "component": "qemu-virtio-mmio-discovery",
+      "title": "Discover virtio-mmio devices from QEMU firmware tables",
+      "goal": "Discover virtio-mmio devices from QEMU firmware tables",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-mmio-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-8094"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8096",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-percpu-slab-cache",
+      "title": "Add per-CPU slab caches",
+      "goal": "Add per-CPU slab caches",
+      "accept": [
+        "ops-core/verify.sh kernel-percpu-slab-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-8095"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8097",
+      "tier": 2,
+      "layer": 1,
+      "component": "boot-acpi-srat-numa-topology",
+      "title": "Parse ACPI SRAT/SLIT into NUMA node topology",
+      "goal": "Parse ACPI SRAT/SLIT into NUMA node topology",
+      "accept": [
+        "ops-core/verify.sh boot-acpi-srat-numa-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-8096"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8098",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-alloc-percpu-buddy-lru",
+      "title": "Per-CPU buddy page lists with movable/reclaimable LRU tracking",
+      "goal": "Per-CPU buddy page lists with movable/reclaimable LRU tracking",
+      "accept": [
+        "ops-core/verify.sh mm-page-alloc-percpu-buddy-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-8097"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8099",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-preempt-rcu-grace-period",
+      "title": "Preemptible RCU read-side sections and grace-period tracking",
+      "goal": "Preemptible RCU read-side sections and grace-period tracking",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-preempt-rcu-grace-period exits 0"
+      ],
+      "depends_on": [
+        "rbos-8098"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8100",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-ps2-mouse-aux-packet-decode",
+      "title": "PS/2 auxiliary mouse packet decoding and event ring",
+      "goal": "PS/2 auxiliary mouse packet decoding and event ring",
+      "accept": [
+        "ops-core/verify.sh driver-ps2-mouse-aux-packet-decode exits 0"
+      ],
+      "depends_on": [
+        "rbos-8099"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8101",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-ahci-port-multiplier-probe",
+      "title": "AHCI SATA port multiplier discovery and per-port command slots",
+      "goal": "AHCI SATA port multiplier discovery and per-port command slots",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-port-multiplier-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-8100"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8102",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-path-lookup-eloop-guard",
+      "title": "VFS path lookup with symlink loop and mount-crossing guards",
+      "goal": "VFS path lookup with symlink loop and mount-crossing guards",
+      "accept": [
+        "ops-core/verify.sh vfs-path-lookup-eloop-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-8101"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8103",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext2-indirect-block-read",
+      "title": "ext2 single and double indirect block mapping with sparse holes",
+      "goal": "ext2 single and double indirect block mapping with sparse holes",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-indirect-block-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-8102"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8104",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-sh-loop-control-flow",
+      "title": "Shell loop control flow: for, while, until with break and continue",
+      "goal": "Shell loop control flow: for, while, until with break and continue",
+      "accept": [
+        "ops-core/verify.sh userland-sh-loop-control-flow exits 0"
+      ],
+      "depends_on": [
+        "rbos-8103"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8105",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-multibyte-locale",
+      "title": "libc multibyte locale conversion and character classification",
+      "goal": "libc multibyte locale conversion and character classification",
+      "accept": [
+        "ops-core/verify.sh userland-libc-multibyte-locale exits 0"
+      ],
+      "depends_on": [
+        "rbos-8104"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8106",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-ps2-mouse-input-smoke",
+      "title": "QEMU PS/2 mouse input and shell event smoke test",
+      "goal": "QEMU PS/2 mouse input and shell event smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ps2-mouse-input-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8105"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8107",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-tlb-shootdown-batching",
+      "title": "Batched x86 TLB shootdown IPIs",
+      "goal": "Batched x86 TLB shootdown IPIs",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-tlb-shootdown-batching exits 0"
+      ],
+      "depends_on": [
+        "rbos-8106"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8108",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-nvme-io-queue-submit",
+      "title": "NVMe I/O queue submission and completion",
+      "goal": "NVMe I/O queue submission and completion",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-io-queue-submit exits 0"
+      ],
+      "depends_on": [
+        "rbos-8107"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8109",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-rename-cross-directory-atomic",
+      "title": "Atomic cross-directory VFS rename",
+      "goal": "Atomic cross-directory VFS rename",
+      "accept": [
+        "ops-core/verify.sh vfs-rename-cross-directory-atomic exits 0"
+      ],
+      "depends_on": [
+        "rbos-8108"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8110",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-ext2-rename-atomic-smoke",
+      "title": "QEMU NVMe ext2 atomic rename smoke test",
+      "goal": "QEMU NVMe ext2 atomic rename smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-ext2-rename-atomic-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8109"
       ],
       "status": "pending",
       "timeout_min": 120
