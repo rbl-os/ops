@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8208,
+  "pending": 8227,
   "completed": 30,
   "phases": [
     {
@@ -131981,6 +131981,310 @@
       ],
       "depends_on": [
         "rbos-8241"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8243",
+      "tier": 2,
+      "layer": 4,
+      "component": "xhci-slot-address-command",
+      "title": "xHCI Slot Enable and Address Device Command",
+      "goal": "xHCI Slot Enable and Address Device Command",
+      "accept": [
+        "ops-core/verify.sh xhci-slot-address-command exits 0"
+      ],
+      "depends_on": [
+        "rbos-8242"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8244",
+      "tier": 2,
+      "layer": 4,
+      "component": "xhci-configure-endpoint-context",
+      "title": "xHCI Configure Endpoint Command and Context Setup",
+      "goal": "xHCI Configure Endpoint Command and Context Setup",
+      "accept": [
+        "ops-core/verify.sh xhci-configure-endpoint-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-8243"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8245",
+      "tier": 2,
+      "layer": 4,
+      "component": "xhci-event-ring-dequeue-pointer",
+      "title": "xHCI Event Ring Dequeue Pointer Management",
+      "goal": "xHCI Event Ring Dequeue Pointer Management",
+      "accept": [
+        "ops-core/verify.sh xhci-event-ring-dequeue-pointer exits 0"
+      ],
+      "depends_on": [
+        "rbos-8244"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8246",
+      "tier": 2,
+      "layer": 4,
+      "component": "xhci-command-completion-wait",
+      "title": "xHCI Command TRB Submission and Completion Waiting",
+      "goal": "xHCI Command TRB Submission and Completion Waiting",
+      "accept": [
+        "ops-core/verify.sh xhci-command-completion-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-8245"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8247",
+      "tier": 2,
+      "layer": 4,
+      "component": "usb-standard-descriptor-parser",
+      "title": "USB Standard Descriptor Parser",
+      "goal": "USB Standard Descriptor Parser",
+      "accept": [
+        "ops-core/verify.sh usb-standard-descriptor-parser exits 0"
+      ],
+      "depends_on": [
+        "rbos-8246"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8248",
+      "tier": 2,
+      "layer": 4,
+      "component": "usb-hub-class-enumeration",
+      "title": "USB Hub Class Enumeration and Port Power",
+      "goal": "USB Hub Class Enumeration and Port Power",
+      "accept": [
+        "ops-core/verify.sh usb-hub-class-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-8247"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8249",
+      "tier": 2,
+      "layer": 4,
+      "component": "usb-bulk-only-scsi-transport",
+      "title": "USB Bulk-Only Transport for SCSI Mass Storage",
+      "goal": "USB Bulk-Only Transport for SCSI Mass Storage",
+      "accept": [
+        "ops-core/verify.sh usb-bulk-only-scsi-transport exits 0"
+      ],
+      "depends_on": [
+        "rbos-8248"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8250",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-devfs-usb-device-nodes",
+      "title": "VFS devfs Node Binding for USB Devices",
+      "goal": "VFS devfs Node Binding for USB Devices",
+      "accept": [
+        "ops-core/verify.sh vfs-devfs-usb-device-nodes exits 0"
+      ],
+      "depends_on": [
+        "rbos-8249"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8251",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-usb-device-manager",
+      "title": "Userland USB Device Manager",
+      "goal": "Userland USB Device Manager",
+      "accept": [
+        "ops-core/verify.sh userland-usb-device-manager exits 0"
+      ],
+      "depends_on": [
+        "rbos-8250"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8252",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-xhci-keyboard-smoke",
+      "title": "QEMU xHCI Keyboard Enumeration and Input Smoke Test",
+      "goal": "QEMU xHCI Keyboard Enumeration and Input Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-xhci-keyboard-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8251"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8253",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-paging-nx-write-protect",
+      "title": "Enforce NX and read-only kernel page permissions",
+      "goal": "Enforce NX and read-only kernel page permissions",
+      "accept": [
+        "ops-core/verify.sh x86-paging-nx-write-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-8252"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8254",
+      "tier": 1,
+      "layer": 2,
+      "component": "pmm-buddy-zone-allocator",
+      "title": "Add zone-aware buddy physical page allocator",
+      "goal": "Add zone-aware buddy physical page allocator",
+      "accept": [
+        "ops-core/verify.sh pmm-buddy-zone-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-8253"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8255",
+      "tier": 2,
+      "layer": 2,
+      "component": "slab-per-cpu-magazine",
+      "title": "Introduce per-CPU slab magazines for kernel objects",
+      "goal": "Introduce per-CPU slab magazines for kernel objects",
+      "accept": [
+        "ops-core/verify.sh slab-per-cpu-magazine exits 0"
+      ],
+      "depends_on": [
+        "rbos-8254"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8256",
+      "tier": 1,
+      "layer": 3,
+      "component": "apic-timer-tick-calibration",
+      "title": "Calibrate local APIC timer for periodic ticks",
+      "goal": "Calibrate local APIC timer for periodic ticks",
+      "accept": [
+        "ops-core/verify.sh apic-timer-tick-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-8255"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8257",
+      "tier": 2,
+      "layer": 4,
+      "component": "scheduler-sleep-wakeup-timers",
+      "title": "Add timer-wheel sleep and wakeup scheduling",
+      "goal": "Add timer-wheel sleep and wakeup scheduling",
+      "accept": [
+        "ops-core/verify.sh scheduler-sleep-wakeup-timers exits 0"
+      ],
+      "depends_on": [
+        "rbos-8256"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8258",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-path-walk-dcache",
+      "title": "Add VFS path resolution and dentry cache",
+      "goal": "Add VFS path resolution and dentry cache",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk-dcache exits 0"
+      ],
+      "depends_on": [
+        "rbos-8257"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8259",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-initrd-boot-smoke",
+      "title": "Boot rbos to init from initrd in QEMU",
+      "goal": "Boot rbos to init from initrd in QEMU",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-initrd-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8258"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8260",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-user-page-table-isolation",
+      "title": "Per-process user page tables and kernel/user isolation",
+      "goal": "Per-process user page tables and kernel/user isolation",
+      "accept": [
+        "ops-core/verify.sh x86-user-page-table-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8259"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8261",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-user-shell-smoke",
+      "title": "Userland init, execve, and shell QEMU smoke",
+      "goal": "Userland init, execve, and shell QEMU smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-user-shell-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8260"
       ],
       "status": "pending",
       "timeout_min": 120
