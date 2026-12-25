@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8336,
+  "pending": 8353,
   "completed": 30,
   "phases": [
     {
@@ -134029,6 +134029,278 @@
       ],
       "depends_on": [
         "rbos-8369"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8371",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-ioapic-routing",
+      "title": "Program IOAPIC redirection entries for legacy IRQs",
+      "goal": "Program IOAPIC redirection entries for legacy IRQs",
+      "accept": [
+        "ops-core/verify.sh x86-ioapic-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-8370"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8372",
+      "tier": 1,
+      "layer": 2,
+      "component": "pci-ecam-enumeration",
+      "title": "Enumerate PCIe devices through ACPI MCFG ECAM",
+      "goal": "Enumerate PCIe devices through ACPI MCFG ECAM",
+      "accept": [
+        "ops-core/verify.sh pci-ecam-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-8371"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8373",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-bar-mmio-mapping",
+      "title": "Allocate and map PCI MMIO BAR regions into kernel virtual space",
+      "goal": "Allocate and map PCI MMIO BAR regions into kernel virtual space",
+      "accept": [
+        "ops-core/verify.sh pci-bar-mmio-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-8372"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8374",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-pci-queue-setup",
+      "title": "Initialize virtio-pci modern device queues and feature negotiation",
+      "goal": "Initialize virtio-pci modern device queues and feature negotiation",
+      "accept": [
+        "ops-core/verify.sh virtio-pci-queue-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-8373"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8375",
+      "tier": 1,
+      "layer": 4,
+      "component": "virtio-blk-read-write",
+      "title": "Serve block reads and writes through a virtio-blk driver",
+      "goal": "Serve block reads and writes through a virtio-blk driver",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-read-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-8374"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8376",
+      "tier": 1,
+      "layer": 4,
+      "component": "fat32-directory-walk",
+      "title": "Implement FAT32 directory traversal and cluster-chain reads",
+      "goal": "Implement FAT32 directory traversal and cluster-chain reads",
+      "accept": [
+        "ops-core/verify.sh fat32-directory-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-8375"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8377",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-x86-64-boot-smoke",
+      "title": "Boot Redblue OS under QEMU to a userland smoke test",
+      "goal": "Boot Redblue OS under QEMU to a userland smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8376"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8378",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-kaslr",
+      "title": "x86-64 KASLR Kernel Image Relocation",
+      "goal": "x86-64 KASLR Kernel Image Relocation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kaslr exits 0"
+      ],
+      "depends_on": [
+        "rbos-8377"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8379",
+      "tier": 2,
+      "layer": 2,
+      "component": "numa-srat-slit-topology",
+      "title": "ACPI SRAT/SLIT NUMA Topology Discovery",
+      "goal": "ACPI SRAT/SLIT NUMA Topology Discovery",
+      "accept": [
+        "ops-core/verify.sh numa-srat-slit-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-8378"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8380",
+      "tier": 1,
+      "layer": 3,
+      "component": "hrtimer-rbtree-queue",
+      "title": "High-Resolution Timer Red-Black Tree Queue",
+      "goal": "High-Resolution Timer Red-Black Tree Queue",
+      "accept": [
+        "ops-core/verify.sh hrtimer-rbtree-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8379"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8381",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext4-extent-readonly",
+      "title": "Read-Only ext4 Extent Tree Filesystem",
+      "goal": "Read-Only ext4 Extent Tree Filesystem",
+      "accept": [
+        "ops-core/verify.sh ext4-extent-readonly exits 0"
+      ],
+      "depends_on": [
+        "rbos-8380"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8382",
+      "tier": 2,
+      "layer": 4,
+      "component": "nvme-io-queue-pair",
+      "title": "NVMe Admin and I/O Queue Pair Driver",
+      "goal": "NVMe Admin and I/O Queue Pair Driver",
+      "accept": [
+        "ops-core/verify.sh nvme-io-queue-pair exits 0"
+      ],
+      "depends_on": [
+        "rbos-8381"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8383",
+      "tier": 1,
+      "layer": 5,
+      "component": "procfs-proc-pid-stat",
+      "title": "Procfs Per-Process Stat and Status Files",
+      "goal": "Procfs Per-Process Stat and Status Files",
+      "accept": [
+        "ops-core/verify.sh procfs-proc-pid-stat exits 0"
+      ],
+      "depends_on": [
+        "rbos-8382"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8384",
+      "tier": 2,
+      "layer": 5,
+      "component": "elf64-dynamic-linker",
+      "title": "ELF64 Userland Dynamic Linker",
+      "goal": "ELF64 Userland Dynamic Linker",
+      "accept": [
+        "ops-core/verify.sh elf64-dynamic-linker exits 0"
+      ],
+      "depends_on": [
+        "rbos-8383"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8385",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-sigaltstack-restorer",
+      "title": "Userland Signal Alternate Stack and Restorer",
+      "goal": "Userland Signal Alternate Stack and Restorer",
+      "accept": [
+        "ops-core/verify.sh userland-sigaltstack-restorer exits 0"
+      ],
+      "depends_on": [
+        "rbos-8384"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8386",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-icount-replay-harness",
+      "title": "QEMU icount Record/Replay Boot Harness",
+      "goal": "QEMU icount Record/Replay Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-icount-replay-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-8385"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8387",
+      "tier": 1,
+      "layer": 2,
+      "component": "sched-per-cpu-runqueue",
+      "title": "Per-CPU scheduler runqueues with preemptive context switch",
+      "goal": "Per-CPU scheduler runqueues with preemptive context switch",
+      "accept": [
+        "ops-core/verify.sh sched-per-cpu-runqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8386"
       ],
       "status": "pending",
       "timeout_min": 120
