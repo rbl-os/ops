@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7833,
+  "pending": 7852,
   "completed": 30,
   "phases": [
     {
@@ -125927,6 +125927,310 @@
       ],
       "depends_on": [
         "rbos-7863"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7865",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-64-gdt-tss-ist-stack",
+      "title": "x86-64 per-CPU GDT/TSS and IST exception stacks",
+      "goal": "x86-64 per-CPU GDT/TSS and IST exception stacks",
+      "accept": [
+        "ops-core/verify.sh x86-64-gdt-tss-ist-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-7864"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7866",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-percpu-page-frag-list",
+      "title": "Per-CPU page-list batching for order-0 allocations",
+      "goal": "Per-CPU page-list batching for order-0 allocations",
+      "accept": [
+        "ops-core/verify.sh mm-percpu-page-frag-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-7865"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7867",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-userfaultfd-wp-unregister",
+      "title": "userfaultfd write-protect unregister and waiter wakeup",
+      "goal": "userfaultfd write-protect unregister and waiter wakeup",
+      "accept": [
+        "ops-core/verify.sh mm-userfaultfd-wp-unregister exits 0"
+      ],
+      "depends_on": [
+        "rbos-7866"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7868",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-ipi-vector-target-map",
+      "title": "Per-CPU IPI vector target map and reschedule dispatch",
+      "goal": "Per-CPU IPI vector target map and reschedule dispatch",
+      "accept": [
+        "ops-core/verify.sh kernel-ipi-vector-target-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-7867"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7869",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-timer-wheel-clockevent",
+      "title": "Hierarchical timer wheel and clockevent programming",
+      "goal": "Hierarchical timer wheel and clockevent programming",
+      "accept": [
+        "ops-core/verify.sh kernel-timer-wheel-clockevent exits 0"
+      ],
+      "depends_on": [
+        "rbos-7868"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7870",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pcie-aer-er-clear",
+      "title": "PCIe AER error recovery and uncorrectable status clearing",
+      "goal": "PCIe AER error recovery and uncorrectable status clearing",
+      "accept": [
+        "ops-core/verify.sh driver-pcie-aer-er-clear exits 0"
+      ],
+      "depends_on": [
+        "rbos-7869"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7871",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-multiqueue-rx",
+      "title": "Virtio-net multiqueue RX steering and queue affinity",
+      "goal": "Virtio-net multiqueue RX steering and queue affinity",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-multiqueue-rx exits 0"
+      ],
+      "depends_on": [
+        "rbos-7870"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7872",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-shrinker-shrink",
+      "title": "VFS dentry shrinker and negative-dentry reclaim",
+      "goal": "VFS dentry shrinker and negative-dentry reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-shrinker-shrink exits 0"
+      ],
+      "depends_on": [
+        "rbos-7871"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7873",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-mount-namespace-tool",
+      "title": "Userland rbos mount-namespace management tool",
+      "goal": "Userland rbos mount-namespace management tool",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-mount-namespace-tool exits 0"
+      ],
+      "depends_on": [
+        "rbos-7872"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7874",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-smp-boot-smoke",
+      "title": "QEMU x86-64 SMP boot and VFS smoke harness",
+      "goal": "QEMU x86-64 SMP boot and VFS smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-smp-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7873"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7875",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-64-syscall-entry-stack-switch",
+      "title": "x86-64 SYSCALL entry with per-CPU kernel stack switch",
+      "goal": "x86-64 SYSCALL entry with per-CPU kernel stack switch",
+      "accept": [
+        "ops-core/verify.sh x86-64-syscall-entry-stack-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-7874"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7876",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-kernel-direct-map-pmd-split",
+      "title": "Kernel direct-map huge-page split and permission tracking",
+      "goal": "Kernel direct-map huge-page split and permission tracking",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-direct-map-pmd-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-7875"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7877",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vma-anon-rmap-reverse-unmap",
+      "title": "Anonymous VMA reverse mapping and unmap",
+      "goal": "Anonymous VMA reverse mapping and unmap",
+      "accept": [
+        "ops-core/verify.sh mm-vma-anon-rmap-reverse-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-7876"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7878",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-pci-msix-table-program",
+      "title": "PCI MSI-X table programming and vector allocation",
+      "goal": "PCI MSI-X table programming and vector allocation",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msix-table-program exits 0"
+      ],
+      "depends_on": [
+        "rbos-7877"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7879",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-smp-syscall-smoke",
+      "title": "QEMU x86-64 SMP syscall boot smoke test",
+      "goal": "QEMU x86-64 SMP syscall boot smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-smp-syscall-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7878"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7880",
+      "tier": 2,
+      "layer": 3,
+      "component": "block-t10-dif-integrity",
+      "title": "Block-layer T10-DIF integrity payload and verification",
+      "goal": "Block-layer T10-DIF integrity payload and verification",
+      "accept": [
+        "ops-core/verify.sh block-t10-dif-integrity exits 0"
+      ],
+      "depends_on": [
+        "rbos-7879"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7881",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-t10-dif-metadata",
+      "title": "NVMe T10-DIF metadata and protection information support",
+      "goal": "NVMe T10-DIF metadata and protection information support",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-t10-dif-metadata exits 0"
+      ],
+      "depends_on": [
+        "rbos-7880"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7882",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-direct-io-dif-policy",
+      "title": "VFS direct-I/O DIF policy and bounce bio integrity",
+      "goal": "VFS direct-I/O DIF policy and bounce bio integrity",
+      "accept": [
+        "ops-core/verify.sh vfs-direct-io-dif-policy exits 0"
+      ],
+      "depends_on": [
+        "rbos-7881"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7883",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-dif-smoke",
+      "title": "Userland DIF control utility and QEMU NVMe PI smoke harness",
+      "goal": "Userland DIF control utility and QEMU NVMe PI smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-dif-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7882"
       ],
       "status": "pending",
       "timeout_min": 120
