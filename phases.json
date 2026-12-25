@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8121,
+  "pending": 8140,
   "completed": 30,
   "phases": [
     {
@@ -130589,6 +130589,310 @@
       ],
       "depends_on": [
         "rbos-8154"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8156",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-cet-shadow-stack-user",
+      "title": "x86-64 CET Shadow Stack Enablement, SSP Context Switch & #CP Fault Handling",
+      "goal": "x86-64 CET Shadow Stack Enablement, SSP Context Switch & #CP Fault Handling",
+      "accept": [
+        "ops-core/verify.sh x86-cet-shadow-stack-user exits 0"
+      ],
+      "depends_on": [
+        "rbos-8155"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8157",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-mlock2-unevictable-lru",
+      "title": "mlock2(2) Locked VMA Population, Unevictable LRU Isolation & RLIMIT_MEMLOCK Accounting",
+      "goal": "mlock2(2) Locked VMA Population, Unevictable LRU Isolation & RLIMIT_MEMLOCK Accounting",
+      "accept": [
+        "ops-core/verify.sh mm-mlock2-unevictable-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-8156"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8158",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kpageflags-idle-bit-accounting",
+      "title": "Page Idle-Bit Accounting with Accessed/Dirty PTE Scanning & Lost-Wakeup Prevention",
+      "goal": "Page Idle-Bit Accounting with Accessed/Dirty PTE Scanning & Lost-Wakeup Prevention",
+      "accept": [
+        "ops-core/verify.sh mm-kpageflags-idle-bit-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-8157"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8159",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-pelt-load-tracking",
+      "title": "Per-Task and Per-CPU PELT Load/Utilization Tracking with Hierarchical Decay",
+      "goal": "Per-Task and Per-CPU PELT Load/Utilization Tracking with Hierarchical Decay",
+      "accept": [
+        "ops-core/verify.sh sched-pelt-load-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-8158"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8160",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pvpanic-qemu-event",
+      "title": "QEMU pvpanic PCI/ACPI Probe, Panic Notifier & Event-Mask Control",
+      "goal": "QEMU pvpanic PCI/ACPI Probe, Panic Notifier & Event-Mask Control",
+      "accept": [
+        "ops-core/verify.sh driver-pvpanic-qemu-event exits 0"
+      ],
+      "depends_on": [
+        "rbos-8159"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8161",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-console-port-control",
+      "title": "VirtIO-Console Control Virtqueue, Multi-Port /dev/hvcN & Hot-Unplug Lifecycle",
+      "goal": "VirtIO-Console Control Virtqueue, Multi-Port /dev/hvcN & Hot-Unplug Lifecycle",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-console-port-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-8160"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8162",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-project-quota-dquot",
+      "title": "VFS Project Quotas with dquot Accounting, Grace Timers & EDQUOT Enforcement",
+      "goal": "VFS Project Quotas with dquot Accounting, Grace Timers & EDQUOT Enforcement",
+      "accept": [
+        "ops-core/verify.sh vfs-project-quota-dquot exits 0"
+      ],
+      "depends_on": [
+        "rbos-8161"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8163",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-open-by-handle-fhandle",
+      "title": "Exportfs File Handles, name_to_handle_at & open_by_handle_at with ESTALE Validation",
+      "goal": "Exportfs File Handles, name_to_handle_at & open_by_handle_at with ESTALE Validation",
+      "accept": [
+        "ops-core/verify.sh vfs-open-by-handle-fhandle exits 0"
+      ],
+      "depends_on": [
+        "rbos-8162"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8164",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-spawn-file-actions",
+      "title": "POSIX posix_spawn/posix_spawnp File Actions, Spawn Attributes & Error-Pipe Reporting",
+      "goal": "POSIX posix_spawn/posix_spawnp File Actions, Spawn Attributes & Error-Pipe Reporting",
+      "accept": [
+        "ops-core/verify.sh userland-spawn-file-actions exits 0"
+      ],
+      "depends_on": [
+        "rbos-8163"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8165",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-cet-shadow-stack-smoke",
+      "title": "QEMU Boot Smoke Harness: Ring-3 CET Shadow Stack, #CP Injection & SMP Context Switches",
+      "goal": "QEMU Boot Smoke Harness: Ring-3 CET Shadow Stack, #CP Injection & SMP Context Switches",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-cet-shadow-stack-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8164"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8166",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-fsgsbase-user-access",
+      "title": "Enable FSGSBASE with SWAPGS-safe TLS",
+      "goal": "Enable FSGSBASE with SWAPGS-safe TLS",
+      "accept": [
+        "ops-core/verify.sh x86-fsgsbase-user-access exits 0"
+      ],
+      "depends_on": [
+        "rbos-8165"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8167",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-pku-pkey-thread-domain",
+      "title": "Add Intel PKU protection-key domains",
+      "goal": "Add Intel PKU protection-key domains",
+      "accept": [
+        "ops-core/verify.sh mm-pku-pkey-thread-domain exits 0"
+      ],
+      "depends_on": [
+        "rbos-8166"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8168",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-eevdf-lag-eligibility",
+      "title": "Implement EEVDF lag and eligibility scheduling",
+      "goal": "Implement EEVDF lag and eligibility scheduling",
+      "accept": [
+        "ops-core/verify.sh sched-eevdf-lag-eligibility exits 0"
+      ],
+      "depends_on": [
+        "rbos-8167"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8169",
+      "tier": 1,
+      "layer": 4,
+      "component": "pci-msix-vector-domain",
+      "title": "Wire PCI MSI-X vectors into the IRQ domain",
+      "goal": "Wire PCI MSI-X vectors into the IRQ domain",
+      "accept": [
+        "ops-core/verify.sh pci-msix-vector-domain exits 0"
+      ],
+      "depends_on": [
+        "rbos-8168"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8170",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-nvme-identify-namespace",
+      "title": "Enumerate NVMe namespaces and block devices",
+      "goal": "Enumerate NVMe namespaces and block devices",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-identify-namespace exits 0"
+      ],
+      "depends_on": [
+        "rbos-8169"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8171",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-stac-clac-panic-guard",
+      "title": "x86 SMAP AC-Flag Discipline and Panic-Path CLAC Guard",
+      "goal": "x86 SMAP AC-Flag Discipline and Panic-Path CLAC Guard",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-stac-clac-panic-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-8170"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8172",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-fs-dax-mmap-window",
+      "title": "VirtIO-FS DAX Window Mapping and Page-Fault Dispatch",
+      "goal": "VirtIO-FS DAX Window Mapping and Page-Fault Dispatch",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-fs-dax-mmap-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-8171"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8173",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-idmapped-mount-mnt-idmap",
+      "title": "VFS ID-Mapped Mounts and Ownership Translation",
+      "goal": "VFS ID-Mapped Mounts and Ownership Translation",
+      "accept": [
+        "ops-core/verify.sh vfs-idmapped-mount-mnt-idmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-8172"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8174",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-idmapped-virtiofs-dax-smoke",
+      "title": "QEMU RBOS ID-Mapped VirtIO-FS DAX Smoke Harness",
+      "goal": "QEMU RBOS ID-Mapped VirtIO-FS DAX Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-idmapped-virtiofs-dax-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8173"
       ],
       "status": "pending",
       "timeout_min": 120
