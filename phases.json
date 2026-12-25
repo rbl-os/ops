@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8034,
+  "pending": 8055,
   "completed": 30,
   "phases": [
     {
@@ -129197,6 +129197,342 @@
       ],
       "depends_on": [
         "rbos-8067"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8069",
+      "tier": 2,
+      "layer": 1,
+      "component": "boot-efi-memmap-runtime-reservation",
+      "title": "UEFI memory-map parsing with runtime and ACPI reservation",
+      "goal": "UEFI memory-map parsing with runtime and ACPI reservation",
+      "accept": [
+        "ops-core/verify.sh boot-efi-memmap-runtime-reservation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8068"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8070",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-accessed-dirty-bit-reclaim",
+      "title": "Hardware accessed and dirty PTE scanning for page reclaim",
+      "goal": "Hardware accessed and dirty PTE scanning for page reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-mm-accessed-dirty-bit-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8069"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8071",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-percpu-irq-workqueue",
+      "title": "Per-CPU interrupt-safe deferred workqueue with affinity",
+      "goal": "Per-CPU interrupt-safe deferred workqueue with affinity",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-percpu-irq-workqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8070"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8072",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-blk-mq-polled-queues",
+      "title": "VirtIO-block multi-queue polled completion mode",
+      "goal": "VirtIO-block multi-queue polled completion mode",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-mq-polled-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-8071"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8073",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-ahci-ncq-timeout-recovery",
+      "title": "AHCI NCQ timeout and port error recovery",
+      "goal": "AHCI NCQ timeout and port error recovery",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-ncq-timeout-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-8072"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8074",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-e1000-rx-zero-copy-pagepool",
+      "title": "e1000 zero-copy RX buffers backed by a page pool",
+      "goal": "e1000 zero-copy RX buffers backed by a page pool",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-rx-zero-copy-pagepool exits 0"
+      ],
+      "depends_on": [
+        "rbos-8073"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8075",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fallocate-punch-hole-page-cache",
+      "title": "Hole-punch fallocate with page-cache invalidation",
+      "goal": "Hole-punch fallocate with page-cache invalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-fallocate-punch-hole-page-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-8074"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8076",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ofd-lock-deadlock-detection",
+      "title": "Open-file-description locks with deadlock detection",
+      "goal": "Open-file-description locks with deadlock detection",
+      "accept": [
+        "ops-core/verify.sh vfs-ofd-lock-deadlock-detection exits 0"
+      ],
+      "depends_on": [
+        "rbos-8075"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8077",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-sh-job-control-process-groups",
+      "title": "Shell job control with process groups and terminal ownership",
+      "goal": "Shell job control with process groups and terminal ownership",
+      "accept": [
+        "ops-core/verify.sh userland-sh-job-control-process-groups exits 0"
+      ],
+      "depends_on": [
+        "rbos-8076"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8078",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-blk-polled-mq-smoke",
+      "title": "QEMU boot smoke for VirtIO-block multi-queue polled mode",
+      "goal": "QEMU boot smoke for VirtIO-block multi-queue polled mode",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-blk-polled-mq-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8077"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8079",
+      "tier": 1,
+      "layer": 1,
+      "component": "boot-efi-acpi-rsdp-handoff",
+      "title": "Hand off EFI ACPI RSDP into the kernel boot protocol",
+      "goal": "Hand off EFI ACPI RSDP into the kernel boot protocol",
+      "accept": [
+        "ops-core/verify.sh boot-efi-acpi-rsdp-handoff exits 0"
+      ],
+      "depends_on": [
+        "rbos-8078"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8080",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-early-heap-guard-pages",
+      "title": "Add unmapped guard pages around the early kernel heap",
+      "goal": "Add unmapped guard pages around the early kernel heap",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-early-heap-guard-pages exits 0"
+      ],
+      "depends_on": [
+        "rbos-8079"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8081",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-apic-timer-tickless-idle",
+      "title": "Drive scheduler preemption from a one-shot local APIC timer",
+      "goal": "Drive scheduler preemption from a one-shot local APIC timer",
+      "accept": [
+        "ops-core/verify.sh x86-apic-timer-tickless-idle exits 0"
+      ],
+      "depends_on": [
+        "rbos-8080"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8082",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-nvme-admin-io-queue-init",
+      "title": "Initialize NVMe admin and I/O queues over PCIe MMIO",
+      "goal": "Initialize NVMe admin and I/O queues over PCIe MMIO",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-io-queue-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-8081"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8083",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-path-walk-rcu-dcache-revalidate",
+      "title": "Walk paths under RCU with dentry revalidation",
+      "goal": "Walk paths under RCU with dentry revalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk-rcu-dcache-revalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-8082"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8084",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-dynamic-linker-relocation-tls",
+      "title": "Implement ELF dynamic relocation and initial TLS setup",
+      "goal": "Implement ELF dynamic relocation and initial TLS setup",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-linker-relocation-tls exits 0"
+      ],
+      "depends_on": [
+        "rbos-8083"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8085",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-rootfs-boot-smoke",
+      "title": "Boot rbos from an NVMe root filesystem in QEMU",
+      "goal": "Boot rbos from an NVMe root filesystem in QEMU",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-rootfs-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8084"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8086",
+      "tier": 2,
+      "layer": 4,
+      "component": "ps2-keyboard-scancode-translate",
+      "title": "PS/2 keyboard scancode translation and keymap",
+      "goal": "PS/2 keyboard scancode translation and keymap",
+      "accept": [
+        "ops-core/verify.sh ps2-keyboard-scancode-translate exits 0"
+      ],
+      "depends_on": [
+        "rbos-8085"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8087",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-open-file-description-cloexec",
+      "title": "Shared open file descriptions and close-on-exec semantics",
+      "goal": "Shared open file descriptions and close-on-exec semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-open-file-description-cloexec exits 0"
+      ],
+      "depends_on": [
+        "rbos-8086"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8088",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-sh-pipeline-redirection",
+      "title": "Shell pipelines, redirection, and exit-status propagation",
+      "goal": "Shell pipelines, redirection, and exit-status propagation",
+      "accept": [
+        "ops-core/verify.sh userland-sh-pipeline-redirection exits 0"
+      ],
+      "depends_on": [
+        "rbos-8087"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8089",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-tmpfs-pipe-smoke",
+      "title": "QEMU tmpfs and shell pipeline smoke test",
+      "goal": "QEMU tmpfs and shell pipeline smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-tmpfs-pipe-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8088"
       ],
       "status": "pending",
       "timeout_min": 120
