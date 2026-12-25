@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8449,
+  "pending": 8472,
   "completed": 30,
   "phases": [
     {
@@ -135837,6 +135837,374 @@
       ],
       "depends_on": [
         "rbos-8482"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8484",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-tss-rsp0-stack-switch",
+      "title": "TSS RSP0 and Per-CPU Kernel Stack Switching",
+      "goal": "TSS RSP0 and Per-CPU Kernel Stack Switching",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-tss-rsp0-stack-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-8483"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8485",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-slab-percpu-magazine",
+      "title": "Slab Allocator with Per-CPU Magazines and Reclaim",
+      "goal": "Slab Allocator with Per-CPU Magazines and Reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-slab-percpu-magazine exits 0"
+      ],
+      "depends_on": [
+        "rbos-8484"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8486",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-accessed-bit",
+      "title": "Page-Table Accessed and Dirty Bit Aging",
+      "goal": "Page-Table Accessed and Dirty Bit Aging",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-accessed-bit exits 0"
+      ],
+      "depends_on": [
+        "rbos-8485"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8487",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-slice-min-granularity",
+      "title": "Scheduler Minimum Granularity and Slice Clamping",
+      "goal": "Scheduler Minimum Granularity and Slice Clamping",
+      "accept": [
+        "ops-core/verify.sh sched-slice-min-granularity exits 0"
+      ],
+      "depends_on": [
+        "rbos-8486"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8488",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-signalfd-sigmask",
+      "title": "signalfd Creation, Masking, and Read Semantics",
+      "goal": "signalfd Creation, Masking, and Read Semantics",
+      "accept": [
+        "ops-core/verify.sh ipc-signalfd-sigmask exits 0"
+      ],
+      "depends_on": [
+        "rbos-8487"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8489",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-msix-vector-table",
+      "title": "PCI MSI-X Table Allocation and Vector Routing",
+      "goal": "PCI MSI-X Table Allocation and Vector Routing",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msix-vector-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-8488"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8490",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf-auxv-stack-build",
+      "title": "Userland ELF Stack Construction with argv, envp, and auxv",
+      "goal": "Userland ELF Stack Construction with argv, envp, and auxv",
+      "accept": [
+        "ops-core/verify.sh userland-elf-auxv-stack-build exits 0"
+      ],
+      "depends_on": [
+        "rbos-8489"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8491",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-pthread-tls-dtv",
+      "title": "Thread-Local Storage and DTV Initialization for User Threads",
+      "goal": "Thread-Local Storage and DTV Initialization for User Threads",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-tls-dtv exits 0"
+      ],
+      "depends_on": [
+        "rbos-8490"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8492",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-boot-smoke",
+      "title": "QEMU SMP Boot and Per-CPU Console Smoke Test",
+      "goal": "QEMU SMP Boot and Per-CPU Console Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8491"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8493",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-idt-ist-stacks",
+      "title": "Per-CPU IST stacks for double fault, NMI, and machine check",
+      "goal": "Per-CPU IST stacks for double fault, NMI, and machine check",
+      "accept": [
+        "ops-core/verify.sh x86-idt-ist-stacks exits 0"
+      ],
+      "depends_on": [
+        "rbos-8492"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8494",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-fsgsbase-user-tls",
+      "title": "FSGSBASE user TLS bases with per-thread context switching",
+      "goal": "FSGSBASE user TLS bases with per-thread context switching",
+      "accept": [
+        "ops-core/verify.sh x86-fsgsbase-user-tls exits 0"
+      ],
+      "depends_on": [
+        "rbos-8493"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8495",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-lru-page-reclaim",
+      "title": "Active/inactive LRU page reclaim and watermark-driven shrinking",
+      "goal": "Active/inactive LRU page reclaim and watermark-driven shrinking",
+      "accept": [
+        "ops-core/verify.sh mm-lru-page-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8494"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8496",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-nohz-idle-balance",
+      "title": "Tickless idle CPUs with one-shot timers and wakeup balancing",
+      "goal": "Tickless idle CPUs with one-shot timers and wakeup balancing",
+      "accept": [
+        "ops-core/verify.sh sched-nohz-idle-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-8495"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8497",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pcie-aer-dpc-recovery",
+      "title": "PCIe AER/DPC containment and function-level recovery",
+      "goal": "PCIe AER/DPC containment and function-level recovery",
+      "accept": [
+        "ops-core/verify.sh driver-pcie-aer-dpc-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-8496"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8498",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-scsi",
+      "title": "VirtIO-SCSI request queues, LUN discovery, and block registration",
+      "goal": "VirtIO-SCSI request queues, LUN discovery, and block registration",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-scsi exits 0"
+      ],
+      "depends_on": [
+        "rbos-8497"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8499",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-reclaim-walker",
+      "title": "Dentry cache shrinker with safe unused-entry reclamation",
+      "goal": "Dentry cache shrinker with safe unused-entry reclamation",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-reclaim-walker exits 0"
+      ],
+      "depends_on": [
+        "rbos-8498"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8500",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-open-tmpfile-linkat",
+      "title": "O_TMPFILE anonymous files and linkat AT_EMPTY_PATH installation",
+      "goal": "O_TMPFILE anonymous files and linkat AT_EMPTY_PATH installation",
+      "accept": [
+        "ops-core/verify.sh vfs-open-tmpfile-linkat exits 0"
+      ],
+      "depends_on": [
+        "rbos-8499"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8501",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf-interp-reloc",
+      "title": "ELF64 PT_INTERP loader and dynamic relocation runtime",
+      "goal": "ELF64 PT_INTERP loader and dynamic relocation runtime",
+      "accept": [
+        "ops-core/verify.sh userland-elf-interp-reloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-8500"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8502",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-preempt-stress",
+      "title": "Deterministic QEMU SMP preemption and IPI stress harness",
+      "goal": "Deterministic QEMU SMP preemption and IPI stress harness",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-preempt-stress exits 0"
+      ],
+      "depends_on": [
+        "rbos-8501"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8503",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-tsc-deadline-timer-calibration",
+      "title": "Calibrate invariant TSC and program LAPIC TSC-deadline one-shot timers",
+      "goal": "Calibrate invariant TSC and program LAPIC TSC-deadline one-shot timers",
+      "accept": [
+        "ops-core/verify.sh x86-tsc-deadline-timer-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-8502"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8504",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-fallocate-keep-size",
+      "title": "Implement fallocate KEEP_SIZE block reservation with rollback",
+      "goal": "Implement fallocate KEEP_SIZE block reservation with rollback",
+      "accept": [
+        "ops-core/verify.sh vfs-fallocate-keep-size exits 0"
+      ],
+      "depends_on": [
+        "rbos-8503"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8505",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-clock-gettime-vdso",
+      "title": "Expose vDSO clock_gettime and gettimeofday fast paths",
+      "goal": "Expose vDSO clock_gettime and gettimeofday fast paths",
+      "accept": [
+        "ops-core/verify.sh userland-clock-gettime-vdso exits 0"
+      ],
+      "depends_on": [
+        "rbos-8504"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8506",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-clock-gettime-deadline-smoke",
+      "title": "QEMU SMP smoke test for vDSO clocks and deadline timers",
+      "goal": "QEMU SMP smoke test for vDSO clocks and deadline timers",
+      "accept": [
+        "ops-core/verify.sh qemu-clock-gettime-deadline-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8505"
       ],
       "status": "pending",
       "timeout_min": 120
