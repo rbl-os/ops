@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8227,
+  "pending": 8243,
   "completed": 30,
   "phases": [
     {
@@ -132285,6 +132285,262 @@
       ],
       "depends_on": [
         "rbos-8260"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8262",
+      "tier": 2,
+      "layer": 2,
+      "component": "qemu-fw-cfg",
+      "title": "QEMU fw_cfg DMA Interface and Boot Parameter Discovery",
+      "goal": "QEMU fw_cfg DMA Interface and Boot Parameter Discovery",
+      "accept": [
+        "ops-core/verify.sh qemu-fw-cfg exits 0"
+      ],
+      "depends_on": [
+        "rbos-8261"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8263",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pci-ecam",
+      "title": "PCI Express ECAM Configuration Space Enumeration",
+      "goal": "PCI Express ECAM Configuration Space Enumeration",
+      "accept": [
+        "ops-core/verify.sh x86-pci-ecam exits 0"
+      ],
+      "depends_on": [
+        "rbos-8262"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8264",
+      "tier": 2,
+      "layer": 2,
+      "component": "virtio-pci-modern",
+      "title": "VirtIO PCI Modern Transport with Queue and Notification Setup",
+      "goal": "VirtIO PCI Modern Transport with Queue and Notification Setup",
+      "accept": [
+        "ops-core/verify.sh virtio-pci-modern exits 0"
+      ],
+      "depends_on": [
+        "rbos-8263"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8265",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-blk-request",
+      "title": "VirtIO Block Request Pipeline and Sector I/O",
+      "goal": "VirtIO Block Request Pipeline and Sector I/O",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-request exits 0"
+      ],
+      "depends_on": [
+        "rbos-8264"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8266",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-mount-tree",
+      "title": "VFS Mount Tree Attach, Detach and Path Lookup",
+      "goal": "VFS Mount Tree Attach, Detach and Path Lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-tree exits 0"
+      ],
+      "depends_on": [
+        "rbos-8265"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8267",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-file-descriptor",
+      "title": "Process File Descriptor Table and Open File Descriptions",
+      "goal": "Process File Descriptor Table and Open File Descriptions",
+      "accept": [
+        "ops-core/verify.sh vfs-file-descriptor exits 0"
+      ],
+      "depends_on": [
+        "rbos-8266"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8268",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-read-inode",
+      "title": "Ext2 Superblock, Inode and Direct/Indirect Block Reading",
+      "goal": "Ext2 Superblock, Inode and Direct/Indirect Block Reading",
+      "accept": [
+        "ops-core/verify.sh ext2-read-inode exits 0"
+      ],
+      "depends_on": [
+        "rbos-8267"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8269",
+      "tier": 2,
+      "layer": 5,
+      "component": "tmpfs-file-io",
+      "title": "In-Memory tmpfs File Creation, Read, Write and Truncate",
+      "goal": "In-Memory tmpfs File Creation, Read, Write and Truncate",
+      "accept": [
+        "ops-core/verify.sh tmpfs-file-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-8268"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8270",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-init-exec",
+      "title": "Userland Init Process ELF Loading and First Exec",
+      "goal": "Userland Init Process ELF Loading and First Exec",
+      "accept": [
+        "ops-core/verify.sh userland-init-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-8269"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8271",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-ioapic-vector-routing",
+      "title": "Program IOAPIC redirection entries per device IRQ",
+      "goal": "Program IOAPIC redirection entries per device IRQ",
+      "accept": [
+        "ops-core/verify.sh x86-ioapic-vector-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-8270"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8272",
+      "tier": 1,
+      "layer": 2,
+      "component": "acpi-rsdp-root-enumeration",
+      "title": "Discover ACPI tables via RSDP and build table index",
+      "goal": "Discover ACPI tables via RSDP and build table index",
+      "accept": [
+        "ops-core/verify.sh acpi-rsdp-root-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-8271"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8273",
+      "tier": 1,
+      "layer": 2,
+      "component": "pci-msix-table-allocation",
+      "title": "Allocate and enable MSI-X vectors from PCI capabilities",
+      "goal": "Allocate and enable MSI-X vectors from PCI capabilities",
+      "accept": [
+        "ops-core/verify.sh pci-msix-table-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8272"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8274",
+      "tier": 1,
+      "layer": 3,
+      "component": "nvme-admin-submission-queue",
+      "title": "Initialize NVMe admin queue pair and identify controller",
+      "goal": "Initialize NVMe admin queue pair and identify controller",
+      "accept": [
+        "ops-core/verify.sh nvme-admin-submission-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8273"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8275",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-inode-lookup-cache",
+      "title": "Cache inode lookups keyed by superblock and inode number",
+      "goal": "Cache inode lookups keyed by superblock and inode number",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-lookup-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-8274"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8276",
+      "tier": 1,
+      "layer": 4,
+      "component": "ext2-block-group-descriptor",
+      "title": "Read ext2 block group descriptors and bitmap locations",
+      "goal": "Read ext2 block group descriptors and bitmap locations",
+      "accept": [
+        "ops-core/verify.sh ext2-block-group-descriptor exits 0"
+      ],
+      "depends_on": [
+        "rbos-8275"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8277",
+      "tier": 2,
+      "layer": 2,
+      "component": "qemu-isa-serial-console",
+      "title": "Drive ISA 16550 serial port for kernel console I/O",
+      "goal": "Drive ISA 16550 serial port for kernel console I/O",
+      "accept": [
+        "ops-core/verify.sh qemu-isa-serial-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-8276"
       ],
       "status": "pending",
       "timeout_min": 120
