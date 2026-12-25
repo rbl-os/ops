@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7684,
+  "pending": 7707,
   "completed": 30,
   "phases": [
     {
@@ -123543,6 +123543,374 @@
       ],
       "depends_on": [
         "rbos-7714"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7716",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-lapic-timer-tickless-idle",
+      "title": "x86 LAPIC timer one-shot tickless idle programming",
+      "goal": "x86 LAPIC timer one-shot tickless idle programming",
+      "accept": [
+        "ops-core/verify.sh x86-lapic-timer-tickless-idle exits 0"
+      ],
+      "depends_on": [
+        "rbos-7715"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7717",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-table-reclaim-walk",
+      "title": "Page-table reclaim walk releasing empty lower-level tables",
+      "goal": "Page-table reclaim walk releasing empty lower-level tables",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-reclaim-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-7716"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7718",
+      "tier": 2,
+      "layer": 2,
+      "component": "driver-virtio-iommu-identity-domain",
+      "title": "VirtIO-IOMMU identity domain with map/unmap and device attach",
+      "goal": "VirtIO-IOMMU identity domain with map/unmap and device attach",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-iommu-identity-domain exits 0"
+      ],
+      "depends_on": [
+        "rbos-7717"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7719",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-signal-frame-restorer",
+      "title": "Signal frame construction and rt_sigreturn validation",
+      "goal": "Signal frame construction and rt_sigreturn validation",
+      "accept": [
+        "ops-core/verify.sh kernel-signal-frame-restorer exits 0"
+      ],
+      "depends_on": [
+        "rbos-7718"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7720",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-rcu-callback-offload",
+      "title": "RCU callback offload with per-CPU batches and grace-period tracking",
+      "goal": "RCU callback offload with per-CPU batches and grace-period tracking",
+      "accept": [
+        "ops-core/verify.sh kernel-rcu-callback-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-7719"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7721",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-resolve-no-symlink-escape",
+      "title": "Chroot-safe path resolution blocking symlink and mount escapes",
+      "goal": "Chroot-safe path resolution blocking symlink and mount escapes",
+      "accept": [
+        "ops-core/verify.sh vfs-resolve-no-symlink-escape exits 0"
+      ],
+      "depends_on": [
+        "rbos-7720"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7722",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-overlay-whiteout-copyup",
+      "title": "OverlayFS whiteout, opaque directory, and copy-up semantics",
+      "goal": "OverlayFS whiteout, opaque directory, and copy-up semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-overlay-whiteout-copyup exits 0"
+      ],
+      "depends_on": [
+        "rbos-7721"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7723",
+      "tier": 2,
+      "layer": 5,
+      "component": "ipc-memfd-seal-exec",
+      "title": "memfd sealing enforcement across shared mappings and exec",
+      "goal": "memfd sealing enforcement across shared mappings and exec",
+      "accept": [
+        "ops-core/verify.sh ipc-memfd-seal-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-7722"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7724",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-getaddrinfo-resolver",
+      "title": "libc getaddrinfo resolver with hosts, DNS, and error mapping",
+      "goal": "libc getaddrinfo resolver with hosts, DNS, and error mapping",
+      "accept": [
+        "ops-core/verify.sh userland-libc-getaddrinfo-resolver exits 0"
+      ],
+      "depends_on": [
+        "rbos-7723"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7725",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-kaslr-boot-harness",
+      "title": "QEMU SMP KASLR boot and relocation smoke harness",
+      "goal": "QEMU SMP KASLR boot and relocation smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-kaslr-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-7724"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7726",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-cet-shadow-stack-context",
+      "title": "CET shadow-stack switching across context switches and signals",
+      "goal": "CET shadow-stack switching across context switches and signals",
+      "accept": [
+        "ops-core/verify.sh x86-cet-shadow-stack-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-7725"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7727",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-dax-kmem-probed-memory",
+      "title": "Device-DAX kmem hotplug and ZONE_DEVICE registration",
+      "goal": "Device-DAX kmem hotplug and ZONE_DEVICE registration",
+      "accept": [
+        "ops-core/verify.sh mm-dax-kmem-probed-memory exits 0"
+      ],
+      "depends_on": [
+        "rbos-7726"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7728",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-memory-tier-access-promotion",
+      "title": "Tiered memory access-bit promotion and demotion",
+      "goal": "Tiered memory access-bit promotion and demotion",
+      "accept": [
+        "ops-core/verify.sh mm-memory-tier-access-promotion exits 0"
+      ],
+      "depends_on": [
+        "rbos-7727"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7729",
+      "tier": 2,
+      "layer": 3,
+      "component": "block-bfq-hierarchy-weight-fair",
+      "title": "BFQ hierarchical weight-fair block scheduling",
+      "goal": "BFQ hierarchical weight-fair block scheduling",
+      "accept": [
+        "ops-core/verify.sh block-bfq-hierarchy-weight-fair exits 0"
+      ],
+      "depends_on": [
+        "rbos-7728"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7730",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-dm-thin-pool-target",
+      "title": "Device-mapper thin-provisioning pool target",
+      "goal": "Device-mapper thin-provisioning pool target",
+      "accept": [
+        "ops-core/verify.sh driver-dm-thin-pool-target exits 0"
+      ],
+      "depends_on": [
+        "rbos-7729"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7731",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fanotify-permission-audit-response",
+      "title": "Fanotify permission-event audit response delivery",
+      "goal": "Fanotify permission-event audit response delivery",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-permission-audit-response exits 0"
+      ],
+      "depends_on": [
+        "rbos-7730"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7732",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-zfs-uberblock-pool-import",
+      "title": "ZFS label, uberblock, and read-only pool import",
+      "goal": "ZFS label, uberblock, and read-only pool import",
+      "accept": [
+        "ops-core/verify.sh fs-zfs-uberblock-pool-import exits 0"
+      ],
+      "depends_on": [
+        "rbos-7731"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7733",
+      "tier": 2,
+      "layer": 5,
+      "component": "ipc-userfaultfd-minor-fault",
+      "title": "Userfaultfd minor-fault registration and continue handling",
+      "goal": "Userfaultfd minor-fault registration and continue handling",
+      "accept": [
+        "ops-core/verify.sh ipc-userfaultfd-minor-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-7732"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7734",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-zpool-import-utility",
+      "title": "Userland zpool import and dataset inspection utility",
+      "goal": "Userland zpool import and dataset inspection utility",
+      "accept": [
+        "ops-core/verify.sh userland-zpool-import-utility exits 0"
+      ],
+      "depends_on": [
+        "rbos-7733"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7735",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-zfs-import-dm-thin-harness",
+      "title": "QEMU harness for ZFS import over a thin-provisioned device",
+      "goal": "QEMU harness for ZFS import over a thin-provisioned device",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-zfs-import-dm-thin-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-7734"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7736",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-64-early-serial-console",
+      "title": "Initialize COM1 serial console and early trap diagnostics",
+      "goal": "Initialize COM1 serial console and early trap diagnostics",
+      "accept": [
+        "ops-core/verify.sh x86-64-early-serial-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-7735"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7737",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-kmalloc-redzone-guard",
+      "title": "Add guarded kernel heap slabs with redzones and canaries",
+      "goal": "Add guarded kernel heap slabs with redzones and canaries",
+      "accept": [
+        "ops-core/verify.sh mm-kmalloc-redzone-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-7736"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7738",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-pci-msix-vector-routing",
+      "title": "Implement PCI MSI-X table sizing, vector masking, and interrupt routing",
+      "goal": "Implement PCI MSI-X table sizing, vector masking, and interrupt routing",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msix-vector-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-7737"
       ],
       "status": "pending",
       "timeout_min": 120
