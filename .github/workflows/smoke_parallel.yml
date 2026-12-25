@@ -9,7 +9,7 @@ on:
 
 jobs:
   parallel_smoke:
-    name: Parallel Worker Matrix Test (authorss81/rbos-ops)
+    name: Parallel Worker Matrix Test (rbl-os/ops)
     runs-on: ubuntu-latest
     strategy:
       max-parallel: 18

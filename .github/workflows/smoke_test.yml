@@ -9,7 +9,7 @@ on:
 
 jobs:
   smoke-test:
-    name: Verify Secrets, JSON Integrity, Dispatch & Target Repo (authorss81/rbos-ops)
+    name: Verify Secrets, JSON Integrity, Dispatch & Target Repo (rbl-os/ops)
     runs-on: ubuntu-latest
 
     steps:
@@ -83,9 +83,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release download --repo authorss81/redblue --pattern "rb" --dir /tmp --clobber && chmod +x /tmp/rb && /tmp/rb version || echo "::warning::Release download skipped"
-          git clone --depth 1 "https://github.com/authorss81/rbos.git" target-repo
+          git clone --depth 1 "https://github.com/rbl-os/rbos.git" target-repo
           test -f target-repo/AGENTS.md
           test -f target-repo/README.md
           chmod +x ops-core/dispatch.sh ops-core/verify.sh
           ops-core/dispatch.sh select || true
-          echo "=== Smoke Test PASSED for authorss81/rbos-ops -> authorss81/rbos ==="
+          echo "=== Smoke Test PASSED for rbl-os/ops -> rbl-os/rbos ==="

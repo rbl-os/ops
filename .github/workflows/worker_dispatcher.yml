@@ -10,14 +10,14 @@ on:
   repository_dispatch:
     types: [worker_tick]
   schedule:
-    - cron: '35 */6 * * *'
+    - cron: '35 */4 * * *'
 
 permissions:
   contents: write
   actions: write
 
 concurrency:
-  group: authorss81-rbos-ops-dispatcher
+  group: rbl-os-ops-dispatcher
   cancel-in-progress: false
 
 jobs:

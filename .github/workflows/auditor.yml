@@ -18,12 +18,12 @@ permissions:
   actions: write
 
 concurrency:
-  group: auditor-authorss81/rbos-ops
+  group: auditor-rbl-os/ops
   cancel-in-progress: false
 
 jobs:
   audit:
-    name: Gap Audit & Phase Synthesis (authorss81/rbos-ops)
+    name: Gap Audit & Phase Synthesis (rbl-os/ops)
     runs-on: ubuntu-latest
     timeout-minutes: 25
 
@@ -31,10 +31,10 @@ jobs:
       - name: Checkout Ops Repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Checkout Target Repository (authorss81/rbos)
+      - name: Checkout Target Repository (rbl-os/rbos)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          repository: authorss81/rbos
+          repository: rbl-os/rbos
           path: target-repo
 
       - name: Checkout Global Registry (authorss81/rb-pkg)
@@ -172,8 +172,8 @@ jobs:
 
           claimable_new = [p for p in pending_new if _claimable(p)]
 
-          if len(claimable_new) > 18 and not force:
-              print(f"Queue healthy with {len(claimable_new)} claimable new-target phases ({len(pending_new)} pending, {len(pending)} total) (> 18); no audit synthesis needed.", file=__import__("sys").stderr)
+          if len(claimable_new) > 12 and not force:
+              print(f"Queue healthy with {len(claimable_new)} claimable new-target phases ({len(pending_new)} pending, {len(pending)} total) (> 12); no audit synthesis needed.", file=__import__("sys").stderr)
               print("0")
               raise SystemExit(0)
 
@@ -184,7 +184,7 @@ jobs:
               for p in phases
           }
 
-          batch_size = max(30, 18 * 2) if track in ("pkg", "app") else max(6, 18 * 2)
+          batch_size = max(30, 12 * 2) if track in ("pkg", "app") else max(6, 12 * 2)
           if track == "pkg":
               pkg_dir = Path("target-repo/packages")
               existing_dirs = {p.name for p in pkg_dir.iterdir() if p.is_dir()} if pkg_dir.exists() else set()

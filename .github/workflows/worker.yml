@@ -27,7 +27,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: authorss81-rbos-ops-worker-${{ inputs.worker_id || '1' }}
+  group: rbl-os-ops-worker-${{ inputs.worker_id || '1' }}
   cancel-in-progress: false
 
 jobs:
@@ -232,10 +232,10 @@ jobs:
             rb version
           fi
 
-      - name: Clone Target Repository Read-Only (authorss81/rbos)
+      - name: Clone Target Repository Read-Only (rbl-os/rbos)
         id: target_git
         run: |
-          git clone --depth 50 "https://github.com/authorss81/rbos.git" target-repo
+          git clone --depth 50 "https://github.com/rbl-os/rbos.git" target-repo
           git -C target-repo config user.name "rbops-bot"
           git -C target-repo config user.email "rbops-bot@users.noreply.github.com"
           echo "can_push=${{ needs.prepare.outputs.push_ready }}" >> "$GITHUB_OUTPUT"
@@ -284,7 +284,7 @@ jobs:
           rm -f logs/zero_work_models 2>/dev/null || true
           export WORKER_ID="worker-${MATRIX_WORKER_ID}"
           export WORKER_INDEX=$(( MATRIX_WORKER_ID - 1 ))
-          export ORG_NAME="authorss81"
+          export ORG_NAME="rbl-os"
           export TARGET_REPO="$PWD/target-repo"
           export RB_PKG_DIR="$PWD/rb-pkg"
           chmod +x ops-core/dispatch.sh ops-core/verify.sh 2>/dev/null || true
@@ -329,9 +329,9 @@ jobs:
               chmod 600 "$SSHKEY"
               printf '%s\n' "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > "$HOME/.ssh/known_hosts_rb"
               export GIT_SSH_COMMAND="ssh -i $SSHKEY -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts_rb -o StrictHostKeyChecking=yes"
-              git -C target-repo remote set-url origin "git@github.com:authorss81/rbos.git"
+              git -C target-repo remote set-url origin "git@github.com:rbl-os/rbos.git"
             elif [ -n "${CROSS_TOKEN:-}" ]; then
-              git -C target-repo remote set-url origin "https://x-access-token:${CROSS_TOKEN}@github.com/authorss81/rbos.git"
+              git -C target-repo remote set-url origin "https://x-access-token:${CROSS_TOKEN}@github.com/rbl-os/rbos.git"
             fi
             # Hygiene guard: delete untracked stray root files & control-char/non-ASCII/invalid filenames before staging
             python3 - <<'PY'
@@ -405,7 +405,7 @@ jobs:
             find target-repo \( -path '*/tests/fixtures/*' -o -path '*/tests/fixtures-*/*' \) \( -type f -o -type l \) ! -name '*.rbc' -exec git -C target-repo add -f -- {} + 2>/dev/null || true
             git -C target-repo add -A
             if ! git -C target-repo diff --cached --quiet; then
-              git -C target-repo commit -m "feat(authorss81): worker-${MATRIX_WORKER_ID} delivery [skip ci]"
+              git -C target-repo commit -m "feat(rbl-os): worker-${MATRIX_WORKER_ID} delivery [skip ci]"
               PUSHED_TARGET=false
               for ptry in 1 2 3 4 5; do
                 git -C target-repo pull --rebase origin main >/dev/null 2>&1 || true
@@ -514,10 +514,10 @@ jobs:
                 git -C rb-pkg fetch origin main >/dev/null 2>&1 || true
                 git -C rb-pkg reset --hard origin/main >/dev/null 2>&1 || true
                 if [ -n "$C_ID" ]; then
-                  rb-pkg/scripts/register_capability.sh "$C_ID" "authorss81" "$T_NAME" "$T_TITLE" || true
+                  rb-pkg/scripts/register_capability.sh "$C_ID" "rbl-os" "$T_NAME" "$T_TITLE" || true
                   git -C rb-pkg add capabilities/ || true
                 fi
-                rb-pkg/scripts/register_package.sh "$T_NAME" "authorss81" "0.1.0" "$SRC_HASH" && break || true
+                rb-pkg/scripts/register_package.sh "$T_NAME" "rbl-os" "0.1.0" "$SRC_HASH" && break || true
                 sleep 2
               done
             fi
@@ -762,7 +762,7 @@ jobs:
                 if [ "$PENDING_LEFT" -gt 0 ]; then
                   echo "No claimable phase while $PENDING_LEFT pending (deps/busy/time budget); triggering auditor synthesis."
                   gh workflow run auditor.yml -f force=true -R "$GITHUB_REPOSITORY" 2>/dev/null || true
-                elif [ "$PENDING_LEFT" -le 18 ]; then
+                elif [ "$PENDING_LEFT" -le 12 ]; then
                   gh workflow run auditor.yml -R "$GITHUB_REPOSITORY" 2>/dev/null || true
                 fi
               fi
@@ -846,7 +846,7 @@ jobs:
           PY
           )
           REMAINING=$((PENDING + IN_PROGRESS))
-          LOW_WATERMARK=18
+          LOW_WATERMARK=12
           [ "$LOW_WATERMARK" -lt 2 ] && LOW_WATERMARK=2
           WID="${{ needs.prepare.outputs.worker_id || '1' }}"
           KSLOT="${{ needs.prepare.outputs.key_slot || '1' }}"
@@ -872,9 +872,9 @@ jobs:
             else
               sleep 5
               gh workflow run worker.yml -f worker_id="$WID" -f key_slot="$KSLOT" -f quota_streak="0" -R "$GITHUB_REPOSITORY" || echo "::warning::Auto-retrigger dispatch failed."
-              if [ "$WID" = "1" ] && [ "18" -gt 1 ] && { [ "${{ github.event_name }}" = "schedule" ] || [ "$QSTREAK" -gt 0 ]; }; then
-                echo "Quota healthy on worker 1; waking workers 2..18."
-                for W in $(seq 2 18); do
+              if [ "$WID" = "1" ] && [ "12" -gt 1 ] && { [ "${{ github.event_name }}" = "schedule" ] || [ "$QSTREAK" -gt 0 ]; }; then
+                echo "Quota healthy on worker 1; waking workers 2..12."
+                for W in $(seq 2 12); do
                   WK=$(( ((W - 1) % MKEYS) + 1 ))
                   gh workflow run worker.yml -f worker_id="$W" -f key_slot="$WK" -f quota_streak="0" -R "$GITHUB_REPOSITORY" || true
                 done

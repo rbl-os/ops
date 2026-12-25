@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   sweep:
-    name: 6-Hour Checkpointed Ecosystem Sweep (authorss81/rbos-ops)
+    name: 6-Hour Checkpointed Ecosystem Sweep (rbl-os/ops)
     runs-on: ubuntu-latest
     timeout-minutes: 360
 
@@ -24,10 +24,10 @@ jobs:
       - name: Checkout Ops Repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Checkout Target Repository (authorss81/rbos)
+      - name: Checkout Target Repository (rbl-os/rbos)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          repository: authorss81/rbos
+          repository: rbl-os/rbos
           path: target-repo
 
       - name: Install Prebuilt Redblue Compiler (`rb`)
@@ -57,8 +57,8 @@ jobs:
           MAX_DURATION=19800
           mkdir -p state
           STATUS_FILE="state/sweep_status.json"
-          echo "=== Starting Nightly Sweep for authorss81/rbos at $(date) ==="
-          echo "Running repository-level verification for authorss81/rbos..."
+          echo "=== Starting Nightly Sweep for rbl-os/rbos at $(date) ==="
+          echo "Running repository-level verification for rbl-os/rbos..."
           FAILED=()
           COMPLETED=0
           if [ "rbos" = "rbos" ]; then

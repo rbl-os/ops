@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   triage:
-    name: Evaluate Upstream vs Downstream Fault (authorss81/rbos)
+    name: Evaluate Upstream vs Downstream Fault (rbl-os/rbos)
     runs-on: ubuntu-latest
     permissions:
       contents: write
