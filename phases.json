@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8400,
+  "pending": 8419,
   "completed": 30,
   "phases": [
     {
@@ -135053,6 +135053,310 @@
       ],
       "depends_on": [
         "rbos-8433"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8435",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-cow-fork-write-protect",
+      "title": "Copy-on-Write Fork & Write-Protect Fault Handler",
+      "goal": "Copy-on-Write Fork & Write-Protect Fault Handler",
+      "accept": [
+        "ops-core/verify.sh mm-cow-fork-write-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-8434"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8436",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-priority-inheritance-futex",
+      "title": "Priority Inheritance for Kernel Mutexes & Futexes",
+      "goal": "Priority Inheritance for Kernel Mutexes & Futexes",
+      "accept": [
+        "ops-core/verify.sh sched-priority-inheritance-futex exits 0"
+      ],
+      "depends_on": [
+        "rbos-8435"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8437",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-net-virtqueue-rx-refill",
+      "title": "VirtIO-Net Receive Ring Refill & Packet Path",
+      "goal": "VirtIO-Net Receive Ring Refill & Packet Path",
+      "accept": [
+        "ops-core/verify.sh virtio-net-virtqueue-rx-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-8436"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8438",
+      "tier": 2,
+      "layer": 4,
+      "component": "nvme-io-queue-create",
+      "title": "NVMe Admin Queue & I/O Queue Lifecycle",
+      "goal": "NVMe Admin Queue & I/O Queue Lifecycle",
+      "accept": [
+        "ops-core/verify.sh nvme-io-queue-create exits 0"
+      ],
+      "depends_on": [
+        "rbos-8437"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8439",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-negative-revalidate",
+      "title": "VFS Dentry Cache with Negative Entries & Revalidation",
+      "goal": "VFS Dentry Cache with Negative Entries & Revalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-negative-revalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-8438"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8440",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-pipe-ring-blocking-eof",
+      "title": "Blocking Pipe Ring Buffer, Poll & EOF Semantics",
+      "goal": "Blocking Pipe Ring Buffer, Poll & EOF Semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-pipe-ring-blocking-eof exits 0"
+      ],
+      "depends_on": [
+        "rbos-8439"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8441",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-fork-exec-waitpid",
+      "title": "Userland fork, execve, waitpid & Process Lifecycle",
+      "goal": "Userland fork, execve, waitpid & Process Lifecycle",
+      "accept": [
+        "ops-core/verify.sh userland-fork-exec-waitpid exits 0"
+      ],
+      "depends_on": [
+        "rbos-8440"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8442",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-uefi-initramfs-shell-smoke",
+      "title": "QEMU Boot-to-Shell Integration Smoke Test",
+      "goal": "QEMU Boot-to-Shell Integration Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-uefi-initramfs-shell-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8441"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8443",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-page-table-isolation",
+      "title": "Separate kernel and user page-table roots with NX and WP enforcement",
+      "goal": "Separate kernel and user page-table roots with NX and WP enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-page-table-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8442"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8444",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-demand-zero-page-fault",
+      "title": "Handle anonymous demand-zero page faults with VMA bounds checks",
+      "goal": "Handle anonymous demand-zero page faults with VMA bounds checks",
+      "accept": [
+        "ops-core/verify.sh mm-demand-zero-page-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-8443"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8445",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-runqueue-context-audit",
+      "title": "Audit runqueue invariants and context-switch accounting",
+      "goal": "Audit runqueue invariants and context-switch accounting",
+      "accept": [
+        "ops-core/verify.sh sched-runqueue-context-audit exits 0"
+      ],
+      "depends_on": [
+        "rbos-8444"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8446",
+      "tier": 1,
+      "layer": 4,
+      "component": "nvme-admin-identify",
+      "title": "Bring up NVMe admin queue and identify controller and namespaces",
+      "goal": "Bring up NVMe admin queue and identify controller and namespaces",
+      "accept": [
+        "ops-core/verify.sh nvme-admin-identify exits 0"
+      ],
+      "depends_on": [
+        "rbos-8445"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8447",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-path-permission-walk",
+      "title": "Resolve VFS paths with component-by-component permission checks",
+      "goal": "Resolve VFS paths with component-by-component permission checks",
+      "accept": [
+        "ops-core/verify.sh vfs-path-permission-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-8446"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8448",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-elf-load-segments",
+      "title": "Load ELF64 executables with PT_LOAD mapping and stack setup",
+      "goal": "Load ELF64 executables with PT_LOAD mapping and stack setup",
+      "accept": [
+        "ops-core/verify.sh userland-elf-load-segments exits 0"
+      ],
+      "depends_on": [
+        "rbos-8447"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8449",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-serial-getty-smoke",
+      "title": "Boot initramfs to serial getty and verify login prompt smoke test",
+      "goal": "Boot initramfs to serial getty and verify login prompt smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-serial-getty-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8448"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8450",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-gdt-segment-selectors",
+      "title": "x86-64 GDT Segment Selector Setup",
+      "goal": "x86-64 GDT Segment Selector Setup",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-segment-selectors exits 0"
+      ],
+      "depends_on": [
+        "rbos-8449"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8451",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-buddy-allocator-zones",
+      "title": "Per-Zone Buddy Page Allocator",
+      "goal": "Per-Zone Buddy Page Allocator",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-allocator-zones exits 0"
+      ],
+      "depends_on": [
+        "rbos-8450"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8452",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-round-robin-priority",
+      "title": "Priority Round-Robin Run Queue Scheduler",
+      "goal": "Priority Round-Robin Run Queue Scheduler",
+      "accept": [
+        "ops-core/verify.sh sched-round-robin-priority exits 0"
+      ],
+      "depends_on": [
+        "rbos-8451"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8453",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-read-inode",
+      "title": "VFS ext2 Read-Only Inode and Data Access",
+      "goal": "VFS ext2 Read-Only Inode and Data Access",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-read-inode exits 0"
+      ],
+      "depends_on": [
+        "rbos-8452"
       ],
       "status": "pending",
       "timeout_min": 120
