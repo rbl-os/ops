@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8472,
+  "pending": 8489,
   "completed": 30,
   "phases": [
     {
@@ -136205,6 +136205,278 @@
       ],
       "depends_on": [
         "rbos-8505"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8507",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-paging-user-kernel-split",
+      "title": "Four-level paging and user/kernel address split",
+      "goal": "Four-level paging and user/kernel address split",
+      "accept": [
+        "ops-core/verify.sh x86-paging-user-kernel-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-8506"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8508",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-ecam-config-access",
+      "title": "PCIe ECAM configuration space access",
+      "goal": "PCIe ECAM configuration space access",
+      "accept": [
+        "ops-core/verify.sh pci-ecam-config-access exits 0"
+      ],
+      "depends_on": [
+        "rbos-8507"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8509",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext2-inode-read",
+      "title": "Ext2 inode and block mapping reads",
+      "goal": "Ext2 inode and block mapping reads",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-inode-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-8508"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8510",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-init-posix-spawn",
+      "title": "Userland init and POSIX spawn path",
+      "goal": "Userland init and POSIX spawn path",
+      "accept": [
+        "ops-core/verify.sh userland-init-posix-spawn exits 0"
+      ],
+      "depends_on": [
+        "rbos-8509"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8511",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-initramfs-smoke",
+      "title": "QEMU initramfs boot smoke harness",
+      "goal": "QEMU initramfs boot smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-initramfs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8510"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8512",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-idt-page-fault-frame",
+      "title": "x86-64 IDT Page-Fault Frame Push and Handler Dispatch",
+      "goal": "x86-64 IDT Page-Fault Frame Push and Handler Dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-idt-page-fault-frame exits 0"
+      ],
+      "depends_on": [
+        "rbos-8511"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8513",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-anon-rmap-unmap",
+      "title": "Anonymous VMA Reverse-Map Tracking and Unmap",
+      "goal": "Anonymous VMA Reverse-Map Tracking and Unmap",
+      "accept": [
+        "ops-core/verify.sh mm-anon-rmap-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-8512"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8514",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-preempt-tick-accounting",
+      "title": "Preemption Tick Accounting and Per-Task Runtime Charges",
+      "goal": "Preemption Tick Accounting and Per-Task Runtime Charges",
+      "accept": [
+        "ops-core/verify.sh sched-preempt-tick-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-8513"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8515",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-msi-msix-parse",
+      "title": "PCI MSI/MSI-X Capability Parsing and Table Mapping",
+      "goal": "PCI MSI/MSI-X Capability Parsing and Table Mapping",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msi-msix-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-8514"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8516",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-net-tx-reclaim",
+      "title": "VirtIO-Net TX Queue Descriptor Reclamation",
+      "goal": "VirtIO-Net TX Queue Descriptor Reclamation",
+      "accept": [
+        "ops-core/verify.sh virtio-net-tx-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8515"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8517",
+      "tier": 1,
+      "layer": 5,
+      "component": "ipc-pipe-poll-events",
+      "title": "Pipe Poll Events and Readiness Wakeups",
+      "goal": "Pipe Poll Events and Readiness Wakeups",
+      "accept": [
+        "ops-core/verify.sh ipc-pipe-poll-events exits 0"
+      ],
+      "depends_on": [
+        "rbos-8516"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8518",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf-argv-envp-copy",
+      "title": "ELF User Stack argv/envp Construction and Copy",
+      "goal": "ELF User Stack argv/envp Construction and Copy",
+      "accept": [
+        "ops-core/verify.sh userland-elf-argv-envp-copy exits 0"
+      ],
+      "depends_on": [
+        "rbos-8517"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8519",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-com1-serial-ring-smoke",
+      "title": "QEMU COM1 Serial Ring Buffer Boot Smoke Test",
+      "goal": "QEMU COM1 Serial Ring Buffer Boot Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-com1-serial-ring-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8518"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8520",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-x2apic-ipi-delivery-status",
+      "title": "x86 x2APIC IPI Delivery Status & Completion Barrier",
+      "goal": "x86 x2APIC IPI Delivery Status & Completion Barrier",
+      "accept": [
+        "ops-core/verify.sh x86-x2apic-ipi-delivery-status exits 0"
+      ],
+      "depends_on": [
+        "rbos-8519"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8521",
+      "tier": 2,
+      "layer": 4,
+      "component": "xhci-usb-hid-interrupt-in-ring",
+      "title": "xHCI USB HID Interrupt-IN Transfer Ring & Key Report Queue",
+      "goal": "xHCI USB HID Interrupt-IN Transfer Ring & Key Report Queue",
+      "accept": [
+        "ops-core/verify.sh xhci-usb-hid-interrupt-in-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-8520"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8522",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-batched-shrink-scan",
+      "title": "VFS Dentry Cache Batched LRU Shrink Scan",
+      "goal": "VFS Dentry Cache Batched LRU Shrink Scan",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-batched-shrink-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-8521"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8523",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-vtd-xhci-dma-smoke",
+      "title": "QEMU x86_64 Boot Smoke: vTD DMA Translation with xHCI HID Input",
+      "goal": "QEMU x86_64 Boot Smoke: vTD DMA Translation with xHCI HID Input",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-vtd-xhci-dma-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8522"
       ],
       "status": "pending",
       "timeout_min": 120
