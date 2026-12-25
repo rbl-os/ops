@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7900,
+  "pending": 7915,
   "completed": 30,
   "phases": [
     {
@@ -126999,6 +126999,246 @@
       ],
       "depends_on": [
         "rbos-7930"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7932",
+      "tier": 2,
+      "layer": 2,
+      "component": "acpi-madt-lapic-topology",
+      "title": "ACPI MADT parsing and local APIC topology",
+      "goal": "ACPI MADT parsing and local APIC topology",
+      "accept": [
+        "ops-core/verify.sh acpi-madt-lapic-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-7931"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7933",
+      "tier": 1,
+      "layer": 4,
+      "component": "ext2-read-directory",
+      "title": "ext2 filesystem read path including directories",
+      "goal": "ext2 filesystem read path including directories",
+      "accept": [
+        "ops-core/verify.sh ext2-read-directory exits 0"
+      ],
+      "depends_on": [
+        "rbos-7932"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7934",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-write-inode-allocation",
+      "title": "ext2 write path with block and inode allocation",
+      "goal": "ext2 write path with block and inode allocation",
+      "accept": [
+        "ops-core/verify.sh ext2-write-inode-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-7933"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7935",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-init-process-reap",
+      "title": "Userland init process with child reaping",
+      "goal": "Userland init process with child reaping",
+      "accept": [
+        "ops-core/verify.sh userland-init-process-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-7934"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7936",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-initramfs-boot-smoke",
+      "title": "QEMU boot smoke test with initramfs",
+      "goal": "QEMU boot smoke test with initramfs",
+      "accept": [
+        "ops-core/verify.sh qemu-initramfs-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7935"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7937",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-mtrr-pat-cache-types",
+      "title": "MTRR/PAT cache attributes and write-combining MMIO mappings",
+      "goal": "MTRR/PAT cache attributes and write-combining MMIO mappings",
+      "accept": [
+        "ops-core/verify.sh x86-arch-mtrr-pat-cache-types exits 0"
+      ],
+      "depends_on": [
+        "rbos-7936"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7938",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-tlb-shootdown-range-batch",
+      "title": "Range-batched cross-CPU TLB shootdown with generation counters",
+      "goal": "Range-batched cross-CPU TLB shootdown with generation counters",
+      "accept": [
+        "ops-core/verify.sh x86-mm-tlb-shootdown-range-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-7937"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7939",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-posix-mqueue-timed-receive",
+      "title": "POSIX message queue timed send/receive and notification",
+      "goal": "POSIX message queue timed send/receive and notification",
+      "accept": [
+        "ops-core/verify.sh ipc-posix-mqueue-timed-receive exits 0"
+      ],
+      "depends_on": [
+        "rbos-7938"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7940",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-mergeable-rxbuf",
+      "title": "VirtIO-Net mergeable RX buffers for large packet reassembly",
+      "goal": "VirtIO-Net mergeable RX buffers for large packet reassembly",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-mergeable-rxbuf exits 0"
+      ],
+      "depends_on": [
+        "rbos-7939"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7941",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dirty-inode-writeback-throttle",
+      "title": "Dirty inode writeback throttle and background flusher",
+      "goal": "Dirty inode writeback throttle and background flusher",
+      "accept": [
+        "ops-core/verify.sh vfs-dirty-inode-writeback-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-7940"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7942",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-dx-hash-tree-directory",
+      "title": "Ext2 htree (dx) indexed directory lookup and mutation",
+      "goal": "Ext2 htree (dx) indexed directory lookup and mutation",
+      "accept": [
+        "ops-core/verify.sh ext2-dx-hash-tree-directory exits 0"
+      ],
+      "depends_on": [
+        "rbos-7941"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7943",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-httpd-static-file-server",
+      "title": "Userland static HTTP/1.1 file server",
+      "goal": "Userland static HTTP/1.1 file server",
+      "accept": [
+        "ops-core/verify.sh userland-httpd-static-file-server exits 0"
+      ],
+      "depends_on": [
+        "rbos-7942"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7944",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ipc-mqueue-timed-smoke",
+      "title": "QEMU smoke test for POSIX timed message queues",
+      "goal": "QEMU smoke test for POSIX timed message queues",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ipc-mqueue-timed-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7943"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7945",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-net-mergeable-smoke",
+      "title": "QEMU SMP smoke test for VirtIO-Net mergeable RX buffers",
+      "goal": "QEMU SMP smoke test for VirtIO-Net mergeable RX buffers",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-net-mergeable-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7944"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7946",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-blk-ext2-smoke",
+      "title": "QEMU end-to-end VirtIO block plus ext2 rootfs smoke test",
+      "goal": "QEMU end-to-end VirtIO block plus ext2 rootfs smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-blk-ext2-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7945"
       ],
       "status": "pending",
       "timeout_min": 120
