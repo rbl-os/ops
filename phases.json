@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8377,
+  "pending": 8400,
   "completed": 30,
   "phases": [
     {
@@ -134685,6 +134685,374 @@
       ],
       "depends_on": [
         "rbos-8410"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8412",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kpti-user-page-table-isolation",
+      "title": "x86-64 KPTI Kernel/User Page-Table Isolation",
+      "goal": "x86-64 KPTI Kernel/User Page-Table Isolation",
+      "accept": [
+        "ops-core/verify.sh x86-kpti-user-page-table-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8411"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8413",
+      "tier": 2,
+      "layer": 3,
+      "component": "pci-msi-msix-vector-alloc",
+      "title": "PCI MSI/MSI-X Interrupt Vector Allocation",
+      "goal": "PCI MSI/MSI-X Interrupt Vector Allocation",
+      "accept": [
+        "ops-core/verify.sh pci-msi-msix-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-8412"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8414",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-ioapic-legacy-irq-route",
+      "title": "x86 IO-APIC Legacy IRQ Routing and Redirection",
+      "goal": "x86 IO-APIC Legacy IRQ Routing and Redirection",
+      "accept": [
+        "ops-core/verify.sh x86-ioapic-legacy-irq-route exits 0"
+      ],
+      "depends_on": [
+        "rbos-8413"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8415",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-smp-tlb-shootdown-ipi",
+      "title": "SMP TLB Shootdown and Cross-CPU Invalidate IPI",
+      "goal": "SMP TLB Shootdown and Cross-CPU Invalidate IPI",
+      "accept": [
+        "ops-core/verify.sh sched-smp-tlb-shootdown-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-8414"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8416",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext4-journal-replay-recovery",
+      "title": "ext4 Journal Replay and Crash Recovery",
+      "goal": "ext4 Journal Replay and Crash Recovery",
+      "accept": [
+        "ops-core/verify.sh ext4-journal-replay-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-8415"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8417",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-ramfs-tmpfs-inode",
+      "title": "VFS ramfs/tmpfs In-Memory Filesystem",
+      "goal": "VFS ramfs/tmpfs In-Memory Filesystem",
+      "accept": [
+        "ops-core/verify.sh vfs-ramfs-tmpfs-inode exits 0"
+      ],
+      "depends_on": [
+        "rbos-8416"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8418",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-ata-pio-identify-drive",
+      "title": "ATA PIO Identify and Sector Read/Write Driver",
+      "goal": "ATA PIO Identify and Sector Read/Write Driver",
+      "accept": [
+        "ops-core/verify.sh driver-ata-pio-identify-drive exits 0"
+      ],
+      "depends_on": [
+        "rbos-8417"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8419",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-pthread-mutex-condvar",
+      "title": "Userland pthread Mutex and Condition Variable Primitives",
+      "goal": "Userland pthread Mutex and Condition Variable Primitives",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-mutex-condvar exits 0"
+      ],
+      "depends_on": [
+        "rbos-8418"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8420",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-pthread-futex-wait",
+      "title": "Userland Futex Wait/Wake Syscall Integration",
+      "goal": "Userland Futex Wait/Wake Syscall Integration",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-futex-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-8419"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8421",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-nvme-boot-smoke",
+      "title": "QEMU NVMe Boot and I/O Smoke Harness",
+      "goal": "QEMU NVMe Boot and I/O Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-nvme-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8420"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8422",
+      "tier": 2,
+      "layer": 1,
+      "component": "boot-multiboot2-elf-symbols",
+      "title": "Multiboot2 ELF Symbol Tag Ingestion",
+      "goal": "Multiboot2 ELF Symbol Tag Ingestion",
+      "accept": [
+        "ops-core/verify.sh boot-multiboot2-elf-symbols exits 0"
+      ],
+      "depends_on": [
+        "rbos-8421"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8423",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-pte-mkwrite-helper",
+      "title": "Shared Page-Table Entry mkwrite Helper",
+      "goal": "Shared Page-Table Entry mkwrite Helper",
+      "accept": [
+        "ops-core/verify.sh mm-pte-mkwrite-helper exits 0"
+      ],
+      "depends_on": [
+        "rbos-8422"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8424",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-rcu-free",
+      "title": "RCU-Deferred Page-Table Page Reclaim",
+      "goal": "RCU-Deferred Page-Table Page Reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-rcu-free exits 0"
+      ],
+      "depends_on": [
+        "rbos-8423"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8425",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-preempt-migrate-disable",
+      "title": "Preempt Count and Migrate Disable Nesting",
+      "goal": "Preempt Count and Migrate Disable Nesting",
+      "accept": [
+        "ops-core/verify.sh kernel-preempt-migrate-disable exits 0"
+      ],
+      "depends_on": [
+        "rbos-8424"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8426",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-vpd-capability",
+      "title": "PCI VPD Capability Read/Write Driver",
+      "goal": "PCI VPD Capability Read/Write Driver",
+      "accept": [
+        "ops-core/verify.sh driver-pci-vpd-capability exits 0"
+      ],
+      "depends_on": [
+        "rbos-8425"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8427",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-doe-mailbox",
+      "title": "PCIe DOE Data Object Exchange Mailbox",
+      "goal": "PCIe DOE Data Object Exchange Mailbox",
+      "accept": [
+        "ops-core/verify.sh driver-pci-doe-mailbox exits 0"
+      ],
+      "depends_on": [
+        "rbos-8426"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8428",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-notify-api",
+      "title": "VFS Mount/Unmount Change Notification API",
+      "goal": "VFS Mount/Unmount Change Notification API",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-notify-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-8427"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8429",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-stub-resolver-hosts",
+      "title": "Userland /etc/hosts Stub Resolver",
+      "goal": "Userland /etc/hosts Stub Resolver",
+      "accept": [
+        "ops-core/verify.sh userland-stub-resolver-hosts exits 0"
+      ],
+      "depends_on": [
+        "rbos-8428"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8430",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-kallsyms-symbolizer",
+      "title": "Userland Kernel Symbolizer Tool",
+      "goal": "Userland Kernel Symbolizer Tool",
+      "accept": [
+        "ops-core/verify.sh userland-kallsyms-symbolizer exits 0"
+      ],
+      "depends_on": [
+        "rbos-8429"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8431",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-pci-vpd-smoke",
+      "title": "QEMU PCI VPD Smoke Harness",
+      "goal": "QEMU PCI VPD Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pci-vpd-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8430"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8432",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-buddy-zone-coalescing",
+      "title": "Per-Zone Buddy Allocator with Split, Coalesce and Watermarks",
+      "goal": "Per-Zone Buddy Allocator with Split, Coalesce and Watermarks",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-zone-coalescing exits 0"
+      ],
+      "depends_on": [
+        "rbos-8431"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8433",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-path-walk-mount-crossing",
+      "title": "RCU Path Walk with Mount Crossing and Symlink Limits",
+      "goal": "RCU Path Walk with Mount Crossing and Symlink Limits",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk-mount-crossing exits 0"
+      ],
+      "depends_on": [
+        "rbos-8432"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8434",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dynamic-linker-relocation",
+      "title": "ELF64 PIE Dynamic Linker with Relocations and Init Ordering",
+      "goal": "ELF64 PIE Dynamic Linker with Relocations and Init Ordering",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-linker-relocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8433"
       ],
       "status": "pending",
       "timeout_min": 120
