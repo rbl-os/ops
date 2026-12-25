@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7661,
+  "pending": 7684,
   "completed": 30,
   "phases": [
     {
@@ -123175,6 +123175,374 @@
       ],
       "depends_on": [
         "rbos-7691"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7693",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-fork-page-table-clone",
+      "title": "Copy-on-write user address-space cloning for fork",
+      "goal": "Copy-on-write user address-space cloning for fork",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-fork-page-table-clone exits 0"
+      ],
+      "depends_on": [
+        "rbos-7692"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7694",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-process-fork-zombie-wait",
+      "title": "Fork, zombie reaping, and waitpid status semantics",
+      "goal": "Fork, zombie reaping, and waitpid status semantics",
+      "accept": [
+        "ops-core/verify.sh kernel-process-fork-zombie-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-7693"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7695",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-fd-table-atomic-install",
+      "title": "Atomic file-descriptor allocation, dup2/dup3, and close-on-exec install",
+      "goal": "Atomic file-descriptor allocation, dup2/dup3, and close-on-exec install",
+      "accept": [
+        "ops-core/verify.sh kernel-fd-table-atomic-install exits 0"
+      ],
+      "depends_on": [
+        "rbos-7694"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7696",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-flush-barrier",
+      "title": "VirtIO-block flush negotiation and write-ordering barriers",
+      "goal": "VirtIO-block flush negotiation and write-ordering barriers",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-flush-barrier exits 0"
+      ],
+      "depends_on": [
+        "rbos-7695"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7697",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dirty-inode-watermark-flusher",
+      "title": "Dirty-inode watermark tracking and background writeback flusher",
+      "goal": "Dirty-inode watermark tracking and background writeback flusher",
+      "accept": [
+        "ops-core/verify.sh vfs-dirty-inode-watermark-flusher exits 0"
+      ],
+      "depends_on": [
+        "rbos-7696"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7698",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-rw-orphan-inode-recovery",
+      "title": "Ext2 orphan inode list and crash-safe unlink recovery",
+      "goal": "Ext2 orphan inode list and crash-safe unlink recovery",
+      "accept": [
+        "ops-core/verify.sh ext2-rw-orphan-inode-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-7697"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7699",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-init-orphan-reaper",
+      "title": "PID 1 orphan adoption, wait loop, and service reaping",
+      "goal": "PID 1 orphan adoption, wait loop, and service reaping",
+      "accept": [
+        "ops-core/verify.sh userland-init-orphan-reaper exits 0"
+      ],
+      "depends_on": [
+        "rbos-7698"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7700",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-waitpid-status-macros",
+      "title": "libc waitpid wrapper and wait-status decoding macros",
+      "goal": "libc waitpid wrapper and wait-status decoding macros",
+      "accept": [
+        "ops-core/verify.sh userland-libc-waitpid-status-macros exits 0"
+      ],
+      "depends_on": [
+        "rbos-7699"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7701",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-crash-consistency-replay-harness",
+      "title": "QEMU crash-replay harness for dirty writeback and orphan recovery",
+      "goal": "QEMU crash-replay harness for dirty writeback and orphan recovery",
+      "accept": [
+        "ops-core/verify.sh qemu-crash-consistency-replay-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-7700"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7702",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-file-mmap-pagecache",
+      "title": "File-backed MAP_SHARED mappings through the VFS page cache",
+      "goal": "File-backed MAP_SHARED mappings through the VFS page cache",
+      "accept": [
+        "ops-core/verify.sh mm-file-mmap-pagecache exits 0"
+      ],
+      "depends_on": [
+        "rbos-7701"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7703",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-pgrp-session-jobctl",
+      "title": "Process groups, sessions, and controlling-terminal job control",
+      "goal": "Process groups, sessions, and controlling-terminal job control",
+      "accept": [
+        "ops-core/verify.sh kernel-pgrp-session-jobctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-7702"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7704",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-clone-thread-group-tls",
+      "title": "CLONE_THREAD process groups with per-thread TLS and exit_group",
+      "goal": "CLONE_THREAD process groups with per-thread TLS and exit_group",
+      "accept": [
+        "ops-core/verify.sh kernel-clone-thread-group-tls exits 0"
+      ],
+      "depends_on": [
+        "rbos-7703"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7705",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-blk-mq-affinity",
+      "title": "Per-vCPU virtio-blk multi-queue submission and IRQ affinity",
+      "goal": "Per-vCPU virtio-blk multi-queue submission and IRQ affinity",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-mq-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-7704"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7706",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-file-locks",
+      "title": "POSIX record locks and BSD flock with owner cleanup",
+      "goal": "POSIX record locks and BSD flock with owner cleanup",
+      "accept": [
+        "ops-core/verify.sh vfs-file-locks exits 0"
+      ],
+      "depends_on": [
+        "rbos-7705"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7707",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-rw-symlink-hardlink",
+      "title": "Ext2 read-write symlink, hardlink, and unlink support",
+      "goal": "Ext2 read-write symlink, hardlink, and unlink support",
+      "accept": [
+        "ops-core/verify.sh ext2-rw-symlink-hardlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-7706"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7708",
+      "tier": 2,
+      "layer": 5,
+      "component": "ipc-epoll-eventfd",
+      "title": "Epoll readiness multiplexing with eventfd and poll integration",
+      "goal": "Epoll readiness multiplexing with eventfd and poll integration",
+      "accept": [
+        "ops-core/verify.sh ipc-epoll-eventfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-7707"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7709",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-sh-job-control",
+      "title": "Shell pipelines, background jobs, and foreground process groups",
+      "goal": "Shell pipelines, background jobs, and foreground process groups",
+      "accept": [
+        "ops-core/verify.sh userland-sh-job-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-7708"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7710",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-pthreads",
+      "title": "POSIX pthread runtime over clone, futex, and TLS",
+      "goal": "POSIX pthread runtime over clone, futex, and TLS",
+      "accept": [
+        "ops-core/verify.sh userland-libc-pthreads exits 0"
+      ],
+      "depends_on": [
+        "rbos-7709"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7711",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-mmap-lock-coherency-harness",
+      "title": "QEMU SMP file-mmap and file-lock coherency harness",
+      "goal": "QEMU SMP file-mmap and file-lock coherency harness",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-mmap-lock-coherency-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-7710"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7712",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-fsgsbase-thread-pointer",
+      "title": "x86 FSGSBASE per-thread user pointer and SWAPGS state switching",
+      "goal": "x86 FSGSBASE per-thread user pointer and SWAPGS state switching",
+      "accept": [
+        "ops-core/verify.sh x86-fsgsbase-thread-pointer exits 0"
+      ],
+      "depends_on": [
+        "rbos-7711"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7713",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-memory-hotplug-offline",
+      "title": "Memory hotplug offline with page migration and section state tracking",
+      "goal": "Memory hotplug offline with page migration and section state tracking",
+      "accept": [
+        "ops-core/verify.sh mm-memory-hotplug-offline exits 0"
+      ],
+      "depends_on": [
+        "rbos-7712"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7714",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-futex-wait-requeue",
+      "title": "Kernel futex wait queues, WAIT/WAKE, and REQUEUE_PI support",
+      "goal": "Kernel futex wait queues, WAIT/WAKE, and REQUEUE_PI support",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-wait-requeue exits 0"
+      ],
+      "depends_on": [
+        "rbos-7713"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7715",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-inotify-event-queue",
+      "title": "VFS inotify watches, event coalescing, and nonblocking event queue",
+      "goal": "VFS inotify watches, event coalescing, and nonblocking event queue",
+      "accept": [
+        "ops-core/verify.sh vfs-inotify-event-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-7714"
       ],
       "status": "pending",
       "timeout_min": 120
