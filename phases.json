@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7916,
+  "pending": 7935,
   "completed": 30,
   "phases": [
     {
@@ -127237,6 +127237,310 @@
       ],
       "depends_on": [
         "rbos-7945"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7947",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-lam-u57-tagged-pointer",
+      "title": "x86 LAM U57 tagged user-pointer enablement",
+      "goal": "x86 LAM U57 tagged user-pointer enablement",
+      "accept": [
+        "ops-core/verify.sh x86-lam-u57-tagged-pointer exits 0"
+      ],
+      "depends_on": [
+        "rbos-7946"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7948",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-user-asid-recycle",
+      "title": "Per-mm PCID/ASID allocation and safe recycling",
+      "goal": "Per-mm PCID/ASID allocation and safe recycling",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-user-asid-recycle exits 0"
+      ],
+      "depends_on": [
+        "rbos-7947"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7949",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-futex-waitv-multiwait",
+      "title": "futex_waitv multi-waiter wait with shared deadline",
+      "goal": "futex_waitv multi-waiter wait with shared deadline",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-waitv-multiwait exits 0"
+      ],
+      "depends_on": [
+        "rbos-7948"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7950",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-pmem-dax",
+      "title": "Virtio-pmem DAX region and flush driver",
+      "goal": "Virtio-pmem DAX region and flush driver",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-pmem-dax exits 0"
+      ],
+      "depends_on": [
+        "rbos-7949"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7951",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-f2fs-segment-cleaner",
+      "title": "F2FS segment cleaner and checkpoint recovery",
+      "goal": "F2FS segment cleaner and checkpoint recovery",
+      "accept": [
+        "ops-core/verify.sh fs-f2fs-segment-cleaner exits 0"
+      ],
+      "depends_on": [
+        "rbos-7950"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7952",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ioctl-fiemap-extent-map",
+      "title": "VFS FIEMAP extent mapping ioctl",
+      "goal": "VFS FIEMAP extent mapping ioctl",
+      "accept": [
+        "ops-core/verify.sh vfs-ioctl-fiemap-extent-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-7951"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7953",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-overlayfs-whiteout",
+      "title": "Userland overlay filesystem with whiteouts and opaque dirs",
+      "goal": "Userland overlay filesystem with whiteouts and opaque dirs",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-overlayfs-whiteout exits 0"
+      ],
+      "depends_on": [
+        "rbos-7952"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7954",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-coredump-note-filter",
+      "title": "Filtered ELF coredump writer with per-mm note filters",
+      "goal": "Filtered ELF coredump writer with per-mm note filters",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coredump-note-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-7953"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7955",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-lam-tagged-pointer-smoke",
+      "title": "QEMU smoke test for LAM U57 tagged user pointers",
+      "goal": "QEMU smoke test for LAM U57 tagged user pointers",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-lam-tagged-pointer-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7954"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7956",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-pmem-dax-smoke",
+      "title": "QEMU virtio-pmem DAX persistence smoke test",
+      "goal": "QEMU virtio-pmem DAX persistence smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-pmem-dax-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7955"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7957",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-mprotect-pte-split",
+      "title": "mprotect page-table splitting and TLB invalidation",
+      "goal": "mprotect page-table splitting and TLB invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-mm-mprotect-pte-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-7956"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7958",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-edf-deadline-runqueue",
+      "title": "EDF deadline scheduler with admission control and replenishment",
+      "goal": "EDF deadline scheduler with admission control and replenishment",
+      "accept": [
+        "ops-core/verify.sh sched-edf-deadline-runqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-7957"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7959",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-rng-device",
+      "title": "VirtIO entropy device and kernel CSPRNG seeding",
+      "goal": "VirtIO entropy device and kernel CSPRNG seeding",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-rng-device exits 0"
+      ],
+      "depends_on": [
+        "rbos-7958"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7960",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-rename-exchange-flags",
+      "title": "renameat2 RENAME_EXCHANGE and RENAME_NOREPLACE semantics",
+      "goal": "renameat2 RENAME_EXCHANGE and RENAME_NOREPLACE semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-rename-exchange-flags exits 0"
+      ],
+      "depends_on": [
+        "rbos-7959"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7961",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-symlink-fast-slow-path",
+      "title": "Ext2 fast and slow symbolic-link creation and resolution",
+      "goal": "Ext2 fast and slow symbolic-link creation and resolution",
+      "accept": [
+        "ops-core/verify.sh ext2-symlink-fast-slow-path exits 0"
+      ],
+      "depends_on": [
+        "rbos-7960"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7962",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fadvise-willneed-dontneed",
+      "title": "VFS fadvise readahead hints and page-cache eviction",
+      "goal": "VFS fadvise readahead hints and page-cache eviction",
+      "accept": [
+        "ops-core/verify.sh vfs-fadvise-willneed-dontneed exits 0"
+      ],
+      "depends_on": [
+        "rbos-7961"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7963",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-rbos-coreutils-file-tools",
+      "title": "Redblue userland basic file utilities",
+      "goal": "Redblue userland basic file utilities",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-file-tools exits 0"
+      ],
+      "depends_on": [
+        "rbos-7962"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7964",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-statx-attributes",
+      "title": "Add statx syscall with basic file attributes and mount IDs",
+      "goal": "Add statx syscall with basic file attributes and mount IDs",
+      "accept": [
+        "ops-core/verify.sh vfs-statx-attributes exits 0"
+      ],
+      "depends_on": [
+        "rbos-7963"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7965",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-net-rx-smoke",
+      "title": "Add QEMU smoke test for virtio-net RX delivery",
+      "goal": "Add QEMU smoke test for virtio-net RX delivery",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-net-rx-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7964"
       ],
       "status": "pending",
       "timeout_min": 120
