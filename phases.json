@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7957,
+  "pending": 7976,
   "completed": 30,
   "phases": [
     {
@@ -127911,6 +127911,310 @@
       ],
       "depends_on": [
         "rbos-7987"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7989",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-bhi-branch-history-isolation",
+      "title": "x86 BHI branch-history isolation and context-switch IBPB policy",
+      "goal": "x86 BHI branch-history isolation and context-switch IBPB policy",
+      "accept": [
+        "ops-core/verify.sh x86-arch-bhi-branch-history-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-7988"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7990",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-userfaultfd-wp-unpopulate",
+      "title": "userfaultfd write-protect unpopulate mode and PTE reuse",
+      "goal": "userfaultfd write-protect unpopulate mode and PTE reuse",
+      "accept": [
+        "ops-core/verify.sh mm-userfaultfd-wp-unpopulate exits 0"
+      ],
+      "depends_on": [
+        "rbos-7989"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7991",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-sysv-sem-undo-adjust",
+      "title": "SysV semaphore SEM_UNDO tracking and process-exit rollback",
+      "goal": "SysV semaphore SEM_UNDO tracking and process-exit rollback",
+      "accept": [
+        "ops-core/verify.sh ipc-sysv-sem-undo-adjust exits 0"
+      ],
+      "depends_on": [
+        "rbos-7990"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7992",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-venus-queue-submit",
+      "title": "VirtIO-GPU Venus command queue submission and fence completion",
+      "goal": "VirtIO-GPU Venus command queue submission and fence completion",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-venus-queue-submit exits 0"
+      ],
+      "depends_on": [
+        "rbos-7991"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7993",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-iommu-page-fault-report",
+      "title": "VirtIO-IOMMU page-fault queue reporting and resume handshake",
+      "goal": "VirtIO-IOMMU page-fault queue reporting and resume handshake",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-iommu-page-fault-report exits 0"
+      ],
+      "depends_on": [
+        "rbos-7992"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7994",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-notify-unmount-event",
+      "title": "VFS mount-notify unmount and move event delivery",
+      "goal": "VFS mount-notify unmount and move event delivery",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-notify-unmount-event exits 0"
+      ],
+      "depends_on": [
+        "rbos-7993"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7995",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-bcachefs-snapshot-subvolume-read",
+      "title": "Bcachefs read-only snapshot subvolume lookup and file reads",
+      "goal": "Bcachefs read-only snapshot subvolume lookup and file reads",
+      "accept": [
+        "ops-core/verify.sh fs-bcachefs-snapshot-subvolume-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-7994"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7996",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-sysusers-userdb",
+      "title": "Redblue declarative sysusers user and group database provisioning",
+      "goal": "Redblue declarative sysusers user and group database provisioning",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-sysusers-userdb exits 0"
+      ],
+      "depends_on": [
+        "rbos-7995"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7997",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-ostree-deploy-rollback",
+      "title": "Redblue transactional root deployment switch and rollback",
+      "goal": "Redblue transactional root deployment switch and rollback",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-ostree-deploy-rollback exits 0"
+      ],
+      "depends_on": [
+        "rbos-7996"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7998",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-gpu-venus-queue-smoke",
+      "title": "QEMU smoke test for VirtIO-GPU Venus queue submission",
+      "goal": "QEMU smoke test for VirtIO-GPU Venus queue submission",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-gpu-venus-queue-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7997"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7999",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-fsgsbase-user-shadow-swap",
+      "title": "Support FSGSBASE user shadow swapping",
+      "goal": "Support FSGSBASE user shadow swapping",
+      "accept": [
+        "ops-core/verify.sh x86-fsgsbase-user-shadow-swap exits 0"
+      ],
+      "depends_on": [
+        "rbos-7998"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8000",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-sched-deadline-server",
+      "title": "Add deadline server scheduling support",
+      "goal": "Add deadline server scheduling support",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-deadline-server exits 0"
+      ],
+      "depends_on": [
+        "rbos-7999"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8001",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-atomic-file-range",
+      "title": "Implement atomic file-range copy and clone",
+      "goal": "Implement atomic file-range copy and clone",
+      "accept": [
+        "ops-core/verify.sh vfs-atomic-file-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-8000"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8002",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-pipe-splice-zero-copy",
+      "title": "Add zero-copy pipe splice support",
+      "goal": "Add zero-copy pipe splice support",
+      "accept": [
+        "ops-core/verify.sh vfs-pipe-splice-zero-copy exits 0"
+      ],
+      "depends_on": [
+        "rbos-8001"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8003",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-package-content-trust",
+      "title": "Add package content trust verification",
+      "goal": "Add package content trust verification",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-package-content-trust exits 0"
+      ],
+      "depends_on": [
+        "rbos-8002"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8004",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-preempt-selftest",
+      "title": "Add QEMU SMP preemption self-test",
+      "goal": "Add QEMU SMP preemption self-test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-preempt-selftest exits 0"
+      ],
+      "depends_on": [
+        "rbos-8003"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8005",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-cet-ibt-kernel",
+      "title": "Enable x86 CET indirect branch tracking for kernel text",
+      "goal": "Enable x86 CET indirect branch tracking for kernel text",
+      "accept": [
+        "ops-core/verify.sh x86-arch-cet-ibt-kernel exits 0"
+      ],
+      "depends_on": [
+        "rbos-8004"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8006",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rss",
+      "title": "Virtio-net RSS receive-side scaling",
+      "goal": "Virtio-net RSS receive-side scaling",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rss exits 0"
+      ],
+      "depends_on": [
+        "rbos-8005"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8007",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-statmount-mount-id",
+      "title": "statmount and listmount mount metadata syscalls",
+      "goal": "statmount and listmount mount metadata syscalls",
+      "accept": [
+        "ops-core/verify.sh vfs-statmount-mount-id exits 0"
+      ],
+      "depends_on": [
+        "rbos-8006"
       ],
       "status": "pending",
       "timeout_min": 120
