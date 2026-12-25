@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8419,
+  "pending": 8438,
   "completed": 30,
   "phases": [
     {
@@ -135357,6 +135357,310 @@
       ],
       "depends_on": [
         "rbos-8452"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8454",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-lazy-fpu-xsave-switch",
+      "title": "Lazy XSAVE/XRSTOR FPU Context Switching with #NM Fault Handling",
+      "goal": "Lazy XSAVE/XRSTOR FPU Context Switching with #NM Fault Handling",
+      "accept": [
+        "ops-core/verify.sh x86-lazy-fpu-xsave-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-8453"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8455",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-mremap-vma-split-merge",
+      "title": "mremap VMA Split, Merge, Move and Atomic Failure Semantics",
+      "goal": "mremap VMA Split, Merge, Move and Atomic Failure Semantics",
+      "accept": [
+        "ops-core/verify.sh mm-mremap-vma-split-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-8454"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8456",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-loadavg-ewma-tick",
+      "title": "Per-CPU Scheduler Load Average EWMA Accounting",
+      "goal": "Per-CPU Scheduler Load Average EWMA Accounting",
+      "accept": [
+        "ops-core/verify.sh sched-loadavg-ewma-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-8455"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8457",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-workqueue-delayed-cancel",
+      "title": "Delayed Workqueue Cancellation and Flush Synchronization",
+      "goal": "Delayed Workqueue Cancellation and Flush Synchronization",
+      "accept": [
+        "ops-core/verify.sh kernel-workqueue-delayed-cancel exits 0"
+      ],
+      "depends_on": [
+        "rbos-8456"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8458",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-bridge-window-assign",
+      "title": "PCI Bridge Memory and I/O Window Resource Assignment",
+      "goal": "PCI Bridge Memory and I/O Window Resource Assignment",
+      "accept": [
+        "ops-core/verify.sh pci-bridge-window-assign exits 0"
+      ],
+      "depends_on": [
+        "rbos-8457"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8459",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-scanout-damage",
+      "title": "VirtIO-GPU Scanout Damage Tracking and Partial Flush",
+      "goal": "VirtIO-GPU Scanout Damage Tracking and Partial Flush",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-scanout-damage exits 0"
+      ],
+      "depends_on": [
+        "rbos-8458"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8460",
+      "tier": 1,
+      "layer": 4,
+      "component": "sim-virtio-scsi-request-sense",
+      "title": "Tier 1 Simulator: VirtIO-SCSI Request Sense and Check Condition Recovery",
+      "goal": "Tier 1 Simulator: VirtIO-SCSI Request Sense and Check Condition Recovery",
+      "accept": [
+        "ops-core/verify.sh sim-virtio-scsi-request-sense exits 0"
+      ],
+      "depends_on": [
+        "rbos-8459"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8461",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-quota-project-enforce",
+      "title": "VFS Project Quota Enforcement and Grace-Period Accounting",
+      "goal": "VFS Project Quota Enforcement and Grace-Period Accounting",
+      "accept": [
+        "ops-core/verify.sh vfs-quota-project-enforce exits 0"
+      ],
+      "depends_on": [
+        "rbos-8460"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8462",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-termios-job-control",
+      "title": "Userland Termios Line Discipline and Job-Control Process Groups",
+      "goal": "Userland Termios Line Discipline and Job-Control Process Groups",
+      "accept": [
+        "ops-core/verify.sh userland-termios-job-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-8461"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8463",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-gpu-cursor-smoke",
+      "title": "QEMU VirtIO-GPU Cursor Plane and Partial-Damage Smoke Harness",
+      "goal": "QEMU VirtIO-GPU Cursor Plane and Partial-Damage Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-gpu-cursor-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8462"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8464",
+      "tier": 1,
+      "layer": 1,
+      "component": "mm-page-fault-cow-accounting",
+      "title": "Account copy-on-write faults and shared page charges",
+      "goal": "Account copy-on-write faults and shared page charges",
+      "accept": [
+        "ops-core/verify.sh mm-page-fault-cow-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-8463"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8465",
+      "tier": 1,
+      "layer": 2,
+      "component": "sched-vruntime-lag-placement",
+      "title": "Use vruntime lag when placing waking tasks",
+      "goal": "Use vruntime lag when placing waking tasks",
+      "accept": [
+        "ops-core/verify.sh sched-vruntime-lag-placement exits 0"
+      ],
+      "depends_on": [
+        "rbos-8464"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8466",
+      "tier": 1,
+      "layer": 2,
+      "component": "ipc-eventfd-poll-wakeup",
+      "title": "Wake poll waiters on eventfd counter transitions",
+      "goal": "Wake poll waiters on eventfd counter transitions",
+      "accept": [
+        "ops-core/verify.sh ipc-eventfd-poll-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-8465"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8467",
+      "tier": 1,
+      "layer": 3,
+      "component": "fs-tmpfs-hole-punch-truncate",
+      "title": "Support tmpfs hole punching and truncate cleanup",
+      "goal": "Support tmpfs hole punching and truncate cleanup",
+      "accept": [
+        "ops-core/verify.sh fs-tmpfs-hole-punch-truncate exits 0"
+      ],
+      "depends_on": [
+        "rbos-8466"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8468",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-net-rx-refill-batch",
+      "title": "Batch virtio-net receive buffer refills",
+      "goal": "Batch virtio-net receive buffer refills",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-refill-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-8467"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8469",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-poll-ppoll-timeout",
+      "title": "Implement ppoll with signal-safe timeout handling",
+      "goal": "Implement ppoll with signal-safe timeout handling",
+      "accept": [
+        "ops-core/verify.sh userland-poll-ppoll-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-8468"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8470",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-blk-writeback-smoke",
+      "title": "QEMU virtio-blk writeback and flush smoke test",
+      "goal": "QEMU virtio-blk writeback and flush smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-blk-writeback-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8469"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8471",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vtd-interrupt-remapping",
+      "title": "VT-d interrupt remapping table setup",
+      "goal": "VT-d interrupt remapping table setup",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-interrupt-remapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-8470"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8472",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-rootfs-overlay-merge",
+      "title": "Read-only rootfs overlay mount merge",
+      "goal": "Read-only rootfs overlay mount merge",
+      "accept": [
+        "ops-core/verify.sh vfs-rootfs-overlay-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-8471"
       ],
       "status": "pending",
       "timeout_min": 120
