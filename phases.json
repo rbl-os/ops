@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8267,
+  "pending": 8291,
   "completed": 30,
   "phases": [
     {
@@ -132925,6 +132925,390 @@
       ],
       "depends_on": [
         "rbos-8300"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8302",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-usercopy-fault-fixup",
+      "title": "Kernel/User Copy with SMAP and Fault Fixup",
+      "goal": "Kernel/User Copy with SMAP and Fault Fixup",
+      "accept": [
+        "ops-core/verify.sh x86-usercopy-fault-fixup exits 0"
+      ],
+      "depends_on": [
+        "rbos-8301"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8303",
+      "tier": 1,
+      "layer": 3,
+      "component": "process-argv-envp-stack",
+      "title": "ELF Exec Argument and Environment Stack Construction",
+      "goal": "ELF Exec Argument and Environment Stack Construction",
+      "accept": [
+        "ops-core/verify.sh process-argv-envp-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-8302"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8304",
+      "tier": 2,
+      "layer": 3,
+      "component": "nvme-msix-interrupt-queues",
+      "title": "NVMe MSI-X Queue Interrupts and Completion Handling",
+      "goal": "NVMe MSI-X Queue Interrupts and Completion Handling",
+      "accept": [
+        "ops-core/verify.sh nvme-msix-interrupt-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-8303"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8305",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dirty-page-cache",
+      "title": "VFS Dirty Page Cache and Writeback",
+      "goal": "VFS Dirty Page Cache and Writeback",
+      "accept": [
+        "ops-core/verify.sh vfs-dirty-page-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-8304"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8306",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-net-rx-tx",
+      "title": "VirtIO Net Receive and Transmit Queues",
+      "goal": "VirtIO Net Receive and Transmit Queues",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-tx exits 0"
+      ],
+      "depends_on": [
+        "rbos-8305"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8307",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-fsync-metadata-sync",
+      "title": "Ext2 fsync and Metadata Writeback Ordering",
+      "goal": "Ext2 fsync and Metadata Writeback Ordering",
+      "accept": [
+        "ops-core/verify.sh ext2-fsync-metadata-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-8306"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8308",
+      "tier": 2,
+      "layer": 5,
+      "component": "net-arp-ipv4-loopback",
+      "title": "IPv4 ARP ICMP and Loopback Network Stack",
+      "goal": "IPv4 ARP ICMP and Loopback Network Stack",
+      "accept": [
+        "ops-core/verify.sh net-arp-ipv4-loopback exits 0"
+      ],
+      "depends_on": [
+        "rbos-8307"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8309",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-socket-file-description",
+      "title": "VFS Socket File Descriptor Bridge",
+      "goal": "VFS Socket File Descriptor Bridge",
+      "accept": [
+        "ops-core/verify.sh vfs-socket-file-description exits 0"
+      ],
+      "depends_on": [
+        "rbos-8308"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8310",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-bsd-socket-api",
+      "title": "Userland POSIX Socket and Poll Wrappers",
+      "goal": "Userland POSIX Socket and Poll Wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-bsd-socket-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-8309"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8311",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-net-ping-smoke",
+      "title": "QEMU VirtIO-Net ARP and Ping Smoke Harness",
+      "goal": "QEMU VirtIO-Net ARP and Ping Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-net-ping-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8310"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8312",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-mds-l1tf-verw-mitigation",
+      "title": "x86-64 MDS/L1TF mitigation with VERW and PTE inversion",
+      "goal": "x86-64 MDS/L1TF mitigation with VERW and PTE inversion",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-mds-l1tf-verw-mitigation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8311"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8313",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-process-madvise-remote",
+      "title": "Cross-process process_madvise over pidfd with iovec ranges",
+      "goal": "Cross-process process_madvise over pidfd with iovec ranges",
+      "accept": [
+        "ops-core/verify.sh mm-process-madvise-remote exits 0"
+      ],
+      "depends_on": [
+        "rbos-8312"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8314",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-futex2-waitv-vector",
+      "title": "futex_waitv multi-futex wait with explicit clocks and flags",
+      "goal": "futex_waitv multi-futex wait with explicit clocks and flags",
+      "accept": [
+        "ops-core/verify.sh ipc-futex2-waitv-vector exits 0"
+      ],
+      "depends_on": [
+        "rbos-8313"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8315",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-af-packet-tpacket-v3-ring",
+      "title": "AF_PACKET TPACKET_V3 RX/TX block ring",
+      "goal": "AF_PACKET TPACKET_V3 RX/TX block ring",
+      "accept": [
+        "ops-core/verify.sh net-af-packet-tpacket-v3-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-8314"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8316",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-qdisc-fq-codel-scheduler",
+      "title": "FQ-CoDel egress qdisc with flow hashing and delay control",
+      "goal": "FQ-CoDel egress qdisc with flow hashing and delay control",
+      "accept": [
+        "ops-core/verify.sh net-qdisc-fq-codel-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-8315"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8317",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-pipefs-sockfs-anon-inode",
+      "title": "Anonymous pipefs and sockfs inode/backing filesystems",
+      "goal": "Anonymous pipefs and sockfs inode/backing filesystems",
+      "accept": [
+        "ops-core/verify.sh vfs-pipefs-sockfs-anon-inode exits 0"
+      ],
+      "depends_on": [
+        "rbos-8316"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8318",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-write-iterator-iov-iter",
+      "title": "Unified iov_iter for user, kernel, bio, and pipe transfers",
+      "goal": "Unified iov_iter for user, kernel, bio, and pipe transfers",
+      "accept": [
+        "ops-core/verify.sh vfs-write-iterator-iov-iter exits 0"
+      ],
+      "depends_on": [
+        "rbos-8317"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8319",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-futex2-waitv",
+      "title": "libc futex_waitv wrapper and multi-waiter synchronization test",
+      "goal": "libc futex_waitv wrapper and multi-waiter synchronization test",
+      "accept": [
+        "ops-core/verify.sh userland-libc-futex2-waitv exits 0"
+      ],
+      "depends_on": [
+        "rbos-8318"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8320",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-af-packet-tpacket-smoke",
+      "title": "QEMU AF_PACKET TPACKET_V3 loopback smoke harness",
+      "goal": "QEMU AF_PACKET TPACKET_V3 loopback smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-af-packet-tpacket-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8319"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8321",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-futex2-waitv-smp-smoke",
+      "title": "QEMU SMP futex_waitv wake, timeout, and signal smoke test",
+      "goal": "QEMU SMP futex_waitv wake, timeout, and signal smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-futex2-waitv-smp-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8320"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8322",
+      "tier": 1,
+      "layer": 3,
+      "component": "nvme-io-completion-queue",
+      "title": "NVMe I/O Completion Queue Reaping and Phase Tracking",
+      "goal": "NVMe I/O Completion Queue Reaping and Phase Tracking",
+      "accept": [
+        "ops-core/verify.sh nvme-io-completion-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8321"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8323",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-readahead-window",
+      "title": "VFS Sequential Read-Ahead Window and Readahead Cache",
+      "goal": "VFS Sequential Read-Ahead Window and Readahead Cache",
+      "accept": [
+        "ops-core/verify.sh vfs-readahead-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-8322"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8324",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-indirect-block-map",
+      "title": "Ext2 Single, Double, and Triple Indirect Block Resolution",
+      "goal": "Ext2 Single, Double, and Triple Indirect Block Resolution",
+      "accept": [
+        "ops-core/verify.sh ext2-indirect-block-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-8323"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8325",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-tty-job-control",
+      "title": "Userland TTY Job Control and Foreground Process Groups",
+      "goal": "Userland TTY Job Control and Foreground Process Groups",
+      "accept": [
+        "ops-core/verify.sh userland-tty-job-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-8324"
       ],
       "status": "pending",
       "timeout_min": 120
