@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9133,
+  "pending": 9154,
   "completed": 30,
   "phases": [
     {
@@ -146781,6 +146781,342 @@
       ],
       "depends_on": [
         "rbos-9166"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9168",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-global-page-tlb-retain",
+      "title": "Global Page TLB Retention for Kernel Mappings",
+      "goal": "Global Page TLB Retention for Kernel Mappings",
+      "accept": [
+        "ops-core/verify.sh x86-global-page-tlb-retain exits 0"
+      ],
+      "depends_on": [
+        "rbos-9167"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9169",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-pte-lock-split",
+      "title": "Per-PTE Page-Table Lock Splitting for Fault Handlers",
+      "goal": "Per-PTE Page-Table Lock Splitting for Fault Handlers",
+      "accept": [
+        "ops-core/verify.sh mm-pte-lock-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-9168"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9170",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vmap-kernel-stack",
+      "title": "Virtually Mapped Kernel Stacks with Guard Pages",
+      "goal": "Virtually Mapped Kernel Stacks with Guard Pages",
+      "accept": [
+        "ops-core/verify.sh mm-vmap-kernel-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-9169"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9171",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-completion-wait",
+      "title": "Kernel Completion Primitive with Timeout Wait",
+      "goal": "Kernel Completion Primitive with Timeout Wait",
+      "accept": [
+        "ops-core/verify.sh kernel-completion-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-9170"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9172",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-stop-machine-rendezvous",
+      "title": "x86 Stop-Machine Cross-CPU Rendezvous",
+      "goal": "x86 Stop-Machine Cross-CPU Rendezvous",
+      "accept": [
+        "ops-core/verify.sh x86-stop-machine-rendezvous exits 0"
+      ],
+      "depends_on": [
+        "rbos-9171"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9173",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-port-multiplier-hotplug",
+      "title": "AHCI SATA Port Multiplier Enumeration and Hotplug",
+      "goal": "AHCI SATA Port Multiplier Enumeration and Hotplug",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-port-multiplier-hotplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-9172"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9174",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rss-queue-pair",
+      "title": "VirtIO-Net Multiqueue RX/TX Steering",
+      "goal": "VirtIO-Net Multiqueue RX/TX Steering",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rss-queue-pair exits 0"
+      ],
+      "depends_on": [
+        "rbos-9173"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9175",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-iovec-iter-import",
+      "title": "VFS I/O Vector Iterator Import and Validation",
+      "goal": "VFS I/O Vector Iterator Import and Validation",
+      "accept": [
+        "ops-core/verify.sh vfs-iovec-iter-import exits 0"
+      ],
+      "depends_on": [
+        "rbos-9174"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9176",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-async-io-aio",
+      "title": "Userland POSIX AIO Runtime over Kernel Queued I/O",
+      "goal": "Userland POSIX AIO Runtime over Kernel Queued I/O",
+      "accept": [
+        "ops-core/verify.sh userland-async-io-aio exits 0"
+      ],
+      "depends_on": [
+        "rbos-9175"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9177",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-pty-serial-login-harness",
+      "title": "QEMU PTY Serial Login and Console Session Harness",
+      "goal": "QEMU PTY Serial Login and Console Session Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pty-serial-login-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9176"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9178",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-fsgsbase-swapgs-enable",
+      "title": "x86 FSGSBASE and SWAPGS Per-CPU GS Base Support",
+      "goal": "x86 FSGSBASE and SWAPGS Per-CPU GS Base Support",
+      "accept": [
+        "ops-core/verify.sh x86-fsgsbase-swapgs-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-9177"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9179",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-rmap-anon-page-migration",
+      "title": "Anonymous Reverse Mapping and Page Migration",
+      "goal": "Anonymous Reverse Mapping and Page Migration",
+      "accept": [
+        "ops-core/verify.sh mm-rmap-anon-page-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-9178"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9180",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-pi-futex-requeue-wait",
+      "title": "Priority-Inheritance Futex Requeue and Wait Chains",
+      "goal": "Priority-Inheritance Futex Requeue and Wait Chains",
+      "accept": [
+        "ops-core/verify.sh kernel-pi-futex-requeue-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-9179"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9181",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-file-lease-break-notify",
+      "title": "POSIX File Lease Break Notifications and Revocation",
+      "goal": "POSIX File Lease Break Notifications and Revocation",
+      "accept": [
+        "ops-core/verify.sh vfs-file-lease-break-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-9180"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9182",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-direct-io-aligned-writeback",
+      "title": "VFS O_DIRECT Alignment and Coherent Bypass",
+      "goal": "VFS O_DIRECT Alignment and Coherent Bypass",
+      "accept": [
+        "ops-core/verify.sh vfs-direct-io-aligned-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-9181"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9183",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-timerfd-interval-expire",
+      "title": "Userland timerfd Monotonic and Realtime Interval Timers",
+      "goal": "Userland timerfd Monotonic and Realtime Interval Timers",
+      "accept": [
+        "ops-core/verify.sh userland-timerfd-interval-expire exits 0"
+      ],
+      "depends_on": [
+        "rbos-9182"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9184",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-aer-lease-timerfd-smoke",
+      "title": "Headless QEMU AER, Lease Break, and timerfd Smoke Harness",
+      "goal": "Headless QEMU AER, Lease Break, and timerfd Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-aer-lease-timerfd-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9183"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9185",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-cet-shadow-stack-switch",
+      "title": "CET Shadow Stack Enablement and Task-Switch Switching",
+      "goal": "CET Shadow Stack Enablement and Task-Switch Switching",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cet-shadow-stack-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9184"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9186",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-namespace-write-zeroes",
+      "title": "NVMe Namespace Write Zeroes Support",
+      "goal": "NVMe Namespace Write Zeroes Support",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-namespace-write-zeroes exits 0"
+      ],
+      "depends_on": [
+        "rbos-9185"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9187",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-quota-project-id-enforcement",
+      "title": "VFS Project Quota ID Accounting and Enforcement",
+      "goal": "VFS Project Quota ID Accounting and Enforcement",
+      "accept": [
+        "ops-core/verify.sh vfs-quota-project-id-enforcement exits 0"
+      ],
+      "depends_on": [
+        "rbos-9186"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9188",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-write-zeroes-smoke",
+      "title": "QEMU NVMe Write Zeroes Smoke Harness",
+      "goal": "QEMU NVMe Write Zeroes Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-write-zeroes-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9187"
       ],
       "status": "pending",
       "timeout_min": 120
