@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9018,
+  "pending": 9039,
   "completed": 30,
   "phases": [
     {
@@ -144941,6 +144941,342 @@
       ],
       "depends_on": [
         "rbos-9051"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9053",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-double-fault-ist-guard-canary",
+      "title": "x86-64 IST guard-page stacks for #DF, #NMI, #MC and #DB",
+      "goal": "x86-64 IST guard-page stacks for #DF, #NMI, #MC and #DB",
+      "accept": [
+        "ops-core/verify.sh x86-double-fault-ist-guard-canary exits 0"
+      ],
+      "depends_on": [
+        "rbos-9052"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9054",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-text-rodata-wx-pmd-split",
+      "title": "Kernel W^X mapping with split 2 MiB PMDs for text, rodata and data",
+      "goal": "Kernel W^X mapping with split 2 MiB PMDs for text, rodata and data",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-text-rodata-wx-pmd-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-9053"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9055",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-waitqueue-priority-exclusive-wake",
+      "title": "Priority-ordered wait queues with exclusive wakeup and timeout cancellation",
+      "goal": "Priority-ordered wait queues with exclusive wakeup and timeout cancellation",
+      "accept": [
+        "ops-core/verify.sh kernel-waitqueue-priority-exclusive-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-9054"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9056",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-e1000-checksum-offload-rings",
+      "title": "e1000 TX/RX IPv4, TCP and UDP checksum offload descriptor rings",
+      "goal": "e1000 TX/RX IPv4, TCP and UDP checksum offload descriptor rings",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-checksum-offload-rings exits 0"
+      ],
+      "depends_on": [
+        "rbos-9055"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9057",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-2d-cursor-damage-flush",
+      "title": "VirtIO-GPU 2D cursor plane and damage-rectangle scanout flush",
+      "goal": "VirtIO-GPU 2D cursor plane and damage-rectangle scanout flush",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-2d-cursor-damage-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-9056"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9058",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-symlink-mount-loop-limit",
+      "title": "VFS symlink resolution with mount traversal and loop-limit protection",
+      "goal": "VFS symlink resolution with mount traversal and loop-limit protection",
+      "accept": [
+        "ops-core/verify.sh vfs-symlink-mount-loop-limit exits 0"
+      ],
+      "depends_on": [
+        "rbos-9057"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9059",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-sparse-hole-truncate-free",
+      "title": "Ext2 sparse file hole reads, truncate block reclamation and i_size updates",
+      "goal": "Ext2 sparse file hole reads, truncate block reclamation and i_size updates",
+      "accept": [
+        "ops-core/verify.sh ext2-sparse-hole-truncate-free exits 0"
+      ],
+      "depends_on": [
+        "rbos-9058"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9060",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-mount-fstab-helper",
+      "title": "Userland rbos-mount fstab parser and mount/umount helper",
+      "goal": "Userland rbos-mount fstab parser and mount/umount helper",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-mount-fstab-helper exits 0"
+      ],
+      "depends_on": [
+        "rbos-9059"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9061",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dlinker-relro-lazy-plt",
+      "title": "Dynamic linker RELRO enforcement and lazy PLT resolver",
+      "goal": "Dynamic linker RELRO enforcement and lazy PLT resolver",
+      "accept": [
+        "ops-core/verify.sh userland-dlinker-relro-lazy-plt exits 0"
+      ],
+      "depends_on": [
+        "rbos-9060"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9062",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-blk-ext2-rw-reboot-harness",
+      "title": "Headless QEMU ext2 read-write persistence and reboot harness",
+      "goal": "Headless QEMU ext2 read-write persistence and reboot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-blk-ext2-rw-reboot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9061"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9063",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-page-table-guard-gap",
+      "title": "Kernel/user page-table guard gap and non-present boundary pages",
+      "goal": "Kernel/user page-table guard gap and non-present boundary pages",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-page-table-guard-gap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9062"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9064",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-smp-tlb-shootdown-ipi",
+      "title": "Cross-CPU TLB shootdown with IPI batching and generation counters",
+      "goal": "Cross-CPU TLB shootdown with IPI batching and generation counters",
+      "accept": [
+        "ops-core/verify.sh kernel-smp-tlb-shootdown-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-9063"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9065",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-vma-demand-zero-fault",
+      "title": "Anonymous VMA demand-zero fault handling with lazy allocation",
+      "goal": "Anonymous VMA demand-zero fault handling with lazy allocation",
+      "accept": [
+        "ops-core/verify.sh kernel-vma-demand-zero-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-9064"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9066",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-net-mergeable-rx-buffers",
+      "title": "Virtio-net mergeable RX buffers with refill watermark",
+      "goal": "Virtio-net mergeable RX buffers with refill watermark",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-mergeable-rx-buffers exits 0"
+      ],
+      "depends_on": [
+        "rbos-9065"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9067",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dentry-inode-shrinker-reclaim",
+      "title": "Dentry and inode LRU shrinker under memory pressure",
+      "goal": "Dentry and inode LRU shrinker under memory pressure",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-inode-shrinker-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9066"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9068",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-htree-dir-index-lookup",
+      "title": "ext2 htree index directory lookup and insertion",
+      "goal": "ext2 htree index directory lookup and insertion",
+      "accept": [
+        "ops-core/verify.sh ext2-htree-dir-index-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-9067"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9069",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-init-zombie-reaper-supervisor",
+      "title": "Userland init: zombie reaping, orphan adoption, and orderly shutdown",
+      "goal": "Userland init: zombie reaping, orphan adoption, and orderly shutdown",
+      "accept": [
+        "ops-core/verify.sh userland-init-zombie-reaper-supervisor exits 0"
+      ],
+      "depends_on": [
+        "rbos-9068"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9070",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-tlb-shootdown-timer-harness",
+      "title": "QEMU SMP TLB shootdown and timer integration harness",
+      "goal": "QEMU SMP TLB shootdown and timer integration harness",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-tlb-shootdown-timer-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9069"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9071",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-waitqueue-timeout-wake",
+      "title": "Kernel: Timed Waitqueue Sleep & Expiry Wakeup",
+      "goal": "Kernel: Timed Waitqueue Sleep & Expiry Wakeup",
+      "accept": [
+        "ops-core/verify.sh kernel-waitqueue-timeout-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-9070"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9072",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-directory-rename-commit",
+      "title": "ext2: Directory Rename with Atomic Entry Replacement",
+      "goal": "ext2: Directory Rename with Atomic Entry Replacement",
+      "accept": [
+        "ops-core/verify.sh ext2-directory-rename-commit exits 0"
+      ],
+      "depends_on": [
+        "rbos-9071"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9073",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-e1000-packet-harness",
+      "title": "QEMU: e1000 RX/TX Packet Round-Trip Harness",
+      "goal": "QEMU: e1000 RX/TX Packet Round-Trip Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-e1000-packet-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9072"
       ],
       "status": "pending",
       "timeout_min": 120
