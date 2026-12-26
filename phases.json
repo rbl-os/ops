@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10162,
+  "pending": 10174,
   "completed": 30,
   "phases": [
     {
@@ -163245,6 +163245,198 @@
       ],
       "depends_on": [
         "rbos-10195"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10197",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-ticket-spinlock-irqsave",
+      "title": "Ticket Spinlocks with IRQ-Save and Preemption Disable",
+      "goal": "Ticket Spinlocks with IRQ-Save and Preemption Disable",
+      "accept": [
+        "ops-core/verify.sh kernel-ticket-spinlock-irqsave exits 0"
+      ],
+      "depends_on": [
+        "rbos-10196"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10198",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vma-interval-tree",
+      "title": "Process VMA Interval Tree with Split and Merge",
+      "goal": "Process VMA Interval Tree with Split and Merge",
+      "accept": [
+        "ops-core/verify.sh mm-vma-interval-tree exits 0"
+      ],
+      "depends_on": [
+        "rbos-10197"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10199",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-vruntime-rbtree",
+      "title": "Fair Scheduler Runqueue Using vruntime Red-Black Tree",
+      "goal": "Fair Scheduler Runqueue Using vruntime Red-Black Tree",
+      "accept": [
+        "ops-core/verify.sh sched-vruntime-rbtree exits 0"
+      ],
+      "depends_on": [
+        "rbos-10198"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10200",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rx-tx",
+      "title": "VirtIO-Net RX/TX Queue Driver with Descriptor Reclaim",
+      "goal": "VirtIO-Net RX/TX Queue Driver with Descriptor Reclaim",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-tx exits 0"
+      ],
+      "depends_on": [
+        "rbos-10199"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10201",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-icache-lru",
+      "title": "VFS Dentry and Inode Caches with LRU Shrinking",
+      "goal": "VFS Dentry and Inode Caches with LRU Shrinking",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-icache-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-10200"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10202",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-net-smoke-suite",
+      "title": "QEMU VirtIO-Net End-to-End Boot and Packet Smoke Suite",
+      "goal": "QEMU VirtIO-Net End-to-End Boot and Packet Smoke Suite",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-net-smoke-suite exits 0"
+      ],
+      "depends_on": [
+        "rbos-10201"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10203",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-buddy-pmm-allocator",
+      "title": "Buddy physical page allocator with zone metadata",
+      "goal": "Buddy physical page allocator with zone metadata",
+      "accept": [
+        "ops-core/verify.sh kernel-buddy-pmm-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-10202"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10204",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-apic-ipi-tlb-shootdown",
+      "title": "APIC IPI delivery and remote TLB shootdown",
+      "goal": "APIC IPI delivery and remote TLB shootdown",
+      "accept": [
+        "ops-core/verify.sh kernel-apic-ipi-tlb-shootdown exits 0"
+      ],
+      "depends_on": [
+        "rbos-10203"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10205",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-e1000-rx-reclaim",
+      "title": "E1000 receive descriptor reclaim and packet delivery",
+      "goal": "E1000 receive descriptor reclaim and packet delivery",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-rx-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-10204"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10206",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-elf-tls-initialization",
+      "title": "ELF TLS segment and thread pointer setup",
+      "goal": "ELF TLS segment and thread pointer setup",
+      "accept": [
+        "ops-core/verify.sh userland-elf-tls-initialization exits 0"
+      ],
+      "depends_on": [
+        "rbos-10205"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10207",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-idt-irq-dispatch",
+      "title": "Kernel IDT setup and IRQ handler dispatch",
+      "goal": "Kernel IDT setup and IRQ handler dispatch",
+      "accept": [
+        "ops-core/verify.sh kernel-idt-irq-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-10206"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10208",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-userland-shell-smoke",
+      "title": "QEMU ext2 rootfs boot to userland shell smoke test",
+      "goal": "QEMU ext2 rootfs boot to userland shell smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-userland-shell-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10207"
       ],
       "status": "pending",
       "timeout_min": 120
