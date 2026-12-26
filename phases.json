@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9223,
+  "pending": 9242,
   "completed": 30,
   "phases": [
     {
@@ -148221,6 +148221,310 @@
       ],
       "depends_on": [
         "rbos-9256"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9258",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-cr3-pcid-reload",
+      "title": "x86 Kernel: PCID Allocation and Selective CR3 Reload on Address-Space Switch",
+      "goal": "x86 Kernel: PCID Allocation and Selective CR3 Reload on Address-Space Switch",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cr3-pcid-reload exits 0"
+      ],
+      "depends_on": [
+        "rbos-9257"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9259",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-ioapic-affinity-routing",
+      "title": "x86 Kernel: IOAPIC Redirection Entry Programming and IRQ Affinity Routing",
+      "goal": "x86 Kernel: IOAPIC Redirection Entry Programming and IRQ Affinity Routing",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-ioapic-affinity-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-9258"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9260",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vma-locked-fault-populate",
+      "title": "MM: VMA-Locked Demand Fault Population and Page Table Coalescing",
+      "goal": "MM: VMA-Locked Demand Fault Population and Page Table Coalescing",
+      "accept": [
+        "ops-core/verify.sh mm-vma-locked-fault-populate exits 0"
+      ],
+      "depends_on": [
+        "rbos-9259"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9261",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-rt-runtime-deadline-accounting",
+      "title": "Scheduler: Real-Time Runtime Accounting and Deadline Overrun Enforcement",
+      "goal": "Scheduler: Real-Time Runtime Accounting and Deadline Overrun Enforcement",
+      "accept": [
+        "ops-core/verify.sh sched-rt-runtime-deadline-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-9260"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9262",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-admin-queue-pair-create",
+      "title": "NVMe Driver: Admin Create I/O Completion Queue and Submission Queue Pair",
+      "goal": "NVMe Driver: Admin Create I/O Completion Queue and Submission Queue Pair",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-queue-pair-create exits 0"
+      ],
+      "depends_on": [
+        "rbos-9261"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9263",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-write-zeroes-flush",
+      "title": "VirtIO Block Driver: Write Zeros, Flush, and Discard Request Support",
+      "goal": "VirtIO Block Driver: Write Zeros, Flush, and Discard Request Support",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-write-zeroes-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-9262"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9264",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-path-walk-seqlock-retry",
+      "title": "VFS: Lockless Path Walk with Mount Seqlock and Retry Validation",
+      "goal": "VFS: Lockless Path Walk with Mount Seqlock and Retry Validation",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk-seqlock-retry exits 0"
+      ],
+      "depends_on": [
+        "rbos-9263"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9265",
+      "tier": 1,
+      "layer": 4,
+      "component": "fat32-cluster-chain-cycle-guard",
+      "title": "FAT32: Cluster Chain Cycle Detection and Bounds Validation",
+      "goal": "FAT32: Cluster Chain Cycle Detection and Bounds Validation",
+      "accept": [
+        "ops-core/verify.sh fat32-cluster-chain-cycle-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-9264"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9266",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-shell-fd-dup-redirect-pipe",
+      "title": "Userland Shell: File Descriptor Duplication, Redirection, and Pipeline Wiring",
+      "goal": "Userland Shell: File Descriptor Duplication, Redirection, and Pipeline Wiring",
+      "accept": [
+        "ops-core/verify.sh userland-shell-fd-dup-redirect-pipe exits 0"
+      ],
+      "depends_on": [
+        "rbos-9265"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9267",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-gpu-smoke-harness",
+      "title": "QEMU Harness: VirtIO GPU Framebuffer Boot Smoke Test",
+      "goal": "QEMU Harness: VirtIO GPU Framebuffer Boot Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-gpu-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9266"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9268",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-idt-vector-stub-dispatch",
+      "title": "Install IDT vector stubs and common exception dispatch",
+      "goal": "Install IDT vector stubs and common exception dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-idt-vector-stub-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9267"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9269",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-fault-demand-zero-alloc",
+      "title": "Demand-zero anonymous page fault allocation",
+      "goal": "Demand-zero anonymous page fault allocation",
+      "accept": [
+        "ops-core/verify.sh mm-page-fault-demand-zero-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-9268"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9270",
+      "tier": 2,
+      "layer": 2,
+      "component": "sched-runqueue-idle-pull-balance",
+      "title": "Idle CPU runqueue pull balancing",
+      "goal": "Idle CPU runqueue pull balancing",
+      "accept": [
+        "ops-core/verify.sh sched-runqueue-idle-pull-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-9269"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9271",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-init-service-supervisor-reap",
+      "title": "Init service supervisor and orphan reaping",
+      "goal": "Init service supervisor and orphan reaping",
+      "accept": [
+        "ops-core/verify.sh userland-init-service-supervisor-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9270"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9272",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-ahci-boot-smoke",
+      "title": "QEMU AHCI boot and block-read smoke harness",
+      "goal": "QEMU AHCI boot and block-read smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ahci-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9271"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9273",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-syscall-msr-lstar",
+      "title": "x86-64 SYSCALL MSR Setup: STAR/LSTAR/SFMASK and Fast Entry Stub",
+      "goal": "x86-64 SYSCALL MSR Setup: STAR/LSTAR/SFMASK and Fast Entry Stub",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-syscall-msr-lstar exits 0"
+      ],
+      "depends_on": [
+        "rbos-9272"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9274",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-kaslr-pie-relocation",
+      "title": "Kernel KASLR Slide Selection and PIE Self-Relocation",
+      "goal": "Kernel KASLR Slide Selection and PIE Self-Relocation",
+      "accept": [
+        "ops-core/verify.sh mm-kaslr-pie-relocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9273"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9275",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-cfs-vruntime-min-granularity",
+      "title": "CFS Virtual Runtime Scaling and Minimum Granularity Enforcement",
+      "goal": "CFS Virtual Runtime Scaling and Minimum Granularity Enforcement",
+      "accept": [
+        "ops-core/verify.sh sched-cfs-vruntime-min-granularity exits 0"
+      ],
+      "depends_on": [
+        "rbos-9274"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9276",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-e1000-tx-descriptor-reclaim",
+      "title": "E1000 TX Descriptor Ring Reclaim and Completion Accounting",
+      "goal": "E1000 TX Descriptor Ring Reclaim and Completion Accounting",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-tx-descriptor-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9275"
       ],
       "status": "pending",
       "timeout_min": 120
