@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9242,
+  "pending": 9266,
   "completed": 30,
   "phases": [
     {
@@ -148525,6 +148525,390 @@
       ],
       "depends_on": [
         "rbos-9275"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9277",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-umip-shadow-stack-emulation",
+      "title": "UMIP SGDT/SIDT/SLDT/STR/SMSW Emulation and Shadow Stack Handling",
+      "goal": "UMIP SGDT/SIDT/SLDT/STR/SMSW Emulation and Shadow Stack Handling",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-umip-shadow-stack-emulation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9276"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9278",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-pku-protection-key-rights",
+      "title": "PKU Protection Key Allocation and Per-Task Rights Enforcement",
+      "goal": "PKU Protection Key Allocation and Per-Task Rights Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-pku-protection-key-rights exits 0"
+      ],
+      "depends_on": [
+        "rbos-9277"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9279",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-poison-soft-offline",
+      "title": "Page Poisoning, Soft Offline, and Allocation Avoidance",
+      "goal": "Page Poisoning, Soft Offline, and Allocation Avoidance",
+      "accept": [
+        "ops-core/verify.sh mm-page-poison-soft-offline exits 0"
+      ],
+      "depends_on": [
+        "rbos-9278"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9280",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vma-mremap-atomic-move",
+      "title": "VMA mremap Atomic Move, Expansion, and Failure Rollback",
+      "goal": "VMA mremap Atomic Move, Expansion, and Failure Rollback",
+      "accept": [
+        "ops-core/verify.sh mm-vma-mremap-atomic-move exits 0"
+      ],
+      "depends_on": [
+        "rbos-9279"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9281",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-cpuset-affinity-mask",
+      "title": "sched_setaffinity CPU Mask Validation and Migration Affinity",
+      "goal": "sched_setaffinity CPU Mask Validation and Migration Affinity",
+      "accept": [
+        "ops-core/verify.sh sched-cpuset-affinity-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-9280"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9282",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-io-command-timeout-abort",
+      "title": "NVMe I/O Command Timeout Detection and Abort Recovery",
+      "goal": "NVMe I/O Command Timeout Detection and Abort Recovery",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-io-command-timeout-abort exits 0"
+      ],
+      "depends_on": [
+        "rbos-9281"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9283",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-net-vlan-strip-insert",
+      "title": "VirtIO-Net VLAN Tag Strip, Insert, and Offload Negotiation",
+      "goal": "VirtIO-Net VLAN Tag Strip, Insert, and Offload Negotiation",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-vlan-strip-insert exits 0"
+      ],
+      "depends_on": [
+        "rbos-9282"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9284",
+      "tier": 1,
+      "layer": 5,
+      "component": "fat32-long-filename-checksum",
+      "title": "FAT32 LFN Checksum, Ordering, and UTF-16 Name Reconstruction",
+      "goal": "FAT32 LFN Checksum, Ordering, and UTF-16 Name Reconstruction",
+      "accept": [
+        "ops-core/verify.sh fat32-long-filename-checksum exits 0"
+      ],
+      "depends_on": [
+        "rbos-9283"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9285",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-ldso-audit-preload-chain",
+      "title": "Dynamic Loader Audit and LD_PRELOAD Symbol Interposition Chain",
+      "goal": "Dynamic Loader Audit and LD_PRELOAD Symbol Interposition Chain",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-audit-preload-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-9284"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9286",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-swtpm-boot-smoke-harness",
+      "title": "QEMU swtpm TPM2 CRB Boot Measurement Smoke Harness",
+      "goal": "QEMU swtpm TPM2 CRB Boot Measurement Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-swtpm-boot-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9285"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9287",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel",
+      "title": "IDT double-fault IST stack setup",
+      "goal": "IDT double-fault IST stack setup",
+      "accept": [
+        "ops-core/verify.sh x86-kernel exits 0"
+      ],
+      "depends_on": [
+        "rbos-9286"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9288",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-pmm",
+      "title": "Bitmap physical frame allocator",
+      "goal": "Bitmap physical frame allocator",
+      "accept": [
+        "ops-core/verify.sh mm-pmm exits 0"
+      ],
+      "depends_on": [
+        "rbos-9287"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9289",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vmm",
+      "title": "Kernel page table mapping API",
+      "goal": "Kernel page table mapping API",
+      "accept": [
+        "ops-core/verify.sh mm-vmm exits 0"
+      ],
+      "depends_on": [
+        "rbos-9288"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9290",
+      "tier": 1,
+      "layer": 2,
+      "component": "sched-core",
+      "title": "Cooperative kernel task context switch",
+      "goal": "Cooperative kernel task context switch",
+      "accept": [
+        "ops-core/verify.sh sched-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-9289"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9291",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-core",
+      "title": "Mount table and path resolution",
+      "goal": "Mount table and path resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-9290"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9292",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-pic",
+      "title": "8259 PIC remap and IRQ masking",
+      "goal": "8259 PIC remap and IRQ masking",
+      "accept": [
+        "ops-core/verify.sh driver-pic exits 0"
+      ],
+      "depends_on": [
+        "rbos-9291"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9293",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-blk",
+      "title": "Virtio-blk virtqueue setup and sector read",
+      "goal": "Virtio-blk virtqueue setup and sector read",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk exits 0"
+      ],
+      "depends_on": [
+        "rbos-9292"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9294",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-syscall",
+      "title": "SYSCALL/SYSRET entry and dispatch",
+      "goal": "SYSCALL/SYSRET entry and dispatch",
+      "accept": [
+        "ops-core/verify.sh userland-syscall exits 0"
+      ],
+      "depends_on": [
+        "rbos-9293"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9295",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-elf",
+      "title": "Static ELF64 user program loader",
+      "goal": "Static ELF64 user program loader",
+      "accept": [
+        "ops-core/verify.sh userland-elf exits 0"
+      ],
+      "depends_on": [
+        "rbos-9294"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9296",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smoke",
+      "title": "Serial boot marker and virtio-blk read smoke",
+      "goal": "Serial boot marker and virtio-blk read smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9295"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9297",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-e1000-rx-ring-buffer-reuse",
+      "title": "E1000 RX Descriptor Ring Reuse and Buffer Replenishment",
+      "goal": "E1000 RX Descriptor Ring Reuse and Buffer Replenishment",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-rx-ring-buffer-reuse exits 0"
+      ],
+      "depends_on": [
+        "rbos-9296"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9298",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dentry-invalidate-rename",
+      "title": "VFS Dentry Invalidation on Rename and Unlink",
+      "goal": "VFS Dentry Invalidation on Rename and Unlink",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-invalidate-rename exits 0"
+      ],
+      "depends_on": [
+        "rbos-9297"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9299",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-shell-job-control-signals",
+      "title": "Userland Shell Job Control and Signal-Driven Stop/Continue",
+      "goal": "Userland Shell Job Control and Signal-Driven Stop/Continue",
+      "accept": [
+        "ops-core/verify.sh userland-shell-job-control-signals exits 0"
+      ],
+      "depends_on": [
+        "rbos-9298"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9300",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-net-dhcp-smoke",
+      "title": "QEMU Networking DHCP and ICMP Smoke Harness",
+      "goal": "QEMU Networking DHCP and ICMP Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-net-dhcp-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9299"
       ],
       "status": "pending",
       "timeout_min": 120
