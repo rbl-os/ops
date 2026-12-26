@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10067,
+  "pending": 10085,
   "completed": 30,
   "phases": [
     {
@@ -161725,6 +161725,294 @@
       ],
       "depends_on": [
         "rbos-10100"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10102",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-cet-ibt-shadow-stack",
+      "title": "x86-64 CET IBT Endbr Enforcement and Shadow Stack Context Switch",
+      "goal": "x86-64 CET IBT Endbr Enforcement and Shadow Stack Context Switch",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-cet-ibt-shadow-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-10101"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10103",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-table-invariant-checker",
+      "title": "Kernel Page-Table Invariant Checker and Page-Walk Validator",
+      "goal": "Kernel Page-Table Invariant Checker and Page-Walk Validator",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-invariant-checker exits 0"
+      ],
+      "depends_on": [
+        "rbos-10102"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10104",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-wakeup-preemption-aging",
+      "title": "Scheduler Wakeup Preemption, Priority Aging and Starvation Guard",
+      "goal": "Scheduler Wakeup Preemption, Priority Aging and Starvation Guard",
+      "accept": [
+        "ops-core/verify.sh sched-wakeup-preemption-aging exits 0"
+      ],
+      "depends_on": [
+        "rbos-10103"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10105",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-fs-dax-share",
+      "title": "VirtIO-FS Shared Filesystem Transport and DAX Window Mapping",
+      "goal": "VirtIO-FS Shared Filesystem Transport and DAX Window Mapping",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-fs-dax-share exits 0"
+      ],
+      "depends_on": [
+        "rbos-10104"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10106",
+      "tier": 1,
+      "layer": 5,
+      "component": "syscall-openat2-fdflags-dispatch",
+      "title": "openat2 Syscall Dispatch with RESOLVE Flags and Robust FD Installation",
+      "goal": "openat2 Syscall Dispatch with RESOLVE Flags and Robust FD Installation",
+      "accept": [
+        "ops-core/verify.sh syscall-openat2-fdflags-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-10105"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10107",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-container-namespaces-init",
+      "title": "Userland Container Runtime with PID, Mount and Network Namespaces",
+      "goal": "Userland Container Runtime with PID, Mount and Network Namespaces",
+      "accept": [
+        "ops-core/verify.sh userland-container-namespaces-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-10106"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10108",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-nvme-multipath-failover-smoke",
+      "title": "QEMU Dual-NVMe Multipath Failover and Recovery Smoke Harness",
+      "goal": "QEMU Dual-NVMe Multipath Failover and Recovery Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-nvme-multipath-failover-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10107"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10109",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-invariant-tsc-vdso",
+      "title": "Invariant TSC calibration and vDSO monotonic clock",
+      "goal": "Invariant TSC calibration and vDSO monotonic clock",
+      "accept": [
+        "ops-core/verify.sh x86-invariant-tsc-vdso exits 0"
+      ],
+      "depends_on": [
+        "rbos-10108"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10110",
+      "tier": 1,
+      "layer": 2,
+      "component": "irq-msi-affinity-routing",
+      "title": "MSI/MSI-X vector affinity routing",
+      "goal": "MSI/MSI-X vector affinity routing",
+      "accept": [
+        "ops-core/verify.sh irq-msi-affinity-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-10109"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10111",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-buddy-migratetype-compaction",
+      "title": "Buddy migratetypes and memory compaction",
+      "goal": "Buddy migratetypes and memory compaction",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-migratetype-compaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-10110"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10112",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-cfs-vruntime-floor",
+      "title": "CFS vruntime floor and minimum granularity",
+      "goal": "CFS vruntime floor and minimum granularity",
+      "accept": [
+        "ops-core/verify.sh sched-cfs-vruntime-floor exits 0"
+      ],
+      "depends_on": [
+        "rbos-10111"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10113",
+      "tier": 2,
+      "layer": 5,
+      "component": "driver-virtio-net-scatter-gather",
+      "title": "Virtio-net scatter-gather and multiqueue RX/TX",
+      "goal": "Virtio-net scatter-gather and multiqueue RX/TX",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-scatter-gather exits 0"
+      ],
+      "depends_on": [
+        "rbos-10112"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10114",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-spawn-reaper",
+      "title": "POSIX spawn and init reaper semantics",
+      "goal": "POSIX spawn and init reaper semantics",
+      "accept": [
+        "ops-core/verify.sh userland-posix-spawn-reaper exits 0"
+      ],
+      "depends_on": [
+        "rbos-10113"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10115",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-net-multiqueue-smoke",
+      "title": "QEMU virtio-net multiqueue smoke test",
+      "goal": "QEMU virtio-net multiqueue smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-net-multiqueue-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10114"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10116",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-shadow-stack-context-switch",
+      "title": "Preserve CET shadow stack across context switches",
+      "goal": "Preserve CET shadow stack across context switches",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-shadow-stack-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-10115"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10117",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-tlb-batch-shootdown-flush",
+      "title": "Batch TLB shootdowns for multi-page unmaps",
+      "goal": "Batch TLB shootdowns for multi-page unmaps",
+      "accept": [
+        "ops-core/verify.sh mm-tlb-batch-shootdown-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-10116"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10118",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-io-uring-close-cancel-drain",
+      "title": "Cancel and drain in-flight io_uring operations on close",
+      "goal": "Cancel and drain in-flight io_uring operations on close",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-close-cancel-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-10117"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10119",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-shadow-stack-tlb-batch-smoke",
+      "title": "Add QEMU smoke test for shadow stack and batched TLB flush",
+      "goal": "Add QEMU smoke test for shadow stack and batched TLB flush",
+      "accept": [
+        "ops-core/verify.sh qemu-shadow-stack-tlb-batch-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10118"
       ],
       "status": "pending",
       "timeout_min": 120
