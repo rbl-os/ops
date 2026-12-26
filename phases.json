@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9663,
+  "pending": 9676,
   "completed": 30,
   "phases": [
     {
@@ -155261,6 +155261,214 @@
       ],
       "depends_on": [
         "rbos-9696"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9698",
+      "tier": 1,
+      "layer": 2,
+      "component": "acpi-madt-ioapic-parse",
+      "title": "Parse ACPI MADT for IOAPIC and ISA overrides",
+      "goal": "Parse ACPI MADT for IOAPIC and ISA overrides",
+      "accept": [
+        "ops-core/verify.sh acpi-madt-ioapic-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-9697"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9699",
+      "tier": 1,
+      "layer": 5,
+      "component": "tmpfs-writeback-sync",
+      "title": "Tmpfs page writeback and sync",
+      "goal": "Tmpfs page writeback and sync",
+      "accept": [
+        "ops-core/verify.sh tmpfs-writeback-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-9698"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9700",
+      "tier": 1,
+      "layer": 6,
+      "component": "elf-auxv-tls-setup",
+      "title": "ELF auxiliary vector and TLS setup",
+      "goal": "ELF auxiliary vector and TLS setup",
+      "accept": [
+        "ops-core/verify.sh elf-auxv-tls-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-9699"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9701",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-direct-map",
+      "title": "Kernel direct map and page-table walker",
+      "goal": "Kernel direct map and page-table walker",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-direct-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-9700"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9702",
+      "tier": 1,
+      "layer": 2,
+      "component": "phys-buddy-frame-allocator",
+      "title": "Buddy physical frame allocator",
+      "goal": "Buddy physical frame allocator",
+      "accept": [
+        "ops-core/verify.sh phys-buddy-frame-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-9701"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9703",
+      "tier": 1,
+      "layer": 3,
+      "component": "acpi-rsdp-table-discovery",
+      "title": "ACPI RSDP and table discovery",
+      "goal": "ACPI RSDP and table discovery",
+      "accept": [
+        "ops-core/verify.sh acpi-rsdp-table-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-9702"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9704",
+      "tier": 1,
+      "layer": 4,
+      "component": "ps2-keyboard-scancode-input",
+      "title": "PS/2 keyboard scancode input path",
+      "goal": "PS/2 keyboard scancode input path",
+      "accept": [
+        "ops-core/verify.sh ps2-keyboard-scancode-input exits 0"
+      ],
+      "depends_on": [
+        "rbos-9703"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9705",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-mount-namespace-paths",
+      "title": "VFS mount namespace and path resolution",
+      "goal": "VFS mount namespace and path resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-namespace-paths exits 0"
+      ],
+      "depends_on": [
+        "rbos-9704"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9706",
+      "tier": 1,
+      "layer": 5,
+      "component": "elf64-user-image-loader",
+      "title": "ELF64 user image loader",
+      "goal": "ELF64 user image loader",
+      "accept": [
+        "ops-core/verify.sh elf64-user-image-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-9705"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9707",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-serial-initrd-selftest",
+      "title": "QEMU serial and initrd self-test runner",
+      "goal": "QEMU serial and initrd self-test runner",
+      "accept": [
+        "ops-core/verify.sh qemu-serial-initrd-selftest exits 0"
+      ],
+      "depends_on": [
+        "rbos-9706"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9708",
+      "tier": 1,
+      "layer": 4,
+      "component": "kernel-preemptive-runqueue-scheduler",
+      "title": "Preemptive round-robin kernel scheduler with runqueue",
+      "goal": "Preemptive round-robin kernel scheduler with runqueue",
+      "accept": [
+        "ops-core/verify.sh kernel-preemptive-runqueue-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-9707"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9709",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-open-read-write-fd-table",
+      "title": "VFS file descriptor table with open/read/write/close",
+      "goal": "VFS file descriptor table with open/read/write/close",
+      "accept": [
+        "ops-core/verify.sh vfs-open-read-write-fd-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-9708"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9710",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-syscall-abi-init",
+      "title": "Userland syscall ABI and PID 1 init bootstrap",
+      "goal": "Userland syscall ABI and PID 1 init bootstrap",
+      "accept": [
+        "ops-core/verify.sh userland-syscall-abi-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-9709"
       ],
       "status": "pending",
       "timeout_min": 120
