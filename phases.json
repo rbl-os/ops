@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9533,
+  "pending": 9550,
   "completed": 30,
   "phases": [
     {
@@ -153181,6 +153181,278 @@
       ],
       "depends_on": [
         "rbos-9566"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9568",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-page-table-guard-pages",
+      "title": "Guard pages for kernel stacks and page-table allocations",
+      "goal": "Guard pages for kernel stacks and page-table allocations",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-page-table-guard-pages exits 0"
+      ],
+      "depends_on": [
+        "rbos-9567"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9569",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-syscall-entry-stack-switch",
+      "title": "SYSCALL/SYSRET entry path with kernel stack switch",
+      "goal": "SYSCALL/SYSRET entry path with kernel stack switch",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-entry-stack-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9568"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9570",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-local-apic-ipi-reschedule",
+      "title": "Local APIC IPI delivery and reschedule vector",
+      "goal": "Local APIC IPI delivery and reschedule vector",
+      "accept": [
+        "ops-core/verify.sh x86-local-apic-ipi-reschedule exits 0"
+      ],
+      "depends_on": [
+        "rbos-9569"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9571",
+      "tier": 1,
+      "layer": 4,
+      "component": "virtio-pci-modern-transport-init",
+      "title": "Virtio PCI modern transport initialization",
+      "goal": "Virtio PCI modern transport initialization",
+      "accept": [
+        "ops-core/verify.sh virtio-pci-modern-transport-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-9570"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9572",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dentry-inode-lru-reclaim",
+      "title": "VFS dentry and inode LRU reclamation",
+      "goal": "VFS dentry and inode LRU reclamation",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-inode-lru-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9571"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9573",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-serial-early-console-handoff",
+      "title": "QEMU serial early console and kernel console handoff",
+      "goal": "QEMU serial early console and kernel console handoff",
+      "accept": [
+        "ops-core/verify.sh qemu-serial-early-console-handoff exits 0"
+      ],
+      "depends_on": [
+        "rbos-9572"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9574",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-apic-timer-tick-scheduler",
+      "title": "LAPIC timer periodic tick driving preemptive scheduler",
+      "goal": "LAPIC timer periodic tick driving preemptive scheduler",
+      "accept": [
+        "ops-core/verify.sh x86-apic-timer-tick-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-9573"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9575",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-physical-frame-allocator-bitmap",
+      "title": "Physical frame allocator with bitmap and reservation map",
+      "goal": "Physical frame allocator with bitmap and reservation map",
+      "accept": [
+        "ops-core/verify.sh kernel-physical-frame-allocator-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9574"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9576",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-mount-table-and-path-resolution",
+      "title": "VFS mount table with path walk and dentry cache",
+      "goal": "VFS mount table with path walk and dentry cache",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-table-and-path-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-9575"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9577",
+      "tier": 1,
+      "layer": 3,
+      "component": "tmpfs-in-memory-filesystem",
+      "title": "tmpfs with in-memory inodes, directories, and file data",
+      "goal": "tmpfs with in-memory inodes, directories, and file data",
+      "accept": [
+        "ops-core/verify.sh tmpfs-in-memory-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-9576"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9578",
+      "tier": 1,
+      "layer": 4,
+      "component": "pci-msi-x-vector-allocation",
+      "title": "PCI MSI-X capability parsing and vector allocation",
+      "goal": "PCI MSI-X capability parsing and vector allocation",
+      "accept": [
+        "ops-core/verify.sh pci-msi-x-vector-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9577"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9579",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-elf64-loader-and-ring3-entry",
+      "title": "ELF64 loader launching a ring-3 user process",
+      "goal": "ELF64 loader launching a ring-3 user process",
+      "accept": [
+        "ops-core/verify.sh userland-elf64-loader-and-ring3-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-9578"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9580",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-selftest-and-phase-runner",
+      "title": "QEMU boot selftest harness with structured pass/fail reporting",
+      "goal": "QEMU boot selftest harness with structured pass/fail reporting",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-selftest-and-phase-runner exits 0"
+      ],
+      "depends_on": [
+        "rbos-9579"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9581",
+      "tier": 1,
+      "layer": 1,
+      "component": "acpi-rsdp-madt-enumeration",
+      "title": "ACPI RSDP and MADT enumeration",
+      "goal": "ACPI RSDP and MADT enumeration",
+      "accept": [
+        "ops-core/verify.sh acpi-rsdp-madt-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-9580"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9582",
+      "tier": 1,
+      "layer": 2,
+      "component": "ioapic-interrupt-redirection-and-eoi",
+      "title": "IOAPIC redirection and EOI routing",
+      "goal": "IOAPIC redirection and EOI routing",
+      "accept": [
+        "ops-core/verify.sh ioapic-interrupt-redirection-and-eoi exits 0"
+      ],
+      "depends_on": [
+        "rbos-9581"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9583",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-preemptive-round-robin-scheduler",
+      "title": "Preemptive round-robin scheduler",
+      "goal": "Preemptive round-robin scheduler",
+      "accept": [
+        "ops-core/verify.sh kernel-preemptive-round-robin-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-9582"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9584",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-open-file-description-and-fd-table",
+      "title": "VFS open-file table and read/write",
+      "goal": "VFS open-file table and read/write",
+      "accept": [
+        "ops-core/verify.sh vfs-open-file-description-and-fd-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-9583"
       ],
       "status": "pending",
       "timeout_min": 120
