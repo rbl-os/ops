@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10378,
+  "pending": 10396,
   "completed": 30,
   "phases": [
     {
@@ -166701,6 +166701,294 @@
       ],
       "depends_on": [
         "rbos-10411"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10413",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-writeback",
+      "title": "Ext2 read-write inode allocation, block allocation, and writeback",
+      "goal": "Ext2 read-write inode allocation, block allocation, and writeback",
+      "accept": [
+        "ops-core/verify.sh ext2-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-10412"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10414",
+      "tier": 2,
+      "layer": 5,
+      "component": "tmpfs-shmem",
+      "title": "Tmpfs in-memory filesystem backed by page cache and shmem",
+      "goal": "Tmpfs in-memory filesystem backed by page cache and shmem",
+      "accept": [
+        "ops-core/verify.sh tmpfs-shmem exits 0"
+      ],
+      "depends_on": [
+        "rbos-10413"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10415",
+      "tier": 2,
+      "layer": 4,
+      "component": "pty-line-discipline",
+      "title": "Pseudoterminal master/slave pairs and terminal line discipline",
+      "goal": "Pseudoterminal master/slave pairs and terminal line discipline",
+      "accept": [
+        "ops-core/verify.sh pty-line-discipline exits 0"
+      ],
+      "depends_on": [
+        "rbos-10414"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10416",
+      "tier": 2,
+      "layer": 6,
+      "component": "elf-dynamic-linker",
+      "title": "ELF64 shared-object loader and userland dynamic linker",
+      "goal": "ELF64 shared-object loader and userland dynamic linker",
+      "accept": [
+        "ops-core/verify.sh elf-dynamic-linker exits 0"
+      ],
+      "depends_on": [
+        "rbos-10415"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10417",
+      "tier": 2,
+      "layer": 3,
+      "component": "posix-threads-clone",
+      "title": "Clone-based POSIX threads, TLS, and thread-group exit semantics",
+      "goal": "Clone-based POSIX threads, TLS, and thread-group exit semantics",
+      "accept": [
+        "ops-core/verify.sh posix-threads-clone exits 0"
+      ],
+      "depends_on": [
+        "rbos-10416"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10418",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-path-locking",
+      "title": "VFS pathwalk locking, rename concurrency, and mount namespace isolation",
+      "goal": "VFS pathwalk locking, rename concurrency, and mount namespace isolation",
+      "accept": [
+        "ops-core/verify.sh vfs-path-locking exits 0"
+      ],
+      "depends_on": [
+        "rbos-10417"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10419",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-vsock",
+      "title": "VirtIO-VSOCK host-guest stream and datagram transport",
+      "goal": "VirtIO-VSOCK host-guest stream and datagram transport",
+      "accept": [
+        "ops-core/verify.sh virtio-vsock exits 0"
+      ],
+      "depends_on": [
+        "rbos-10418"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10420",
+      "tier": 2,
+      "layer": 2,
+      "component": "timekeeping-clocksource",
+      "title": "Monotonic/realtime clocks, clocksource selection, and timer wheel",
+      "goal": "Monotonic/realtime clocks, clocksource selection, and timer wheel",
+      "accept": [
+        "ops-core/verify.sh timekeeping-clocksource exits 0"
+      ],
+      "depends_on": [
+        "rbos-10419"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10421",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-runtime",
+      "title": "Userland POSIX runtime, libc syscall surface, and core utilities",
+      "goal": "Userland POSIX runtime, libc syscall surface, and core utilities",
+      "accept": [
+        "ops-core/verify.sh userland-posix-runtime exits 0"
+      ],
+      "depends_on": [
+        "rbos-10420"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10422",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-regression",
+      "title": "QEMU multi-configuration boot and regression harness",
+      "goal": "QEMU multi-configuration boot and regression harness",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-regression exits 0"
+      ],
+      "depends_on": [
+        "rbos-10421"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10423",
+      "tier": 1,
+      "layer": 1,
+      "component": "acpi-madt-topology",
+      "title": "ACPI MADT interrupt topology",
+      "goal": "ACPI MADT interrupt topology",
+      "accept": [
+        "ops-core/verify.sh acpi-madt-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-10422"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10424",
+      "tier": 1,
+      "layer": 1,
+      "component": "qemu-smp-ap-bringup",
+      "title": "QEMU SMP application processor bring-up",
+      "goal": "QEMU SMP application processor bring-up",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-ap-bringup exits 0"
+      ],
+      "depends_on": [
+        "rbos-10423"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10425",
+      "tier": 1,
+      "layer": 2,
+      "component": "ahci-port-dma-io",
+      "title": "AHCI port command DMA I/O",
+      "goal": "AHCI port command DMA I/O",
+      "accept": [
+        "ops-core/verify.sh ahci-port-dma-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-10424"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10426",
+      "tier": 2,
+      "layer": 3,
+      "component": "gpt-partition-scan",
+      "title": "GPT partition table scanning",
+      "goal": "GPT partition table scanning",
+      "accept": [
+        "ops-core/verify.sh gpt-partition-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-10425"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10427",
+      "tier": 2,
+      "layer": 4,
+      "component": "fat32-cluster-read",
+      "title": "FAT32 cluster-chain file reads",
+      "goal": "FAT32 cluster-chain file reads",
+      "accept": [
+        "ops-core/verify.sh fat32-cluster-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-10426"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10428",
+      "tier": 2,
+      "layer": 5,
+      "component": "elf-tls-static-image",
+      "title": "ELF static TLS image initialization",
+      "goal": "ELF static TLS image initialization",
+      "accept": [
+        "ops-core/verify.sh elf-tls-static-image exits 0"
+      ],
+      "depends_on": [
+        "rbos-10427"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10429",
+      "tier": 2,
+      "layer": 6,
+      "component": "init-service-supervisor",
+      "title": "PID 1 service supervisor",
+      "goal": "PID 1 service supervisor",
+      "accept": [
+        "ops-core/verify.sh init-service-supervisor exits 0"
+      ],
+      "depends_on": [
+        "rbos-10428"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10430",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-physical-page-allocator",
+      "title": "Physical page allocator with bitmap and free-list",
+      "goal": "Physical page allocator with bitmap and free-list",
+      "accept": [
+        "ops-core/verify.sh kernel-physical-page-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-10429"
       ],
       "status": "pending",
       "timeout_min": 120
