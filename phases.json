@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9058,
+  "pending": 9076,
   "completed": 30,
   "phases": [
     {
@@ -145581,6 +145581,294 @@
       ],
       "depends_on": [
         "rbos-9091"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9093",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-gdt-tss-syscall-stack",
+      "title": "x86-64: GDT/TSS Kernel Stack Switching and SYSCALL Entry",
+      "goal": "x86-64: GDT/TSS Kernel Stack Switching and SYSCALL Entry",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-gdt-tss-syscall-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-9092"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9094",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vmalloc-io-remap",
+      "title": "MM: vmalloc and ioremap Kernel Virtual Mapping Allocator",
+      "goal": "MM: vmalloc and ioremap Kernel Virtual Mapping Allocator",
+      "accept": [
+        "ops-core/verify.sh mm-vmalloc-io-remap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9093"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9095",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-rcu-epoch-grace-callback",
+      "title": "Kernel: RCU Epoch Tracking, Grace Periods, and Callback Reclamation",
+      "goal": "Kernel: RCU Epoch Tracking, Grace Periods, and Callback Reclamation",
+      "accept": [
+        "ops-core/verify.sh kernel-rcu-epoch-grace-callback exits 0"
+      ],
+      "depends_on": [
+        "rbos-9094"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9096",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-sata-dma",
+      "title": "AHCI SATA Controller Driver with Port Command Lists and PRDT DMA",
+      "goal": "AHCI SATA Controller Driver with Port Command Lists and PRDT DMA",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-sata-dma exits 0"
+      ],
+      "depends_on": [
+        "rbos-9095"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9097",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-ps2-keyboard-mouse",
+      "title": "PS/2 8042 Controller: Keyboard Scancode Set 1 and Mouse Packet Decoding",
+      "goal": "PS/2 8042 Controller: Keyboard Scancode Set 1 and Mouse Packet Decoding",
+      "accept": [
+        "ops-core/verify.sh driver-ps2-keyboard-mouse exits 0"
+      ],
+      "depends_on": [
+        "rbos-9096"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9098",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-readahead-sequential-window",
+      "title": "VFS: Sequential Read-Ahead Window and Page-Cache Prefetch",
+      "goal": "VFS: Sequential Read-Ahead Window and Page-Cache Prefetch",
+      "accept": [
+        "ops-core/verify.sh vfs-readahead-sequential-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-9097"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9099",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-jbd2-journal-replay",
+      "title": "Ext2: JBD2 Journal Replay and Crash-Consistent Metadata Checkpointing",
+      "goal": "Ext2: JBD2 Journal Replay and Crash-Consistent Metadata Checkpointing",
+      "accept": [
+        "ops-core/verify.sh ext2-jbd2-journal-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-9098"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9100",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dlinker-tls-init-array",
+      "title": "Userland Dynamic Linker: TLS Variant II and Init/Fini Array Execution",
+      "goal": "Userland Dynamic Linker: TLS Variant II and Init/Fini Array Execution",
+      "accept": [
+        "ops-core/verify.sh userland-dlinker-tls-init-array exits 0"
+      ],
+      "depends_on": [
+        "rbos-9099"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9101",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ahci-sata-disk-harness",
+      "title": "QEMU: AHCI SATA Disk DMA Read/Write Boot Harness",
+      "goal": "QEMU: AHCI SATA Disk DMA Read/Write Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ahci-sata-disk-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9100"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9102",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-workqueue-percpu-affinity-pool",
+      "title": "Kernel: Per-CPU Workqueue Affinity Pools and Ordered Flush",
+      "goal": "Kernel: Per-CPU Workqueue Affinity Pools and Ordered Flush",
+      "accept": [
+        "ops-core/verify.sh kernel-workqueue-percpu-affinity-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-9101"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9103",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-e1000-nic-dma-ring",
+      "title": "E1000 NIC: MMIO Register Map, RX/TX DMA Rings and Link Polling",
+      "goal": "E1000 NIC: MMIO Register Map, RX/TX DMA Rings and Link Polling",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-nic-dma-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-9102"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9104",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-timer-wheel-hash",
+      "title": "Kernel Timer Wheel: Hashed Expiry Buckets and Cascade Reinsertion",
+      "goal": "Kernel Timer Wheel: Hashed Expiry Buckets and Cascade Reinsertion",
+      "accept": [
+        "ops-core/verify.sh kernel-timer-wheel-hash exits 0"
+      ],
+      "depends_on": [
+        "rbos-9103"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9105",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kernel-page-reclaim-lru",
+      "title": "Page Reclaim: Active/Inactive LRU Lists and Shrinker Watermarks",
+      "goal": "Page Reclaim: Active/Inactive LRU Lists and Shrinker Watermarks",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-page-reclaim-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-9104"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9106",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-directory-htree-index",
+      "title": "Ext2 Directory Indexing: Hash-Tree Lookup and Insertion",
+      "goal": "Ext2 Directory Indexing: Hash-Tree Lookup and Insertion",
+      "accept": [
+        "ops-core/verify.sh ext2-directory-htree-index exits 0"
+      ],
+      "depends_on": [
+        "rbos-9105"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9107",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-ldso-symbol-scope",
+      "title": "Dynamic Loader: Symbol Scope Order, Interposition and Weak Resolution",
+      "goal": "Dynamic Loader: Symbol Scope Order, Interposition and Weak Resolution",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-symbol-scope exits 0"
+      ],
+      "depends_on": [
+        "rbos-9106"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9108",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-syscall-seccomp-filter",
+      "title": "Seccomp BPF Filter: Syscall Number/Arg Validation and Default Action",
+      "goal": "Seccomp BPF Filter: Syscall Number/Arg Validation and Default Action",
+      "accept": [
+        "ops-core/verify.sh userland-syscall-seccomp-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-9107"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9109",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-virtio-harness",
+      "title": "QEMU Harness: NVMe Root Disk, Serial Console and Boot Smoke Script",
+      "goal": "QEMU Harness: NVMe Root Disk, Serial Console and Boot Smoke Script",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-virtio-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9108"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9110",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-fpu-context-switch-lazy",
+      "title": "Lazy x87/SSE/AVX FPU state switching with per-CPU last-owner tracking",
+      "goal": "Lazy x87/SSE/AVX FPU state switching with per-CPU last-owner tracking",
+      "accept": [
+        "ops-core/verify.sh x86-fpu-context-switch-lazy exits 0"
+      ],
+      "depends_on": [
+        "rbos-9109"
       ],
       "status": "pending",
       "timeout_min": 120
