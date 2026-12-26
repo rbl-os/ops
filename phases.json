@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8675,
+  "pending": 8699,
   "completed": 30,
   "phases": [
     {
@@ -139453,6 +139453,390 @@
       ],
       "depends_on": [
         "rbos-8708"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8710",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-int80-compat-gate",
+      "title": "x86-64 INT 0x80 Compatibility Gate and 32-bit Syscall ABI",
+      "goal": "x86-64 INT 0x80 Compatibility Gate and 32-bit Syscall ABI",
+      "accept": [
+        "ops-core/verify.sh x86-arch-int80-compat-gate exits 0"
+      ],
+      "depends_on": [
+        "rbos-8709"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8711",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-swapon-swap-area-activation",
+      "title": "MM Swap Area Activation and Extent Map",
+      "goal": "MM Swap Area Activation and Extent Map",
+      "accept": [
+        "ops-core/verify.sh mm-swapon-swap-area-activation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8710"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8712",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-sched-yield-same-priority",
+      "title": "Same-Priority Yield Ordering for sched_yield",
+      "goal": "Same-Priority Yield Ordering for sched_yield",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-yield-same-priority exits 0"
+      ],
+      "depends_on": [
+        "rbos-8711"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8713",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-clear-child-tid-futex-wake",
+      "title": "CLONE_CHILD_CLEARTID and set_tid_address Exit Wakeup",
+      "goal": "CLONE_CHILD_CLEARTID and set_tid_address Exit Wakeup",
+      "accept": [
+        "ops-core/verify.sh kernel-clear-child-tid-futex-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-8712"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8714",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-iopoll-completion",
+      "title": "NVMe Polled Queue Completion Path",
+      "goal": "NVMe Polled Queue Completion Path",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-iopoll-completion exits 0"
+      ],
+      "depends_on": [
+        "rbos-8713"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8715",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-control-vq",
+      "title": "VirtIO-Net Control Virtqueue Command Channel",
+      "goal": "VirtIO-Net Control Virtqueue Command Channel",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-control-vq exits 0"
+      ],
+      "depends_on": [
+        "rbos-8714"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8716",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-mknodat-special-file-create",
+      "title": "mknodat Special File Creation and Device Node Registration",
+      "goal": "mknodat Special File Creation and Device Node Registration",
+      "accept": [
+        "ops-core/verify.sh vfs-mknodat-special-file-create exits 0"
+      ],
+      "depends_on": [
+        "rbos-8715"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8717",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-unlinkat-rmdir-flag",
+      "title": "unlinkat AT_REMOVEDIR and Open-Inode Unlink Semantics",
+      "goal": "unlinkat AT_REMOVEDIR and Open-Inode Unlink Semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-unlinkat-rmdir-flag exits 0"
+      ],
+      "depends_on": [
+        "rbos-8716"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8718",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-shell-noclobber-redirection",
+      "title": "Shell noclobber Option and Clobber Override Redirection",
+      "goal": "Shell noclobber Option and Clobber Override Redirection",
+      "accept": [
+        "ops-core/verify.sh userland-shell-noclobber-redirection exits 0"
+      ],
+      "depends_on": [
+        "rbos-8717"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8719",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-iopoll-smoke",
+      "title": "QEMU NVMe Polled I/O Boot Smoke Test",
+      "goal": "QEMU NVMe Polled I/O Boot Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-iopoll-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8718"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8720",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-invlpgb-range-flush",
+      "title": "Batch INVLPGB range TLB invalidation",
+      "goal": "Batch INVLPGB range TLB invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-invlpgb-range-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-8719"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8721",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-migration-copy-refcount",
+      "title": "Page migration with refcount-safe copying",
+      "goal": "Page migration with refcount-safe copying",
+      "accept": [
+        "ops-core/verify.sh mm-page-migration-copy-refcount exits 0"
+      ],
+      "depends_on": [
+        "rbos-8720"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8722",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-dirty-page-writeback-ratelimit",
+      "title": "Throttle writeback of dirty mapped pages",
+      "goal": "Throttle writeback of dirty mapped pages",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-dirty-page-writeback-ratelimit exits 0"
+      ],
+      "depends_on": [
+        "rbos-8721"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8723",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-async-event-request",
+      "title": "NVMe asynchronous event request handling",
+      "goal": "NVMe asynchronous event request handling",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-async-event-request exits 0"
+      ],
+      "depends_on": [
+        "rbos-8722"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8724",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-e1000-rx-interrupt-mitigation",
+      "title": "E1000 receive interrupt moderation",
+      "goal": "E1000 receive interrupt moderation",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-rx-interrupt-mitigation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8723"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8725",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-ahci-command-list-slot-alloc",
+      "title": "AHCI command-list slot allocation and release",
+      "goal": "AHCI command-list slot allocation and release",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-command-list-slot-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-8724"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8726",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fcntl-ofd-lock-release",
+      "title": "Release OFD locks on final close",
+      "goal": "Release OFD locks on final close",
+      "accept": [
+        "ops-core/verify.sh vfs-fcntl-ofd-lock-release exits 0"
+      ],
+      "depends_on": [
+        "rbos-8725"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8727",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-inode-block-preallocation",
+      "title": "Ext2 contiguous block preallocation",
+      "goal": "Ext2 contiguous block preallocation",
+      "accept": [
+        "ops-core/verify.sh ext2-inode-block-preallocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8726"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8728",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-pthread-rwlock-write-prefer",
+      "title": "Write-preferring pthread rwlock",
+      "goal": "Write-preferring pthread rwlock",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-rwlock-write-prefer exits 0"
+      ],
+      "depends_on": [
+        "rbos-8727"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8729",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-smp-rwlock-smoke",
+      "title": "QEMU SMP pthread rwlock smoke test",
+      "goal": "QEMU SMP pthread rwlock smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-rwlock-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8728"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8730",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vma-mlock-limit",
+      "title": "VMA mlock/mlock2 limits and locked-page accounting",
+      "goal": "VMA mlock/mlock2 limits and locked-page accounting",
+      "accept": [
+        "ops-core/verify.sh mm-vma-mlock-limit exits 0"
+      ],
+      "depends_on": [
+        "rbos-8729"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8731",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-namespace-scan",
+      "title": "NVMe active namespace discovery and Identify Namespace parsing",
+      "goal": "NVMe active namespace discovery and Identify Namespace parsing",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-namespace-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-8730"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8732",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-faccessat2-cred-check",
+      "title": "faccessat2 permission checks with effective credentials and AT_EACCESS",
+      "goal": "faccessat2 permission checks with effective credentials and AT_EACCESS",
+      "accept": [
+        "ops-core/verify.sh vfs-faccessat2-cred-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-8731"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8733",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-namespace-smoke",
+      "title": "QEMU NVMe namespace discovery and block-read smoke test",
+      "goal": "QEMU NVMe namespace discovery and block-read smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-namespace-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8732"
       ],
       "status": "pending",
       "timeout_min": 120
