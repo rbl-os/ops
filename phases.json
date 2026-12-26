@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8904,
+  "pending": 8924,
   "completed": 30,
   "phases": [
     {
@@ -143117,6 +143117,326 @@
       ],
       "depends_on": [
         "rbos-8937"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8939",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-avx512-opmask-state-save",
+      "title": "AVX-512 OpMask Register Context Switching",
+      "goal": "AVX-512 OpMask Register Context Switching",
+      "accept": [
+        "ops-core/verify.sh x86-avx512-opmask-state-save exits 0"
+      ],
+      "depends_on": [
+        "rbos-8938"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8940",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-owner-exclusive-pin",
+      "title": "Page Owner Tracking with Exclusive Pinning",
+      "goal": "Page Owner Tracking with Exclusive Pinning",
+      "accept": [
+        "ops-core/verify.sh mm-page-owner-exclusive-pin exits 0"
+      ],
+      "depends_on": [
+        "rbos-8939"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8941",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-io-uring-multishot-accept",
+      "title": "io_uring Multishot Accept with CQE Flags",
+      "goal": "io_uring Multishot Accept with CQE Flags",
+      "accept": [
+        "ops-core/verify.sh kernel-io-uring-multishot-accept exits 0"
+      ],
+      "depends_on": [
+        "rbos-8940"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8942",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-mem-plug-unplug",
+      "title": "Virtio-Mem Dynamic Memory Plug/Unplug",
+      "goal": "Virtio-Mem Dynamic Memory Plug/Unplug",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-mem-plug-unplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-8941"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8943",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-open-by-handle-export",
+      "title": "VFS File Handle Export and Open-by-Handle",
+      "goal": "VFS File Handle Export and Open-by-Handle",
+      "accept": [
+        "ops-core/verify.sh vfs-open-by-handle-export exits 0"
+      ],
+      "depends_on": [
+        "rbos-8942"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8944",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-rbos-mountinfo-helper",
+      "title": "rbos mountinfo Listing Helper",
+      "goal": "rbos mountinfo Listing Helper",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-mountinfo-helper exits 0"
+      ],
+      "depends_on": [
+        "rbos-8943"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8945",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-mem-smoke",
+      "title": "QEMU Virtio-Mem Hotplug Smoke Test",
+      "goal": "QEMU Virtio-Mem Hotplug Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-mem-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8944"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8946",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pku-protection-key-save",
+      "title": "PKU Protection Key Rights Save/Restore",
+      "goal": "PKU Protection Key Rights Save/Restore",
+      "accept": [
+        "ops-core/verify.sh x86-pku-protection-key-save exits 0"
+      ],
+      "depends_on": [
+        "rbos-8945"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8947",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-mremap-pte-move",
+      "title": "mremap PTE Range Move with TLB Flush",
+      "goal": "mremap PTE Range Move with TLB Flush",
+      "accept": [
+        "ops-core/verify.sh mm-mremap-pte-move exits 0"
+      ],
+      "depends_on": [
+        "rbos-8946"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8948",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-sriov-vf-mailbox",
+      "title": "PCIe SR-IOV Virtual Function Mailbox",
+      "goal": "PCIe SR-IOV Virtual Function Mailbox",
+      "accept": [
+        "ops-core/verify.sh driver-pci-sriov-vf-mailbox exits 0"
+      ],
+      "depends_on": [
+        "rbos-8947"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8949",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-fsgsbase-enable",
+      "title": "Enable FSGSBASE user access instructions",
+      "goal": "Enable FSGSBASE user access instructions",
+      "accept": [
+        "ops-core/verify.sh x86-fsgsbase-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-8948"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8950",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vmalloc-space-reclaim",
+      "title": "Reclaim unused vmalloc address ranges",
+      "goal": "Reclaim unused vmalloc address ranges",
+      "accept": [
+        "ops-core/verify.sh mm-vmalloc-space-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8949"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8951",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-futex-hash-waitqueue",
+      "title": "Implement futex hash wait queues",
+      "goal": "Implement futex hash wait queues",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-hash-waitqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8950"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8952",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-posix-interval-timer",
+      "title": "POSIX per-process interval timers",
+      "goal": "POSIX per-process interval timers",
+      "accept": [
+        "ops-core/verify.sh kernel-posix-interval-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-8951"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8953",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-e1000-rx-ring-reclaim",
+      "title": "Reclaim e1000 receive descriptors",
+      "goal": "Reclaim e1000 receive descriptors",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-rx-ring-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8952"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8954",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-ps-service",
+      "title": "Add rbos process listing service",
+      "goal": "Add rbos process listing service",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-ps-service exits 0"
+      ],
+      "depends_on": [
+        "rbos-8953"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8955",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-dataset-management-deallocate",
+      "title": "NVMe Dataset Management Deallocate Range",
+      "goal": "NVMe Dataset Management Deallocate Range",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-dataset-management-deallocate exits 0"
+      ],
+      "depends_on": [
+        "rbos-8954"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8956",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-blkdev-discard-range",
+      "title": "Block Device Discard Range ioctl and Chunking",
+      "goal": "Block Device Discard Range ioctl and Chunking",
+      "accept": [
+        "ops-core/verify.sh vfs-blkdev-discard-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-8955"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8957",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-blkdiscard-helper",
+      "title": "rbos-blkdiscard Camera-Ready CLI Helper",
+      "goal": "rbos-blkdiscard Camera-Ready CLI Helper",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-blkdiscard-helper exits 0"
+      ],
+      "depends_on": [
+        "rbos-8956"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8958",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-blkdiscard-helper-smoke",
+      "title": "Headless QEMU Block Discard Helper Smoke Harness",
+      "goal": "Headless QEMU Block Discard Helper Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-blkdiscard-helper-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8957"
       ],
       "status": "pending",
       "timeout_min": 120
