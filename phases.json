@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9779,
+  "pending": 9795,
   "completed": 30,
   "phases": [
     {
@@ -157117,6 +157117,262 @@
       ],
       "depends_on": [
         "rbos-9812"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9814",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pit-channel0-tick-calibration",
+      "title": "x86 PIT Channel 0 Calibration & Reload Divisor Setup",
+      "goal": "x86 PIT Channel 0 Calibration & Reload Divisor Setup",
+      "accept": [
+        "ops-core/verify.sh x86-pit-channel0-tick-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-9813"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9815",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-i8259-eoi-ocw2-modes",
+      "title": "8259 PIC OCW2 End-of-Interrupt Modes & Auto-EOI Policy",
+      "goal": "8259 PIC OCW2 End-of-Interrupt Modes & Auto-EOI Policy",
+      "accept": [
+        "ops-core/verify.sh driver-i8259-eoi-ocw2-modes exits 0"
+      ],
+      "depends_on": [
+        "rbos-9814"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9816",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-softirq-tasklet-schedule",
+      "title": "Kernel Softirq Queue, Tasklet Scheduling & Per-CPU Budgeted Drain",
+      "goal": "Kernel Softirq Queue, Tasklet Scheduling & Per-CPU Budgeted Drain",
+      "accept": [
+        "ops-core/verify.sh kernel-softirq-tasklet-schedule exits 0"
+      ],
+      "depends_on": [
+        "rbos-9815"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9817",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dcache-invalidate-rename",
+      "title": "VFS Dentry Cache Invalidation Across Rename & Unlink",
+      "goal": "VFS Dentry Cache Invalidation Across Rename & Unlink",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-invalidate-rename exits 0"
+      ],
+      "depends_on": [
+        "rbos-9816"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9818",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext2-indirect-block-mapping",
+      "title": "Ext2 Single, Double & Triple Indirect Block Mapping",
+      "goal": "Ext2 Single, Double & Triple Indirect Block Mapping",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-indirect-block-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-9817"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9819",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-tty-line-discipline",
+      "title": "POSIX TTY Line Discipline, Echo & Signal Characters",
+      "goal": "POSIX TTY Line Discipline, Echo & Signal Characters",
+      "accept": [
+        "ops-core/verify.sh userland-posix-tty-line-discipline exits 0"
+      ],
+      "depends_on": [
+        "rbos-9818"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9820",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-shell-signal-trap-status",
+      "title": "Shell Signal Traps & Wait Status Reporting",
+      "goal": "Shell Signal Traps & Wait Status Reporting",
+      "accept": [
+        "ops-core/verify.sh userland-shell-signal-trap-status exits 0"
+      ],
+      "depends_on": [
+        "rbos-9819"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9821",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-indirect-write-smoke",
+      "title": "QEMU Indirect-Block Ext2 Write Persistence Smoke Test",
+      "goal": "QEMU Indirect-Block Ext2 Write Persistence Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-indirect-write-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9820"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9822",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-net-vring-rx-refill",
+      "title": "Virtio-net receive vring refill and descriptor recycling",
+      "goal": "Virtio-net receive vring refill and descriptor recycling",
+      "accept": [
+        "ops-core/verify.sh virtio-net-vring-rx-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-9821"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9823",
+      "tier": 2,
+      "layer": 4,
+      "component": "block-layer-bio-merge-coalesce",
+      "title": "Block layer request coalescing and merge accounting",
+      "goal": "Block layer request coalescing and merge accounting",
+      "accept": [
+        "ops-core/verify.sh block-layer-bio-merge-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-9822"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9824",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dentry-negative-cache-lookup",
+      "title": "Negative dentry caching and lookup invalidation",
+      "goal": "Negative dentry caching and lookup invalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-negative-cache-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-9823"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9825",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext2-bitmap-allocator",
+      "title": "Ext2 block and inode bitmap allocation",
+      "goal": "Ext2 block and inode bitmap allocation",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-bitmap-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-9824"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9826",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-pipe-fifo-blocking",
+      "title": "POSIX pipe and FIFO blocking semantics",
+      "goal": "POSIX pipe and FIFO blocking semantics",
+      "accept": [
+        "ops-core/verify.sh userland-posix-pipe-fifo-blocking exits 0"
+      ],
+      "depends_on": [
+        "rbos-9825"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9827",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-9p-rootfs-mount-smoke",
+      "title": "QEMU 9p rootfs mount smoke test",
+      "goal": "QEMU 9p rootfs mount smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-9p-rootfs-mount-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9826"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9828",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext2-dir-entry-htree-lookup",
+      "title": "Ext2 htree directory lookup path",
+      "goal": "Ext2 htree directory lookup path",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-dir-entry-htree-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-9827"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9829",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-initramfs-busybox-shell-smoke",
+      "title": "QEMU initramfs BusyBox shell smoke test",
+      "goal": "QEMU initramfs BusyBox shell smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-initramfs-busybox-shell-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9828"
       ],
       "status": "pending",
       "timeout_min": 120
