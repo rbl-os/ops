@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9154,
+  "pending": 9168,
   "completed": 30,
   "phases": [
     {
@@ -147117,6 +147117,230 @@
       ],
       "depends_on": [
         "rbos-9187"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9189",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pku-protection-key-alloc",
+      "title": "x86-64: Enable PKU, Per-MM Protection Key Allocation, and PKRU Context Switching",
+      "goal": "x86-64: Enable PKU, Per-MM Protection Key Allocation, and PKRU Context Switching",
+      "accept": [
+        "ops-core/verify.sh x86-pku-protection-key-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-9188"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9190",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-userfaultfd-write-protect",
+      "title": "Userfaultfd Write-Protect Mode and WP Fault Resolution",
+      "goal": "Userfaultfd Write-Protect Mode and WP Fault Resolution",
+      "accept": [
+        "ops-core/verify.sh mm-userfaultfd-write-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-9189"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9191",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-memcg-reclaim-oom-pressure",
+      "title": "Memory Cgroup Reclaim, High-Watermarks, and OOM Pressure Accounting",
+      "goal": "Memory Cgroup Reclaim, High-Watermarks, and OOM Pressure Accounting",
+      "accept": [
+        "ops-core/verify.sh mm-memcg-reclaim-oom-pressure exits 0"
+      ],
+      "depends_on": [
+        "rbos-9190"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9192",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-cgroup-cpu-bandwidth-throttle",
+      "title": "Kernel CPU Cgroup Quota/Period Bandwidth Throttling",
+      "goal": "Kernel CPU Cgroup Quota/Period Bandwidth Throttling",
+      "accept": [
+        "ops-core/verify.sh kernel-cgroup-cpu-bandwidth-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-9191"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9193",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-iommu-map-domain",
+      "title": "VirtIO-IOMMU Domain Mapping, Invalidation, and Page-Fault Reporting",
+      "goal": "VirtIO-IOMMU Domain Mapping, Invalidation, and Page-Fault Reporting",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-iommu-map-domain exits 0"
+      ],
+      "depends_on": [
+        "rbos-9192"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9194",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-io-uring-provided-buffer-ring",
+      "title": "Userland io_uring Provided Buffer Ring Selection and Recycling",
+      "goal": "Userland io_uring Provided Buffer Ring Selection and Recycling",
+      "accept": [
+        "ops-core/verify.sh userland-io-uring-provided-buffer-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-9193"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9195",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-zns-harness",
+      "title": "Headless QEMU NVMe ZNS Zone Append and Reset Harness",
+      "goal": "Headless QEMU NVMe ZNS Zone Append and Reset Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-zns-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9194"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9196",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-kernel-page-table-hardening",
+      "title": "Harden kernel page-table permissions and W^X",
+      "goal": "Harden kernel page-table permissions and W^X",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-page-table-hardening exits 0"
+      ],
+      "depends_on": [
+        "rbos-9195"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9197",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-tickless-idle-timer",
+      "title": "Implement tickless idle with next-event programming",
+      "goal": "Implement tickless idle with next-event programming",
+      "accept": [
+        "ops-core/verify.sh kernel-tickless-idle-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-9196"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9198",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-net-rx-queue-refill",
+      "title": "Refill virtio-net receive queue and reclaim buffers",
+      "goal": "Refill virtio-net receive queue and reclaim buffers",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-queue-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-9197"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9199",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-path-lookup-negative-dcache",
+      "title": "Cache negative dentries in path lookup",
+      "goal": "Cache negative dentries in path lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-path-lookup-negative-dcache exits 0"
+      ],
+      "depends_on": [
+        "rbos-9198"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9200",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-syslog-ringd-boot-capture",
+      "title": "Capture kernel boot log through ring buffer daemon",
+      "goal": "Capture kernel boot log through ring buffer daemon",
+      "accept": [
+        "ops-core/verify.sh userland-syslog-ringd-boot-capture exits 0"
+      ],
+      "depends_on": [
+        "rbos-9199"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9201",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-tickless-smp-harness",
+      "title": "Add QEMU SMP harness for tickless and timer tests",
+      "goal": "Add QEMU SMP harness for tickless and timer tests",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-tickless-smp-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9200"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9202",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-thp-split-collapse",
+      "title": "Implement transparent huge page split and collapse lifecycle",
+      "goal": "Implement transparent huge page split and collapse lifecycle",
+      "accept": [
+        "ops-core/verify.sh mm-thp-split-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-9201"
       ],
       "status": "pending",
       "timeout_min": 120
