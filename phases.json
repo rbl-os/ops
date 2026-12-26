@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9302,
+  "pending": 9311,
   "completed": 30,
   "phases": [
     {
@@ -149485,6 +149485,150 @@
       ],
       "depends_on": [
         "rbos-9335"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9337",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-pagecache-readahead-window",
+      "title": "Page Cache Readahead Window and Sequential Access Detection",
+      "goal": "Page Cache Readahead Window and Sequential Access Detection",
+      "accept": [
+        "ops-core/verify.sh mm-pagecache-readahead-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-9336"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9338",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-smp-load-balance-migration",
+      "title": "SMP Load Balancing and Affinity-Aware Task Migration",
+      "goal": "SMP Load Balancing and Affinity-Aware Task Migration",
+      "accept": [
+        "ops-core/verify.sh sched-smp-load-balance-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-9337"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9339",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext4-journal-checkpoint-commit",
+      "title": "ext4 Journal Checkpointing and Metadata Commit Ordering",
+      "goal": "ext4 Journal Checkpointing and Metadata Commit Ordering",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-journal-checkpoint-commit exits 0"
+      ],
+      "depends_on": [
+        "rbos-9338"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9340",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-pthread-rwlock-fair",
+      "title": "Fair POSIX Read-Write Lock with Writer Preference",
+      "goal": "Fair POSIX Read-Write Lock with Writer Preference",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-rwlock-fair exits 0"
+      ],
+      "depends_on": [
+        "rbos-9339"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9341",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-net-multiqueue-smoke",
+      "title": "QEMU VirtIO-Net Multi-Queue Boot and Traffic Smoke Harness",
+      "goal": "QEMU VirtIO-Net Multi-Queue Boot and Traffic Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-net-multiqueue-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9340"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9342",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-tmpfs-shrinker-reclaim",
+      "title": "Tmpfs Shrinker Under Memory Pressure",
+      "goal": "Tmpfs Shrinker Under Memory Pressure",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-shrinker-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9341"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9343",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-posix-timer-signals",
+      "title": "POSIX Per-Process Timers and Signal Delivery",
+      "goal": "POSIX Per-Process Timers and Signal Delivery",
+      "accept": [
+        "ops-core/verify.sh userland-posix-timer-signals exits 0"
+      ],
+      "depends_on": [
+        "rbos-9342"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9344",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-ext4-extent-tree-split",
+      "title": "Ext4 extent tree leaf split and rebalance",
+      "goal": "Ext4 extent tree leaf split and rebalance",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-extent-tree-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-9343"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9345",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-smp-scheduler-tick-smoke",
+      "title": "QEMU SMP scheduler tick and context switch smoke test",
+      "goal": "QEMU SMP scheduler tick and context switch smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-scheduler-tick-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9344"
       ],
       "status": "pending",
       "timeout_min": 120
