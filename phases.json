@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9397,
+  "pending": 9416,
   "completed": 30,
   "phases": [
     {
@@ -151005,6 +151005,310 @@
       ],
       "depends_on": [
         "rbos-9430"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9432",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-idt-error-code-frame",
+      "title": "x86-64 IDT exception stubs with error-code frame normalization",
+      "goal": "x86-64 IDT exception stubs with error-code frame normalization",
+      "accept": [
+        "ops-core/verify.sh x86-idt-error-code-frame exits 0"
+      ],
+      "depends_on": [
+        "rbos-9431"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9433",
+      "tier": 2,
+      "layer": 2,
+      "component": "pmm-buddy-order-coalescing-allocator",
+      "title": "Physical page allocator with buddy order splitting and coalescing",
+      "goal": "Physical page allocator with buddy order splitting and coalescing",
+      "accept": [
+        "ops-core/verify.sh pmm-buddy-order-coalescing-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-9432"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9434",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-waitqueue-timed-sleep-wakeup",
+      "title": "Timer-aware wait queues for blocking kernel sleeps and wakeups",
+      "goal": "Timer-aware wait queues for blocking kernel sleeps and wakeups",
+      "accept": [
+        "ops-core/verify.sh kernel-waitqueue-timed-sleep-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-9433"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9435",
+      "tier": 2,
+      "layer": 4,
+      "component": "ahci-ncq-tag-completion-reclaim",
+      "title": "AHCI native command queuing tag allocation and completion reclaim",
+      "goal": "AHCI native command queuing tag allocation and completion reclaim",
+      "accept": [
+        "ops-core/verify.sh ahci-ncq-tag-completion-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9434"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9436",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inode-dirty-writeback-sync",
+      "title": "VFS dirty inode tracking with sync and background writeback",
+      "goal": "VFS dirty inode tracking with sync and background writeback",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-dirty-writeback-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-9435"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9437",
+      "tier": 1,
+      "layer": 5,
+      "component": "ext2-directory-block-lookup-insert",
+      "title": "Ext2 directory block lookup, insertion, and deletion",
+      "goal": "Ext2 directory block lookup, insertion, and deletion",
+      "accept": [
+        "ops-core/verify.sh ext2-directory-block-lookup-insert exits 0"
+      ],
+      "depends_on": [
+        "rbos-9436"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9438",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf64-argv-env-stack",
+      "title": "ELF64 process initial stack construction with argv and envp",
+      "goal": "ELF64 process initial stack construction with argv and envp",
+      "accept": [
+        "ops-core/verify.sh userland-elf64-argv-env-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-9437"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9439",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-futex-pi-wait-requeue",
+      "title": "Futex PI-aware wait, wake, and requeue operations",
+      "goal": "Futex PI-aware wait, wake, and requeue operations",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-pi-wait-requeue exits 0"
+      ],
+      "depends_on": [
+        "rbos-9438"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9440",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-fault-exit-code-harness",
+      "title": "QEMU boot harness with failure-code propagation and log assertion",
+      "goal": "QEMU boot harness with failure-code propagation and log assertion",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-fault-exit-code-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9439"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9441",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-smap-user-access-guard",
+      "title": "SMAP-guarded user memory copy accessors",
+      "goal": "SMAP-guarded user memory copy accessors",
+      "accept": [
+        "ops-core/verify.sh x86-smap-user-access-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-9440"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9442",
+      "tier": 2,
+      "layer": 2,
+      "component": "pmm-zone-watermark-reclaim",
+      "title": "Physical memory zone watermarks and reclaim pressure",
+      "goal": "Physical memory zone watermarks and reclaim pressure",
+      "accept": [
+        "ops-core/verify.sh pmm-zone-watermark-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9441"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9443",
+      "tier": 1,
+      "layer": 2,
+      "component": "slab-kmem-cache-constructors",
+      "title": "Slab caches with constructors, destructors, and reclaim flags",
+      "goal": "Slab caches with constructors, destructors, and reclaim flags",
+      "accept": [
+        "ops-core/verify.sh slab-kmem-cache-constructors exits 0"
+      ],
+      "depends_on": [
+        "rbos-9442"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9444",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-threaded-irq-bottom-half",
+      "title": "Threaded interrupt bottom halves with deferred work queue",
+      "goal": "Threaded interrupt bottom halves with deferred work queue",
+      "accept": [
+        "ops-core/verify.sh kernel-threaded-irq-bottom-half exits 0"
+      ],
+      "depends_on": [
+        "rbos-9443"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9445",
+      "tier": 1,
+      "layer": 4,
+      "component": "pci-msi-x-table-programming",
+      "title": "PCI MSI-X table and PBA programming",
+      "goal": "PCI MSI-X table and PBA programming",
+      "accept": [
+        "ops-core/verify.sh pci-msi-x-table-programming exits 0"
+      ],
+      "depends_on": [
+        "rbos-9444"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9446",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-net-rx-descriptor-reclaim",
+      "title": "Virtio-net RX descriptor recycling and buffer accounting",
+      "goal": "Virtio-net RX descriptor recycling and buffer accounting",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-descriptor-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9445"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9447",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-static-init-auxv",
+      "title": "Static init auxiliary vector and startup stack contract",
+      "goal": "Static init auxiliary vector and startup stack contract",
+      "accept": [
+        "ops-core/verify.sh userland-static-init-auxv exits 0"
+      ],
+      "depends_on": [
+        "rbos-9446"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9448",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-boot-synchronization",
+      "title": "QEMU SMP boot barrier and CPU bring-up verification",
+      "goal": "QEMU SMP boot barrier and CPU bring-up verification",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-boot-synchronization exits 0"
+      ],
+      "depends_on": [
+        "rbos-9447"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9449",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-vmalloc-guard-page-mapping",
+      "title": "Kernel vmalloc Arena with Guard Pages and TLB Invalidation",
+      "goal": "Kernel vmalloc Arena with Guard Pages and TLB Invalidation",
+      "accept": [
+        "ops-core/verify.sh kernel-vmalloc-guard-page-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-9448"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9450",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-i8042-ps2-keyboard-irq",
+      "title": "PS/2 Keyboard IRQ1 Driver with Scancode Decoding and TTY Input",
+      "goal": "PS/2 Keyboard IRQ1 Driver with Scancode Decoding and TTY Input",
+      "accept": [
+        "ops-core/verify.sh driver-i8042-ps2-keyboard-irq exits 0"
+      ],
+      "depends_on": [
+        "rbos-9449"
       ],
       "status": "pending",
       "timeout_min": 120
