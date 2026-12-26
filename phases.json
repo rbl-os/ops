@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10198,
+  "pending": 10217,
   "completed": 30,
   "phases": [
     {
@@ -163821,6 +163821,310 @@
       ],
       "depends_on": [
         "rbos-10231"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10233",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-pat-wc-memory",
+      "title": "x86 PAT and write-combining memory attributes",
+      "goal": "x86 PAT and write-combining memory attributes",
+      "accept": [
+        "ops-core/verify.sh x86-pat-wc-memory exits 0"
+      ],
+      "depends_on": [
+        "rbos-10232"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10234",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-percpu-state",
+      "title": "Per-CPU kernel state and GS-based CPU locals",
+      "goal": "Per-CPU kernel state and GS-based CPU locals",
+      "accept": [
+        "ops-core/verify.sh kernel-percpu-state exits 0"
+      ],
+      "depends_on": [
+        "rbos-10233"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10235",
+      "tier": 1,
+      "layer": 4,
+      "component": "drivers-virtio-pci-modern",
+      "title": "VirtIO PCI modern transport",
+      "goal": "VirtIO PCI modern transport",
+      "accept": [
+        "ops-core/verify.sh drivers-virtio-pci-modern exits 0"
+      ],
+      "depends_on": [
+        "rbos-10234"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10236",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dcache-reclaim",
+      "title": "VFS dentry cache with reclaim and lookup",
+      "goal": "VFS dentry cache with reclaim and lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-10235"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10237",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-tmpfs-page-cache",
+      "title": "tmpfs in-memory filesystem with page cache",
+      "goal": "tmpfs in-memory filesystem with page cache",
+      "accept": [
+        "ops-core/verify.sh fs-tmpfs-page-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-10236"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10238",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-smp-spinlock-irqsave",
+      "title": "SMP Spinlocks with IRQ-Save and Ticket Fairness",
+      "goal": "SMP Spinlocks with IRQ-Save and Ticket Fairness",
+      "accept": [
+        "ops-core/verify.sh kernel-smp-spinlock-irqsave exits 0"
+      ],
+      "depends_on": [
+        "rbos-10237"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10239",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-timer-wheel-waitqueue",
+      "title": "Hashed Timer Wheel and Sleep/Wake Waitqueues",
+      "goal": "Hashed Timer Wheel and Sleep/Wake Waitqueues",
+      "accept": [
+        "ops-core/verify.sh kernel-timer-wheel-waitqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-10238"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10240",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-demand-paging-cow",
+      "title": "Demand Paging and Copy-on-Write Fault Handling",
+      "goal": "Demand Paging and Copy-on-Write Fault Handling",
+      "accept": [
+        "ops-core/verify.sh mm-demand-paging-cow exits 0"
+      ],
+      "depends_on": [
+        "rbos-10239"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10241",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-user-copy-fault-guard",
+      "title": "Fault-Safe User Memory Copy Primitives",
+      "goal": "Fault-Safe User Memory Copy Primitives",
+      "accept": [
+        "ops-core/verify.sh mm-user-copy-fault-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-10240"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10242",
+      "tier": 2,
+      "layer": 3,
+      "component": "drivers-ahci-command-slot",
+      "title": "AHCI Port Command Slots and SATA DMA Read/Write",
+      "goal": "AHCI Port Command Slots and SATA DMA Read/Write",
+      "accept": [
+        "ops-core/verify.sh drivers-ahci-command-slot exits 0"
+      ],
+      "depends_on": [
+        "rbos-10241"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10243",
+      "tier": 2,
+      "layer": 3,
+      "component": "drivers-virtio-net-rx-tx",
+      "title": "VirtIO Net TX/RX Queues and MAC Filtering",
+      "goal": "VirtIO Net TX/RX Queues and MAC Filtering",
+      "accept": [
+        "ops-core/verify.sh drivers-virtio-net-rx-tx exits 0"
+      ],
+      "depends_on": [
+        "rbos-10242"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10244",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-path-walk-mountpoint",
+      "title": "VFS Path Walk, Mountpoint Crossing, and Symlink Resolution",
+      "goal": "VFS Path Walk, Mountpoint Crossing, and Symlink Resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk-mountpoint exits 0"
+      ],
+      "depends_on": [
+        "rbos-10243"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10245",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext2-block-file-map",
+      "title": "ext2 Inode Mapping, Bitmap Allocation, and File I/O",
+      "goal": "ext2 Inode Mapping, Bitmap Allocation, and File I/O",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-block-file-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-10244"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10246",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-execve-argv",
+      "title": "POSIX execve, argv/envp Stacks, and Wait Status",
+      "goal": "POSIX execve, argv/envp Stacks, and Wait Status",
+      "accept": [
+        "ops-core/verify.sh userland-posix-execve-argv exits 0"
+      ],
+      "depends_on": [
+        "rbos-10245"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10247",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-headless-smoke-boot",
+      "title": "Headless QEMU Boot Smoke Harness and Serial Log Contract",
+      "goal": "Headless QEMU Boot Smoke Harness and Serial Log Contract",
+      "accept": [
+        "ops-core/verify.sh qemu-headless-smoke-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-10246"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10248",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-idt-exception-table",
+      "title": "x86-64 IDT and CPU Exception Entry Table",
+      "goal": "x86-64 IDT and CPU Exception Entry Table",
+      "accept": [
+        "ops-core/verify.sh kernel-idt-exception-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-10247"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10249",
+      "tier": 2,
+      "layer": 4,
+      "component": "drivers-pci-enumeration-bars",
+      "title": "PCI Configuration Space Enumeration and BAR Resource Assignment",
+      "goal": "PCI Configuration Space Enumeration and BAR Resource Assignment",
+      "accept": [
+        "ops-core/verify.sh drivers-pci-enumeration-bars exits 0"
+      ],
+      "depends_on": [
+        "rbos-10248"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10250",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-directory-entry-walk",
+      "title": "Ext2 Directory Entry Parsing and Path Lookup",
+      "goal": "Ext2 Directory Entry Parsing and Path Lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-directory-entry-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-10249"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10251",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-fsck-persistence-smoke",
+      "title": "QEMU Ext2 Write Persistence and e2fsck Smoke Test",
+      "goal": "QEMU Ext2 Write Persistence and e2fsck Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-fsck-persistence-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10250"
       ],
       "status": "pending",
       "timeout_min": 120
