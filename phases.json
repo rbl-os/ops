@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10085,
+  "pending": 10101,
   "completed": 30,
   "phases": [
     {
@@ -162013,6 +162013,262 @@
       ],
       "depends_on": [
         "rbos-10118"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10120",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-fsgsbase-kernel-gs",
+      "title": "Support FSGSBASE and SWAPGS for kernel per-CPU GS access",
+      "goal": "Support FSGSBASE and SWAPGS for kernel per-CPU GS access",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-fsgsbase-kernel-gs exits 0"
+      ],
+      "depends_on": [
+        "rbos-10119"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10121",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-empty-pud-pmd-reclaim",
+      "title": "Reclaim empty lower-level page tables on unmap",
+      "goal": "Reclaim empty lower-level page tables on unmap",
+      "accept": [
+        "ops-core/verify.sh mm-empty-pud-pmd-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-10120"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10122",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-eevdf-lag-clamp",
+      "title": "Clamp EEVDF task lag to bound sleeper wakeup latency",
+      "goal": "Clamp EEVDF task lag to bound sleeper wakeup latency",
+      "accept": [
+        "ops-core/verify.sh sched-eevdf-lag-clamp exits 0"
+      ],
+      "depends_on": [
+        "rbos-10121"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10123",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-percpu-kfence-fence-array",
+      "title": "Add per-CPU kfence-style sampled memory fault detector",
+      "goal": "Add per-CPU kfence-style sampled memory fault detector",
+      "accept": [
+        "ops-core/verify.sh kernel-percpu-kfence-fence-array exits 0"
+      ],
+      "depends_on": [
+        "rbos-10122"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10124",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-identify-controller",
+      "title": "Implement NVMe admin Identify Controller and Namespace commands",
+      "goal": "Implement NVMe admin Identify Controller and Namespace commands",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-identify-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-10123"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10125",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-dynamic-linker-tls-init",
+      "title": "Initialize thread-local storage and static TLS in the dynamic linker",
+      "goal": "Initialize thread-local storage and static TLS in the dynamic linker",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-linker-tls-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-10124"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10126",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virtio-console-multiport-smoke",
+      "title": "Add QEMU smoke test for multiport VirtIO console",
+      "goal": "Add QEMU smoke test for multiport VirtIO console",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-console-multiport-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10125"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10127",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-mce-cmci-recovery",
+      "title": "x86-64 Machine Check Bank Polling and CMCI Recovery",
+      "goal": "x86-64 Machine Check Bank Polling and CMCI Recovery",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-mce-cmci-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-10126"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10128",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-khugep-pmd-cow-split",
+      "title": "Khugepaged PMD Collapse and Transparent Hugepage COW Split",
+      "goal": "Khugepaged PMD Collapse and Transparent Hugepage COW Split",
+      "accept": [
+        "ops-core/verify.sh mm-khugep-pmd-cow-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-10127"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10129",
+      "tier": 2,
+      "layer": 2,
+      "component": "irq-ioapic-level-mask-retrigger",
+      "title": "IOAPIC Level-Triggered Interrupt Mask and Retrigger Handling",
+      "goal": "IOAPIC Level-Triggered Interrupt Mask and Retrigger Handling",
+      "accept": [
+        "ops-core/verify.sh irq-ioapic-level-mask-retrigger exits 0"
+      ],
+      "depends_on": [
+        "rbos-10128"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10130",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-9p-tag-mount-probe",
+      "title": "Virtio 9P Tag Discovery and Mount Handshake",
+      "goal": "Virtio 9P Tag Discovery and Mount Handshake",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-9p-tag-mount-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-10129"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10131",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-pku-pkey-mprotect-smoke",
+      "title": "QEMU Smoke Test for PKU pkey_mprotect Enforcement",
+      "goal": "QEMU Smoke Test for PKU pkey_mprotect Enforcement",
+      "accept": [
+        "ops-core/verify.sh qemu-pku-pkey-mprotect-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10130"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10132",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-nmi-wrmsr-serialization",
+      "title": "Serialize NMI delivery against WRMSR state updates",
+      "goal": "Serialize NMI delivery against WRMSR state updates",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-nmi-wrmsr-serialization exits 0"
+      ],
+      "depends_on": [
+        "rbos-10131"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10133",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-pte-batch-clear-tlb-shootdown",
+      "title": "Batch PTE clears with generation-tagged TLB shootdown",
+      "goal": "Batch PTE clears with generation-tagged TLB shootdown",
+      "accept": [
+        "ops-core/verify.sh mm-pte-batch-clear-tlb-shootdown exits 0"
+      ],
+      "depends_on": [
+        "rbos-10132"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10134",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dentry-negative-lru-revalidate",
+      "title": "Revalidate negative dentries under LRU pressure",
+      "goal": "Revalidate negative dentries under LRU pressure",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-negative-lru-revalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-10133"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10135",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-nmi-tlb-reclaim-smoke",
+      "title": "QEMU SMP smoke test for NMI serialization and batched TLB reclaim",
+      "goal": "QEMU SMP smoke test for NMI serialization and batched TLB reclaim",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-nmi-tlb-reclaim-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10134"
       ],
       "status": "pending",
       "timeout_min": 120
