@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9462,
+  "pending": 9478,
   "completed": 30,
   "phases": [
     {
@@ -152045,6 +152045,262 @@
       ],
       "depends_on": [
         "rbos-9495"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9497",
+      "tier": 1,
+      "layer": 1,
+      "component": "qemu-q35-memory-map-discovery",
+      "title": "QEMU q35 E820 and MMIO Map Discovery",
+      "goal": "QEMU q35 E820 and MMIO Map Discovery",
+      "accept": [
+        "ops-core/verify.sh qemu-q35-memory-map-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-9496"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9498",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-blk-sector-io",
+      "title": "VirtIO Block Sector Read and Write",
+      "goal": "VirtIO Block Sector Read and Write",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-sector-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-9497"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9499",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-path-mount-resolution",
+      "title": "VFS Mount Table and Path Resolution",
+      "goal": "VFS Mount Table and Path Resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-path-mount-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-9498"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9500",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-inode-block-mapping",
+      "title": "ext2 Inode and Block Mapping",
+      "goal": "ext2 Inode and Block Mapping",
+      "accept": [
+        "ops-core/verify.sh ext2-inode-block-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-9499"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9501",
+      "tier": 2,
+      "layer": 4,
+      "component": "devfs-dynamic-node-registry",
+      "title": "DevFS Dynamic Device Node Registry",
+      "goal": "DevFS Dynamic Device Node Registry",
+      "accept": [
+        "ops-core/verify.sh devfs-dynamic-node-registry exits 0"
+      ],
+      "depends_on": [
+        "rbos-9500"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9502",
+      "tier": 1,
+      "layer": 6,
+      "component": "ramfs-init-shell-session",
+      "title": "RamFS Init and Interactive Shell Session",
+      "goal": "RamFS Init and Interactive Shell Session",
+      "accept": [
+        "ops-core/verify.sh ramfs-init-shell-session exits 0"
+      ],
+      "depends_on": [
+        "rbos-9501"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9503",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pit-monotonic-clock",
+      "title": "PIT channel 0 monotonic tick source",
+      "goal": "PIT channel 0 monotonic tick source",
+      "accept": [
+        "ops-core/verify.sh x86-pit-monotonic-clock exits 0"
+      ],
+      "depends_on": [
+        "rbos-9502"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9504",
+      "tier": 1,
+      "layer": 3,
+      "component": "vmm-bootstrap-page-tables",
+      "title": "x86-64 bootstrap page tables and higher-half mapping",
+      "goal": "x86-64 bootstrap page tables and higher-half mapping",
+      "accept": [
+        "ops-core/verify.sh vmm-bootstrap-page-tables exits 0"
+      ],
+      "depends_on": [
+        "rbos-9503"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9505",
+      "tier": 1,
+      "layer": 3,
+      "component": "kheap-slab-cache",
+      "title": "Kernel heap with slab caches and guard checks",
+      "goal": "Kernel heap with slab caches and guard checks",
+      "accept": [
+        "ops-core/verify.sh kheap-slab-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-9504"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9506",
+      "tier": 1,
+      "layer": 4,
+      "component": "uart-16550-console",
+      "title": "16550 UART serial console with polling and IRQ modes",
+      "goal": "16550 UART serial console with polling and IRQ modes",
+      "accept": [
+        "ops-core/verify.sh uart-16550-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-9505"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9507",
+      "tier": 1,
+      "layer": 4,
+      "component": "ps2-keyboard-scancode",
+      "title": "PS/2 keyboard scancode set 1 driver",
+      "goal": "PS/2 keyboard scancode set 1 driver",
+      "accept": [
+        "ops-core/verify.sh ps2-keyboard-scancode exits 0"
+      ],
+      "depends_on": [
+        "rbos-9506"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9508",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fd-table-open-read-write",
+      "title": "VFS file-descriptor table with open/read/write/close",
+      "goal": "VFS file-descriptor table with open/read/write/close",
+      "accept": [
+        "ops-core/verify.sh vfs-fd-table-open-read-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-9507"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9509",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-fpu-sse-context-save-restore",
+      "title": "Lazy FPU/SSE state switching per task",
+      "goal": "Lazy FPU/SSE state switching per task",
+      "accept": [
+        "ops-core/verify.sh x86-fpu-sse-context-save-restore exits 0"
+      ],
+      "depends_on": [
+        "rbos-9508"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9510",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-msi-capability-parse-enable",
+      "title": "PCI MSI capability discovery and enable path",
+      "goal": "PCI MSI capability discovery and enable path",
+      "accept": [
+        "ops-core/verify.sh pci-msi-capability-parse-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-9509"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9511",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-poll-eventfd-notify",
+      "title": "VFS poll/select readiness and event notification queues",
+      "goal": "VFS poll/select readiness and event notification queues",
+      "accept": [
+        "ops-core/verify.sh vfs-poll-eventfd-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-9510"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9512",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-initramfs-userland-smoke",
+      "title": "QEMU initramfs userland shell smoke boot",
+      "goal": "QEMU initramfs userland shell smoke boot",
+      "accept": [
+        "ops-core/verify.sh qemu-initramfs-userland-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9511"
       ],
       "status": "pending",
       "timeout_min": 120
