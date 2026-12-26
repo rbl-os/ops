@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9550,
+  "pending": 9571,
   "completed": 30,
   "phases": [
     {
@@ -153453,6 +153453,342 @@
       ],
       "depends_on": [
         "rbos-9583"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9585",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-smap-smep-user-access-guard",
+      "title": "Enable SMEP/SMAP and gate kernel user-memory access",
+      "goal": "Enable SMEP/SMAP and gate kernel user-memory access",
+      "accept": [
+        "ops-core/verify.sh x86-smap-smep-user-access-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-9584"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9586",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-net-tx-descriptor-chain",
+      "title": "Virtio-net transmit virtqueue descriptor chaining",
+      "goal": "Virtio-net transmit virtqueue descriptor chaining",
+      "accept": [
+        "ops-core/verify.sh virtio-net-tx-descriptor-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-9585"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9587",
+      "tier": 1,
+      "layer": 3,
+      "component": "acpi-poweroff-reboot-reset",
+      "title": "ACPI S5 shutdown and reboot reset via FADT",
+      "goal": "ACPI S5 shutdown and reboot reset via FADT",
+      "accept": [
+        "ops-core/verify.sh acpi-poweroff-reboot-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-9586"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9588",
+      "tier": 1,
+      "layer": 4,
+      "component": "net-arp-ipv4-udp-socket",
+      "title": "ARP cache, IPv4/UDP stack, and datagram sockets",
+      "goal": "ARP cache, IPv4/UDP stack, and datagram sockets",
+      "accept": [
+        "ops-core/verify.sh net-arp-ipv4-udp-socket exits 0"
+      ],
+      "depends_on": [
+        "rbos-9587"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9589",
+      "tier": 1,
+      "layer": 4,
+      "component": "kernel-signal-delivery-sigreturn",
+      "title": "Ring-3 signal frame delivery and sigreturn",
+      "goal": "Ring-3 signal frame delivery and sigreturn",
+      "accept": [
+        "ops-core/verify.sh kernel-signal-delivery-sigreturn exits 0"
+      ],
+      "depends_on": [
+        "rbos-9588"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9590",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-atomic-rename-unlink",
+      "title": "Atomic rename and unlink semantics across VFS",
+      "goal": "Atomic rename and unlink semantics across VFS",
+      "accept": [
+        "ops-core/verify.sh vfs-atomic-rename-unlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-9589"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9591",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-procfs-self-status",
+      "title": "Procfs exposing process and system status files",
+      "goal": "Procfs exposing process and system status files",
+      "accept": [
+        "ops-core/verify.sh fs-procfs-self-status exits 0"
+      ],
+      "depends_on": [
+        "rbos-9590"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9592",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-net-smoke-harness",
+      "title": "QEMU user-mode networking boot smoke tests",
+      "goal": "QEMU user-mode networking boot smoke tests",
+      "accept": [
+        "ops-core/verify.sh qemu-net-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9591"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9593",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-tlb-range-invpcid-batch",
+      "title": "x86-64 batched range TLB invalidation via INVPCID",
+      "goal": "x86-64 batched range TLB invalidation via INVPCID",
+      "accept": [
+        "ops-core/verify.sh x86-tlb-range-invpcid-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9592"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9594",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-deferred-free-rcu",
+      "title": "RCU-deferred page-table page reclamation",
+      "goal": "RCU-deferred page-table page reclamation",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-deferred-free-rcu exits 0"
+      ],
+      "depends_on": [
+        "rbos-9593"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9595",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-idle-cpu-wake-affinity",
+      "title": "Affinity-aware idle CPU selection for task wakeups",
+      "goal": "Affinity-aware idle CPU selection for task wakeups",
+      "accept": [
+        "ops-core/verify.sh sched-idle-cpu-wake-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-9594"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9596",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-dma-bounce-align",
+      "title": "Virtio-block aligned DMA bounce-buffer path",
+      "goal": "Virtio-block aligned DMA bounce-buffer path",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-dma-bounce-align exits 0"
+      ],
+      "depends_on": [
+        "rbos-9595"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9597",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inode-generation-revalidation",
+      "title": "Inode generation revalidation across dcache reuse",
+      "goal": "Inode generation revalidation across dcache reuse",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-generation-revalidation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9596"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9598",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-range-writeback-fsync-barrier",
+      "title": "Range writeback with fsync ordering barriers",
+      "goal": "Range writeback with fsync ordering barriers",
+      "accept": [
+        "ops-core/verify.sh vfs-range-writeback-fsync-barrier exits 0"
+      ],
+      "depends_on": [
+        "rbos-9597"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9599",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-spawn-closefrom",
+      "title": "posix_spawn closefrom file-action support",
+      "goal": "posix_spawn closefrom file-action support",
+      "accept": [
+        "ops-core/verify.sh userland-posix-spawn-closefrom exits 0"
+      ],
+      "depends_on": [
+        "rbos-9598"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9600",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-tty-canonical-line-editor",
+      "title": "TTY canonical-mode line editor with erase and kill",
+      "goal": "TTY canonical-mode line editor with erase and kill",
+      "accept": [
+        "ops-core/verify.sh userland-tty-canonical-line-editor exits 0"
+      ],
+      "depends_on": [
+        "rbos-9599"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9601",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-fsync-crash-consistency-harness",
+      "title": "QEMU crash-consistency harness for fsync and rename",
+      "goal": "QEMU crash-consistency harness for fsync and rename",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-fsync-crash-consistency-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9600"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9602",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-process-mrelease-pidfd-reap",
+      "title": "pidfd process_mrelease early memory reclaim",
+      "goal": "pidfd process_mrelease early memory reclaim",
+      "accept": [
+        "ops-core/verify.sh kernel-process-mrelease-pidfd-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9601"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9603",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-mount-setattr-atomic-attr-change",
+      "title": "Atomic mount_setattr attribute and idmap updates",
+      "goal": "Atomic mount_setattr attribute and idmap updates",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-setattr-atomic-attr-change exits 0"
+      ],
+      "depends_on": [
+        "rbos-9602"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9604",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-mount-setattr-idmap-helper",
+      "title": "Userland idmapped bind-mount mount_setattr helper",
+      "goal": "Userland idmapped bind-mount mount_setattr helper",
+      "accept": [
+        "ops-core/verify.sh userland-mount-setattr-idmap-helper exits 0"
+      ],
+      "depends_on": [
+        "rbos-9603"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9605",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-idmapped-mount-setattr-smoke",
+      "title": "QEMU idmapped mount_setattr smoke harness",
+      "goal": "QEMU idmapped mount_setattr smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-idmapped-mount-setattr-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9604"
       ],
       "status": "pending",
       "timeout_min": 120
