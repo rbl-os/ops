@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9204,
+  "pending": 9223,
   "completed": 30,
   "phases": [
     {
@@ -147917,6 +147917,310 @@
       ],
       "depends_on": [
         "rbos-9237"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9239",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-ists-double-fault-stack",
+      "title": "x86 Kernel: Per-CPU IST Double-Fault and NMI Stacks",
+      "goal": "x86 Kernel: Per-CPU IST Double-Fault and NMI Stacks",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-ists-double-fault-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-9238"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9240",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-table-user-bit-sanitize",
+      "title": "MM: User/Supervisor Bit Sanitization on Page-Table Walk",
+      "goal": "MM: User/Supervisor Bit Sanitization on Page-Table Walk",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-user-bit-sanitize exits 0"
+      ],
+      "depends_on": [
+        "rbos-9239"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9241",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-bootmem-memblock-reserve-coalesce",
+      "title": "MM: Boot Memory Reserve Coalescing and Release",
+      "goal": "MM: Boot Memory Reserve Coalescing and Release",
+      "accept": [
+        "ops-core/verify.sh mm-bootmem-memblock-reserve-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-9240"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9242",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-round-robin-priority-boost",
+      "title": "Scheduler: Round-Robin Runqueue with Priority Boost Aging",
+      "goal": "Scheduler: Round-Robin Runqueue with Priority Boost Aging",
+      "accept": [
+        "ops-core/verify.sh sched-round-robin-priority-boost exits 0"
+      ],
+      "depends_on": [
+        "rbos-9241"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9243",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-net-rx-checksum-validate",
+      "title": "VirtIO Net: RX Checksum Validation and Metadata Propagation",
+      "goal": "VirtIO Net: RX Checksum Validation and Metadata Propagation",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-checksum-validate exits 0"
+      ],
+      "depends_on": [
+        "rbos-9242"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9244",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-mount-propagation-shared-subtree",
+      "title": "VFS: Shared-Subtree Mount Propagation and Peer Group Teardown",
+      "goal": "VFS: Shared-Subtree Mount Propagation and Peer Group Teardown",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-propagation-shared-subtree exits 0"
+      ],
+      "depends_on": [
+        "rbos-9243"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9245",
+      "tier": 1,
+      "layer": 5,
+      "component": "ext2-write-block-bitmap-allocation",
+      "title": "ext2: Block Bitmap Allocation and Free-Block Accounting",
+      "goal": "ext2: Block Bitmap Allocation and Free-Block Accounting",
+      "accept": [
+        "ops-core/verify.sh ext2-write-block-bitmap-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9244"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9246",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-init-restart-supervisor",
+      "title": "Userland init: Service Restart Supervisor with Backoff",
+      "goal": "Userland init: Service Restart Supervisor with Backoff",
+      "accept": [
+        "ops-core/verify.sh userland-init-restart-supervisor exits 0"
+      ],
+      "depends_on": [
+        "rbos-9245"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9247",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-boot-smoke-harness",
+      "title": "QEMU: NVMe Root Disk Boot Smoke Harness",
+      "goal": "QEMU: NVMe Root Disk Boot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-boot-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9246"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9248",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-sysret-canonicalize-guard",
+      "title": "Canonicalize SYSRET target RIP/RSP with IRETQ fallback",
+      "goal": "Canonicalize SYSRET target RIP/RSP with IRETQ fallback",
+      "accept": [
+        "ops-core/verify.sh x86-sysret-canonicalize-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-9247"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9249",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vma-interval-tree-split",
+      "title": "Augmented VMA interval tree for mmap/munmap split and merge",
+      "goal": "Augmented VMA interval tree for mmap/munmap split and merge",
+      "accept": [
+        "ops-core/verify.sh mm-vma-interval-tree-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-9248"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9250",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-nohz-idle-load-balance",
+      "title": "Tickless idle load balancing with remote wake affinity",
+      "goal": "Tickless idle load balancing with remote wake affinity",
+      "accept": [
+        "ops-core/verify.sh sched-nohz-idle-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-9249"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9251",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rx-refill-watermark",
+      "title": "VirtIO-net RX descriptor refill watermarks and backpressure",
+      "goal": "VirtIO-net RX descriptor refill watermarks and backpressure",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-refill-watermark exits 0"
+      ],
+      "depends_on": [
+        "rbos-9250"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9252",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-console-multiport-tty",
+      "title": "VirtIO-console multiport control queue and TTY binding",
+      "goal": "VirtIO-console multiport control queue and TTY binding",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-console-multiport-tty exits 0"
+      ],
+      "depends_on": [
+        "rbos-9251"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9253",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-iommu-atu-map",
+      "title": "VirtIO-IOMMU address-translation cache and map/unmap path",
+      "goal": "VirtIO-IOMMU address-translation cache and map/unmap path",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-iommu-atu-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-9252"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9254",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-writeback-dirtytime-debounce",
+      "title": "Dirtytime writeback debounce with per-inode timestamp throttling",
+      "goal": "Dirtytime writeback debounce with per-inode timestamp throttling",
+      "accept": [
+        "ops-core/verify.sh vfs-writeback-dirtytime-debounce exits 0"
+      ],
+      "depends_on": [
+        "rbos-9253"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9255",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-directory-block-split-merge",
+      "title": "Ext2 directory entry insertion with block split and merge",
+      "goal": "Ext2 directory entry insertion with block split and merge",
+      "accept": [
+        "ops-core/verify.sh ext2-directory-block-split-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-9254"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9256",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-spawn-job-control",
+      "title": "POSIX spawn, waitpid process groups, and terminal job control",
+      "goal": "POSIX spawn, waitpid process groups, and terminal job control",
+      "accept": [
+        "ops-core/verify.sh userland-posix-spawn-job-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-9255"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9257",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-savevm-loadvm-harness",
+      "title": "QEMU savevm/loadvm state-restore regression harness",
+      "goal": "QEMU savevm/loadvm state-restore regression harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-savevm-loadvm-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9256"
       ],
       "status": "pending",
       "timeout_min": 120
