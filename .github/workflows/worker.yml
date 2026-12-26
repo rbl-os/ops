@@ -166,7 +166,10 @@ jobs:
       - name: Install System Utilities & OpenCode CLI (latest)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq jq ripgrep curl qemu-system-x86 grub-pc-bin grub-common xorriso mtools
-          curl -fsSL https://opencode.ai/install | bash
+          for _i in 1 2 3 4 5; do
+            curl -fsSL --retry 4 --retry-delay 5 https://opencode.ai/install | bash && break
+            sleep 5
+          done
           "$HOME/.opencode/bin/opencode" --version
           echo "$HOME/.opencode/bin" >> "$GITHUB_PATH"
 
