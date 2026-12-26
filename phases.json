@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8880,
+  "pending": 8904,
   "completed": 30,
   "phases": [
     {
@@ -142733,6 +142733,390 @@
       ],
       "depends_on": [
         "rbos-8913"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8915",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-amd-ibs-op-sampling",
+      "title": "AMD IBS Op Sampling PMU and Per-CPU Overflow Interrupts",
+      "goal": "AMD IBS Op Sampling PMU and Per-CPU Overflow Interrupts",
+      "accept": [
+        "ops-core/verify.sh x86-amd-ibs-op-sampling exits 0"
+      ],
+      "depends_on": [
+        "rbos-8914"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8916",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-amd-ibs-fetch-sampling",
+      "title": "AMD IBS Fetch Sampling and Instruction Cache Miss Attribution",
+      "goal": "AMD IBS Fetch Sampling and Instruction Cache Miss Attribution",
+      "accept": [
+        "ops-core/verify.sh x86-amd-ibs-fetch-sampling exits 0"
+      ],
+      "depends_on": [
+        "rbos-8915"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8917",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kfence-sampling",
+      "title": "KFENCE Lightweight Sampling Allocator with Guard Pages",
+      "goal": "KFENCE Lightweight Sampling Allocator with Guard Pages",
+      "accept": [
+        "ops-core/verify.sh mm-kfence-sampling exits 0"
+      ],
+      "depends_on": [
+        "rbos-8916"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8918",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-rseq-fast-getcpu",
+      "title": "Restartable Sequences and Fast User-Space getcpu Registration",
+      "goal": "Restartable Sequences and Fast User-Space getcpu Registration",
+      "accept": [
+        "ops-core/verify.sh kernel-rseq-fast-getcpu exits 0"
+      ],
+      "depends_on": [
+        "rbos-8917"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8919",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-i3c-controller-transfer",
+      "title": "I3C Master Controller Transfer Engine and Dynamic Address Assignment",
+      "goal": "I3C Master Controller Transfer Engine and Dynamic Address Assignment",
+      "accept": [
+        "ops-core/verify.sh driver-i3c-controller-transfer exits 0"
+      ],
+      "depends_on": [
+        "rbos-8918"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8920",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-spi-nor-quad-read",
+      "title": "SPI NOR Flash Quad Read/Write Mode and SFDP Discovery",
+      "goal": "SPI NOR Flash Quad Read/Write Mode and SFDP Discovery",
+      "accept": [
+        "ops-core/verify.sh driver-spi-nor-quad-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-8919"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8921",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-idmapped-mount-permission",
+      "title": "ID-Mapped Mount Permission Checking and Ownership Translation",
+      "goal": "ID-Mapped Mount Permission Checking and Ownership Translation",
+      "accept": [
+        "ops-core/verify.sh vfs-idmapped-mount-permission exits 0"
+      ],
+      "depends_on": [
+        "rbos-8920"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8922",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-overlayfs-metacopy-upcall",
+      "title": "Overlayfs Metadata Copy-Up and Permission Upcall Handling",
+      "goal": "Overlayfs Metadata Copy-Up and Permission Upcall Handling",
+      "accept": [
+        "ops-core/verify.sh vfs-overlayfs-metacopy-upcall exits 0"
+      ],
+      "depends_on": [
+        "rbos-8921"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8923",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-rbos-resolv-conf-helper",
+      "title": "Redblue resolv.conf and hosts Resolution Helper",
+      "goal": "Redblue resolv.conf and hosts Resolution Helper",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-resolv-conf-helper exits 0"
+      ],
+      "depends_on": [
+        "rbos-8922"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8924",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-rseq-fast-getcpu-smoke",
+      "title": "Headless QEMU rseq and vDSO getcpu Smoke Harness",
+      "goal": "Headless QEMU rseq and vDSO getcpu Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-rseq-fast-getcpu-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8923"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8925",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-lbr-branch-stack-save",
+      "title": "x86 LBR Branch Stack Save and Restore Context",
+      "goal": "x86 LBR Branch Stack Save and Restore Context",
+      "accept": [
+        "ops-core/verify.sh x86-lbr-branch-stack-save exits 0"
+      ],
+      "depends_on": [
+        "rbos-8924"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8926",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-apic-ipi-shorthand-optimize",
+      "title": "x86 APIC IPI Shorthand and Destination Optimization",
+      "goal": "x86 APIC IPI Shorthand and Destination Optimization",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ipi-shorthand-optimize exits 0"
+      ],
+      "depends_on": [
+        "rbos-8925"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8927",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-thp-split-pte-migration",
+      "title": "THP Split PTE Migration and Page Table Locking",
+      "goal": "THP Split PTE Migration and Page Table Locking",
+      "accept": [
+        "ops-core/verify.sh mm-thp-split-pte-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-8926"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8928",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-memfd-seal-write-race",
+      "title": "memfd Sealing and Concurrent Write Serialization",
+      "goal": "memfd Sealing and Concurrent Write Serialization",
+      "accept": [
+        "ops-core/verify.sh mm-memfd-seal-write-race exits 0"
+      ],
+      "depends_on": [
+        "rbos-8927"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8929",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-rwsem-owner-handoff",
+      "title": "rwsem Owner Handoff and Wait-Die Fairness",
+      "goal": "rwsem Owner Handoff and Wait-Die Fairness",
+      "accept": [
+        "ops-core/verify.sh kernel-rwsem-owner-handoff exits 0"
+      ],
+      "depends_on": [
+        "rbos-8928"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8930",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-poll-queue-reclaim",
+      "title": "NVMe Poll Queue Completion and Reclaim",
+      "goal": "NVMe Poll Queue Completion and Reclaim",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-poll-queue-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8929"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8931",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-aer-dpc-containment",
+      "title": "PCIe AER and DPC Downstream Containment",
+      "goal": "PCIe AER and DPC Downstream Containment",
+      "accept": [
+        "ops-core/verify.sh driver-pci-aer-dpc-containment exits 0"
+      ],
+      "depends_on": [
+        "rbos-8930"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8932",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fanotify-fid-event-queue",
+      "title": "fanotify FID Event Queue and Permission Responses",
+      "goal": "fanotify FID Event Queue and Permission Responses",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-fid-event-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8931"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8933",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-sysctl-write-helper",
+      "title": "Userland rbos sysctl Persistent Write Helper",
+      "goal": "Userland rbos sysctl Persistent Write Helper",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-sysctl-write-helper exits 0"
+      ],
+      "depends_on": [
+        "rbos-8932"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8934",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-poll-queue-smoke",
+      "title": "Headless QEMU NVMe Poll Queue Smoke Harness",
+      "goal": "Headless QEMU NVMe Poll Queue Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-poll-queue-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8933"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8935",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-io-uring-sqpoll-idle",
+      "title": "io_uring SQPOLL Kernel Thread Idle Park and Wakeup",
+      "goal": "io_uring SQPOLL Kernel Thread Idle Park and Wakeup",
+      "accept": [
+        "ops-core/verify.sh kernel-io-uring-sqpoll-idle exits 0"
+      ],
+      "depends_on": [
+        "rbos-8934"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8936",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-sdhci-tuning",
+      "title": "SDHCI eMMC HS200 and HS400 Link Tuning",
+      "goal": "SDHCI eMMC HS200 and HS400 Link Tuning",
+      "accept": [
+        "ops-core/verify.sh driver-sdhci-tuning exits 0"
+      ],
+      "depends_on": [
+        "rbos-8935"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8937",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fsverity-signed-digest",
+      "title": "fs-verity Signed Digest Metadata and PKCS#7 Verification",
+      "goal": "fs-verity Signed Digest Metadata and PKCS#7 Verification",
+      "accept": [
+        "ops-core/verify.sh vfs-fsverity-signed-digest exits 0"
+      ],
+      "depends_on": [
+        "rbos-8936"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8938",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-fsverity-signature-smoke",
+      "title": "Headless QEMU Signed fs-verity Verification Smoke Harness",
+      "goal": "Headless QEMU Signed fs-verity Verification Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-fsverity-signature-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8937"
       ],
       "status": "pending",
       "timeout_min": 120
