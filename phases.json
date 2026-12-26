@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8743,
+  "pending": 8755,
   "completed": 30,
   "phases": [
     {
@@ -140541,6 +140541,198 @@
       ],
       "depends_on": [
         "rbos-8776"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8778",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-tsc-deadline-calibration",
+      "title": "Calibrate invariant TSC for scheduler deadlines",
+      "goal": "Calibrate invariant TSC for scheduler deadlines",
+      "accept": [
+        "ops-core/verify.sh x86-tsc-deadline-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-8777"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8779",
+      "tier": 1,
+      "layer": 2,
+      "component": "acpi-madt-lapic-enumeration",
+      "title": "Enumerate APIC IDs from ACPI MADT",
+      "goal": "Enumerate APIC IDs from ACPI MADT",
+      "accept": [
+        "ops-core/verify.sh acpi-madt-lapic-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-8778"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8780",
+      "tier": 2,
+      "layer": 5,
+      "component": "procfs-task-status",
+      "title": "Expose task state through procfs",
+      "goal": "Expose task state through procfs",
+      "accept": [
+        "ops-core/verify.sh procfs-task-status exits 0"
+      ],
+      "depends_on": [
+        "rbos-8779"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8781",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-gdt-tss-iretq-setup",
+      "title": "Install 64-bit GDT, TSS IST stacks, and Ring-3 IRETQ frame",
+      "goal": "Install 64-bit GDT, TSS IST stacks, and Ring-3 IRETQ frame",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-tss-iretq-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-8780"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8782",
+      "tier": 2,
+      "layer": 4,
+      "component": "ahci-port-dma-command-issue",
+      "title": "Initialize AHCI ports and issue DMA IDENTIFY/READ commands",
+      "goal": "Initialize AHCI ports and issue DMA IDENTIFY/READ commands",
+      "accept": [
+        "ops-core/verify.sh ahci-port-dma-command-issue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8781"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8783",
+      "tier": 2,
+      "layer": 4,
+      "component": "xhci-usb-control-transfer-setup",
+      "title": "Issue xHCI USB control transfers with setup-stage TRBs",
+      "goal": "Issue xHCI USB control transfers with setup-stage TRBs",
+      "accept": [
+        "ops-core/verify.sh xhci-usb-control-transfer-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-8782"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8784",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inode-refcount-reclaim",
+      "title": "Track VFS inode references and reclaim unlinked inodes safely",
+      "goal": "Track VFS inode references and reclaim unlinked inodes safely",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-refcount-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8783"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8785",
+      "tier": 2,
+      "layer": 5,
+      "component": "tmpfs-ramfs-page-allocation",
+      "title": "Implement tmpfs page-backed file storage and truncation",
+      "goal": "Implement tmpfs page-backed file storage and truncation",
+      "accept": [
+        "ops-core/verify.sh tmpfs-ramfs-page-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8784"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8786",
+      "tier": 2,
+      "layer": 5,
+      "component": "procfs-cmdline-environ-read",
+      "title": "Expose process command line and environment through procfs",
+      "goal": "Expose process command line and environment through procfs",
+      "accept": [
+        "ops-core/verify.sh procfs-cmdline-environ-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-8785"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8787",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-initramfs-boot-script",
+      "title": "Boot QEMU with packaged initramfs and deterministic init script",
+      "goal": "Boot QEMU with packaged initramfs and deterministic init script",
+      "accept": [
+        "ops-core/verify.sh qemu-initramfs-boot-script exits 0"
+      ],
+      "depends_on": [
+        "rbos-8786"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8788",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-rename-directory-cycle-check",
+      "title": "Reject directory rename cycles atomically",
+      "goal": "Reject directory rename cycles atomically",
+      "accept": [
+        "ops-core/verify.sh vfs-rename-directory-cycle-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-8787"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8789",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-syscall-ring3-smoke",
+      "title": "QEMU smoke: ring-3 init completes syscall round-trip",
+      "goal": "QEMU smoke: ring-3 init completes syscall round-trip",
+      "accept": [
+        "ops-core/verify.sh qemu-syscall-ring3-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8788"
       ],
       "status": "pending",
       "timeout_min": 120
