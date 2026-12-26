@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9325,
+  "pending": 9342,
   "completed": 30,
   "phases": [
     {
@@ -149853,6 +149853,278 @@
       ],
       "depends_on": [
         "rbos-9358"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9360",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-apic-ipi",
+      "title": "Implement x86 APIC inter-processor interrupts",
+      "goal": "Implement x86 APIC inter-processor interrupts",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-9359"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9361",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-msi-msix",
+      "title": "Add PCI MSI and MSI-X interrupt routing",
+      "goal": "Add PCI MSI and MSI-X interrupt routing",
+      "accept": [
+        "ops-core/verify.sh pci-msi-msix exits 0"
+      ],
+      "depends_on": [
+        "rbos-9360"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9362",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-elf-loader",
+      "title": "Implement ELF64 user process loader",
+      "goal": "Implement ELF64 user process loader",
+      "accept": [
+        "ops-core/verify.sh userland-elf-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-9361"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9363",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-kmalloc-slab-shrinker-reclaim",
+      "title": "Slab cache shrinker registration and reclaim",
+      "goal": "Slab cache shrinker registration and reclaim",
+      "accept": [
+        "ops-core/verify.sh kernel-kmalloc-slab-shrinker-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9362"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9364",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-threaded-irq-affinity-balance",
+      "title": "Threaded IRQ handler affinity and load balancing",
+      "goal": "Threaded IRQ handler affinity and load balancing",
+      "accept": [
+        "ops-core/verify.sh kernel-threaded-irq-affinity-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-9363"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9365",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-futex-wait-wake-requeue",
+      "title": "Futex wait, wake, and requeue semantics",
+      "goal": "Futex wait, wake, and requeue semantics",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-wait-wake-requeue exits 0"
+      ],
+      "depends_on": [
+        "rbos-9364"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9366",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-pci-msix-vector-migration",
+      "title": "PCI MSI-X vector migration between CPUs",
+      "goal": "PCI MSI-X vector migration between CPUs",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msix-vector-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-9365"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9367",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-scsi-request-abort-reset",
+      "title": "VirtIO-SCSI request abort and device reset recovery",
+      "goal": "VirtIO-SCSI request abort and device reset recovery",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-scsi-request-abort-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-9366"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9368",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-net-rx-interrupt-coalesce",
+      "title": "VirtIO-Net RX interrupt coalescing",
+      "goal": "VirtIO-Net RX interrupt coalescing",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-interrupt-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-9367"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9369",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dcache-lru-shrinker-reclaim",
+      "title": "Dentry cache LRU shrinker and reclaim",
+      "goal": "Dentry cache LRU shrinker and reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-lru-shrinker-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9368"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9370",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-copy-file-range-dedupe",
+      "title": "VFS copy_file_range and dedupe range support",
+      "goal": "VFS copy_file_range and dedupe range support",
+      "accept": [
+        "ops-core/verify.sh vfs-copy-file-range-dedupe exits 0"
+      ],
+      "depends_on": [
+        "rbos-9369"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9371",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-thread-tls-clone",
+      "title": "Userland POSIX threads with clone and TLS setup",
+      "goal": "Userland POSIX threads with clone and TLS setup",
+      "accept": [
+        "ops-core/verify.sh userland-posix-thread-tls-clone exits 0"
+      ],
+      "depends_on": [
+        "rbos-9370"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9372",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virtio-blk-io-timeout-injection",
+      "title": "QEMU VirtIO-blk I/O timeout injection harness",
+      "goal": "QEMU VirtIO-blk I/O timeout injection harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-blk-io-timeout-injection exits 0"
+      ],
+      "depends_on": [
+        "rbos-9371"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9373",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-vmalloc-ioremap",
+      "title": "Tier 2 Layer 2: vmalloc/vmap Allocator, Guarded Virtual Ranges & ioremap MMIO Mappings",
+      "goal": "Tier 2 Layer 2: vmalloc/vmap Allocator, Guarded Virtual Ranges & ioremap MMIO Mappings",
+      "accept": [
+        "ops-core/verify.sh kernel-vmalloc-ioremap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9372"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9374",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-console-port-tty",
+      "title": "Tier 2 Layer 4: VirtIO-Console Multiport Control Queue, Port Discovery & TTY Bridge",
+      "goal": "Tier 2 Layer 4: VirtIO-Console Multiport Control Queue, Port Discovery & TTY Bridge",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-console-port-tty exits 0"
+      ],
+      "depends_on": [
+        "rbos-9373"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9375",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-atomic-rename-orphan-reclaim",
+      "title": "Tier 2 Layer 5: Atomic Rename/Link Transactions with Open-Unlinked Inode Orphan Reclaim",
+      "goal": "Tier 2 Layer 5: Atomic Rename/Link Transactions with Open-Unlinked Inode Orphan Reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-atomic-rename-orphan-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9374"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9376",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-waitpid-job-control",
+      "title": "Tier 2 Layer 6: wait4/waitpid Reaping, Process Groups & Job-Control Shell",
+      "goal": "Tier 2 Layer 6: wait4/waitpid Reaping, Process Groups & Job-Control Shell",
+      "accept": [
+        "ops-core/verify.sh userland-waitpid-job-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-9375"
       ],
       "status": "pending",
       "timeout_min": 120
