@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10046,
+  "pending": 10067,
   "completed": 30,
   "phases": [
     {
@@ -161389,6 +161389,342 @@
       ],
       "depends_on": [
         "rbos-10079"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10081",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-erms-rep-movsb-fastcopy",
+      "title": "x86-64 ERMS/FSRM fast-string copy with exception fixup",
+      "goal": "x86-64 ERMS/FSRM fast-string copy with exception fixup",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-erms-rep-movsb-fastcopy exits 0"
+      ],
+      "depends_on": [
+        "rbos-10080"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10082",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-pin-user-pages-dma-longterm",
+      "title": "Long-term user page pinning with DMA direction and dirty tracking",
+      "goal": "Long-term user page pinning with DMA direction and dirty tracking",
+      "accept": [
+        "ops-core/verify.sh mm-pin-user-pages-dma-longterm exits 0"
+      ],
+      "depends_on": [
+        "rbos-10081"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10083",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-deadline-cbs-bandwidth-server",
+      "title": "SCHED_DEADLINE CBS replenishment server and runtime throttling",
+      "goal": "SCHED_DEADLINE CBS replenishment server and runtime throttling",
+      "accept": [
+        "ops-core/verify.sh sched-deadline-cbs-bandwidth-server exits 0"
+      ],
+      "depends_on": [
+        "rbos-10082"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10084",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-rcu-nocb-offload-thread",
+      "title": "RCU nocb per-CPU callback offload threads",
+      "goal": "RCU nocb per-CPU callback offload threads",
+      "accept": [
+        "ops-core/verify.sh kernel-rcu-nocb-offload-thread exits 0"
+      ],
+      "depends_on": [
+        "rbos-10083"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10085",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-rtl8169-pci-net",
+      "title": "RTL8169/RTL8168 PCI gigabit NIC driver with NAPI RX/TX rings",
+      "goal": "RTL8169/RTL8168 PCI gigabit NIC driver with NAPI RX/TX rings",
+      "accept": [
+        "ops-core/verify.sh driver-rtl8169-pci-net exits 0"
+      ],
+      "depends_on": [
+        "rbos-10084"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10086",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-acpi-ged-event-notify",
+      "title": "ACPI generic event device notify and hotplug dispatch",
+      "goal": "ACPI generic event device notify and hotplug dispatch",
+      "accept": [
+        "ops-core/verify.sh driver-acpi-ged-event-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-10085"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10087",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-tcp-fabric-queue",
+      "title": "NVMe/TCP fabrics queue-pair transport",
+      "goal": "NVMe/TCP fabrics queue-pair transport",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-tcp-fabric-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-10086"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10088",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-userns-idmap-mount-owner",
+      "title": "User-namespace idmapped mount ownership translation",
+      "goal": "User-namespace idmapped mount ownership translation",
+      "accept": [
+        "ops-core/verify.sh vfs-userns-idmap-mount-owner exits 0"
+      ],
+      "depends_on": [
+        "rbos-10087"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10089",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-shell-brace-expansion-split",
+      "title": "POSIX shell brace expansion and word splitting",
+      "goal": "POSIX shell brace expansion and word splitting",
+      "accept": [
+        "ops-core/verify.sh userland-shell-brace-expansion-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-10088"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10090",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-rcu-nocb-callback-smoke",
+      "title": "QEMU SMP RCU nocb callback and deadline scheduling smoke",
+      "goal": "QEMU SMP RCU nocb callback and deadline scheduling smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-rcu-nocb-callback-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10089"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10091",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-lazy-tlb-context-switch",
+      "title": "Lazy TLB context switch optimization",
+      "goal": "Lazy TLB context switch optimization",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-lazy-tlb-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-10090"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10092",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-per-cpu-page-allocator-cache",
+      "title": "Per-CPU page allocator caches",
+      "goal": "Per-CPU page allocator caches",
+      "accept": [
+        "ops-core/verify.sh mm-per-cpu-page-allocator-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-10091"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10093",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-preempt-count-tracepoints",
+      "title": "Preemption counter and tracepoints",
+      "goal": "Preemption counter and tracepoints",
+      "accept": [
+        "ops-core/verify.sh kernel-preempt-count-tracepoints exits 0"
+      ],
+      "depends_on": [
+        "rbos-10092"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10094",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-async-io-uring-submit",
+      "title": "Async I/O submission ring for VFS operations",
+      "goal": "Async I/O submission ring for VFS operations",
+      "accept": [
+        "ops-core/verify.sh vfs-async-io-uring-submit exits 0"
+      ],
+      "depends_on": [
+        "rbos-10093"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10095",
+      "tier": 2,
+      "layer": 5,
+      "component": "driver-e1000e-link-watchdog",
+      "title": "Intel e1000e link watchdog and recovery",
+      "goal": "Intel e1000e link watchdog and recovery",
+      "accept": [
+        "ops-core/verify.sh driver-e1000e-link-watchdog exits 0"
+      ],
+      "depends_on": [
+        "rbos-10094"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10096",
+      "tier": 2,
+      "layer": 5,
+      "component": "driver-virtio-gpu-framebuffer-flush",
+      "title": "VirtIO GPU framebuffer flush path",
+      "goal": "VirtIO GPU framebuffer flush path",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-framebuffer-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-10095"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10097",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-rng-smoke-boot",
+      "title": "VirtIO RNG boot smoke test",
+      "goal": "VirtIO RNG boot smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-rng-smoke-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-10096"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10098",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-fault-minor-major-rss-accounting",
+      "title": "Account minor and major page faults with per-VMA RSS counters",
+      "goal": "Account minor and major page faults with per-VMA RSS counters",
+      "accept": [
+        "ops-core/verify.sh mm-page-fault-minor-major-rss-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-10097"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10099",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-request-timeout-requeue",
+      "title": "Recover timed-out virtio-blk requests with idempotent requeue",
+      "goal": "Recover timed-out virtio-blk requests with idempotent requeue",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-request-timeout-requeue exits 0"
+      ],
+      "depends_on": [
+        "rbos-10098"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10100",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-renameat2-noreplace-dcache-invalidate",
+      "title": "Enforce RENAME_NOREPLACE atomically with dcache invalidation",
+      "goal": "Enforce RENAME_NOREPLACE atomically with dcache invalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-renameat2-noreplace-dcache-invalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-10099"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10101",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-blk-timeout-requeue-smoke",
+      "title": "Add QEMU smoke test for virtio-blk timeout requeue recovery",
+      "goal": "Add QEMU smoke test for virtio-blk timeout requeue recovery",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-blk-timeout-requeue-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10100"
       ],
       "status": "pending",
       "timeout_min": 120
