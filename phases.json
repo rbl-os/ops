@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10004,
+  "pending": 10023,
   "completed": 30,
   "phases": [
     {
@@ -160717,6 +160717,310 @@
       ],
       "depends_on": [
         "rbos-10037"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10039",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-sme-c-bit-encryption",
+      "title": "AMD SME/TSME C-bit Page Encryption Enablement",
+      "goal": "AMD SME/TSME C-bit Page Encryption Enablement",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-sme-c-bit-encryption exits 0"
+      ],
+      "depends_on": [
+        "rbos-10038"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10040",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-rmap-folio-migration",
+      "title": "Reverse-Map Folio Migration with PTE Migration Entries",
+      "goal": "Reverse-Map Folio Migration with PTE Migration Entries",
+      "accept": [
+        "ops-core/verify.sh mm-rmap-folio-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-10039"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10041",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-pm-qos-cpu-latency",
+      "title": "CPU Latency PM QoS Constraints and Idle Governor Integration",
+      "goal": "CPU Latency PM QoS Constraints and Idle Governor Integration",
+      "accept": [
+        "ops-core/verify.sh kernel-pm-qos-cpu-latency exits 0"
+      ],
+      "depends_on": [
+        "rbos-10040"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10042",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-rtc",
+      "title": "Virtio-RTC PCI Clock and Alarm Driver",
+      "goal": "Virtio-RTC PCI Clock and Alarm Driver",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-rtc exits 0"
+      ],
+      "depends_on": [
+        "rbos-10041"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10043",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-dmabuf-export",
+      "title": "Virtio-GPU dma-buf Export, Import, and Fence Sharing",
+      "goal": "Virtio-GPU dma-buf Export, Import, and Fence Sharing",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-dmabuf-export exits 0"
+      ],
+      "depends_on": [
+        "rbos-10042"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10044",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-xfs-reflink-clone-range",
+      "title": "XFS Reflink Extent Sharing and Copy-on-Write Clone",
+      "goal": "XFS Reflink Extent Sharing and Copy-on-Write Clone",
+      "accept": [
+        "ops-core/verify.sh vfs-xfs-reflink-clone-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-10043"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10045",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-knfsd-rpc-dispatch",
+      "title": "In-Kernel NFSv3/v4 RPC Server Dispatch over Exportfs",
+      "goal": "In-Kernel NFSv3/v4 RPC Server Dispatch over Exportfs",
+      "accept": [
+        "ops-core/verify.sh vfs-knfsd-rpc-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-10044"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10046",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-lua-scripting-runtime",
+      "title": "Userland Lua Scripting Runtime and Shell Integration",
+      "goal": "Userland Lua Scripting Runtime and Shell Integration",
+      "accept": [
+        "ops-core/verify.sh userland-lua-scripting-runtime exits 0"
+      ],
+      "depends_on": [
+        "rbos-10045"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10047",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-tinygl-software-rasterizer",
+      "title": "Userland Software OpenGL Rasterizer over the Framebuffer Compositor",
+      "goal": "Userland Software OpenGL Rasterizer over the Framebuffer Compositor",
+      "accept": [
+        "ops-core/verify.sh userland-tinygl-software-rasterizer exits 0"
+      ],
+      "depends_on": [
+        "rbos-10046"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10048",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-xfs-reflink-clone-smoke",
+      "title": "QEMU XFS Reflink Clone, CoW, and Boot Smoke Harness",
+      "goal": "QEMU XFS Reflink Clone, CoW, and Boot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-xfs-reflink-clone-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10047"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10049",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kasan-shadow-memory-poison",
+      "title": "KASAN Shadow Memory Mapping and Slab/Stack Poisoning",
+      "goal": "KASAN Shadow Memory Mapping and Slab/Stack Poisoning",
+      "accept": [
+        "ops-core/verify.sh mm-kasan-shadow-memory-poison exits 0"
+      ],
+      "depends_on": [
+        "rbos-10048"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10050",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-thp-khugepaged-defrag",
+      "title": "Transparent Hugepage Khugepaged Collapse and Compaction Defrag",
+      "goal": "Transparent Hugepage Khugepaged Collapse and Compaction Defrag",
+      "accept": [
+        "ops-core/verify.sh mm-thp-khugepaged-defrag exits 0"
+      ],
+      "depends_on": [
+        "rbos-10049"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10051",
+      "tier": 2,
+      "layer": 3,
+      "component": "fs-f2fs-segment-cleaner-thread",
+      "title": "F2FS Background Segment Cleaner and Victim Selection",
+      "goal": "F2FS Background Segment Cleaner and Victim Selection",
+      "accept": [
+        "ops-core/verify.sh fs-f2fs-segment-cleaner-thread exits 0"
+      ],
+      "depends_on": [
+        "rbos-10050"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10052",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-tcp-congestion-bbr-state-machine",
+      "title": "TCP BBR Congestion Control State Machine and Delivery-Rate Sampling",
+      "goal": "TCP BBR Congestion Control State Machine and Delivery-Rate Sampling",
+      "accept": [
+        "ops-core/verify.sh net-tcp-congestion-bbr-state-machine exits 0"
+      ],
+      "depends_on": [
+        "rbos-10051"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10053",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-admin-async-queue",
+      "title": "NVMe Admin Command Queue Async Submission and Completion",
+      "goal": "NVMe Admin Command Queue Async Submission and Completion",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-async-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-10052"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10054",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-resource-blob-mmap",
+      "title": "Virtio-GPU Resource Blob Creation and Guest Mmap Mapping",
+      "goal": "Virtio-GPU Resource Blob Creation and Guest Mmap Mapping",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-resource-blob-mmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-10053"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10055",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virtio-scsi-multiqueue-reset-smoke",
+      "title": "QEMU Virtio-SCSI Multiqueue Reset and Recovery Smoke",
+      "goal": "QEMU Virtio-SCSI Multiqueue Reset and Recovery Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-scsi-multiqueue-reset-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10054"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10056",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-unix-socket-credential-passing",
+      "title": "Unix Socket SCM_CREDENTIALS and SCM_RIGHTS Ancillary Data",
+      "goal": "Unix Socket SCM_CREDENTIALS and SCM_RIGHTS Ancillary Data",
+      "accept": [
+        "ops-core/verify.sh ipc-unix-socket-credential-passing exits 0"
+      ],
+      "depends_on": [
+        "rbos-10055"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10057",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-overlayfs-credential-smoke",
+      "title": "QEMU Smoke Test for OverlayFS Persistence and Ancillary Socket Passing",
+      "goal": "QEMU Smoke Test for OverlayFS Persistence and Ancillary Socket Passing",
+      "accept": [
+        "ops-core/verify.sh qemu-overlayfs-credential-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10056"
       ],
       "status": "pending",
       "timeout_min": 120
