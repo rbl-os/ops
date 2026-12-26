@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9266,
+  "pending": 9281,
   "completed": 30,
   "phases": [
     {
@@ -148909,6 +148909,246 @@
       ],
       "depends_on": [
         "rbos-9299"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9301",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-percpu-page-allocator",
+      "title": "Introduce per-CPU page-list caches for single-page allocations",
+      "goal": "Introduce per-CPU page-list caches for single-page allocations",
+      "accept": [
+        "ops-core/verify.sh kernel-percpu-page-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-9300"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9302",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-rmap-shared-unmap",
+      "title": "Track shared page mappings with reverse maps for precise unmap and reclaim",
+      "goal": "Track shared page mappings with reverse maps for precise unmap and reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-rmap-shared-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9301"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9303",
+      "tier": 1,
+      "layer": 3,
+      "component": "ahci-port-dma-command",
+      "title": "Implement AHCI port command issue with PRDT DMA and completion interrupts",
+      "goal": "Implement AHCI port command issue with PRDT DMA and completion interrupts",
+      "accept": [
+        "ops-core/verify.sh ahci-port-dma-command exits 0"
+      ],
+      "depends_on": [
+        "rbos-9302"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9304",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-atomic-rename-cross-dir",
+      "title": "Implement atomic rename across directories with dcache rollback",
+      "goal": "Implement atomic rename across directories with dcache rollback",
+      "accept": [
+        "ops-core/verify.sh vfs-atomic-rename-cross-dir exits 0"
+      ],
+      "depends_on": [
+        "rbos-9303"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9305",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-tlb-shootdown-stress",
+      "title": "Add QEMU SMP stress test for TLB shootdown and page-cache coherency",
+      "goal": "Add QEMU SMP stress test for TLB shootdown and page-cache coherency",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-tlb-shootdown-stress exits 0"
+      ],
+      "depends_on": [
+        "rbos-9304"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9306",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-irq-stack-switch",
+      "title": "Per-CPU IRQ Stack Switching and Guard Pages",
+      "goal": "Per-CPU IRQ Stack Switching and Guard Pages",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-irq-stack-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9305"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9307",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-file-description-offset-sharing",
+      "title": "Shared Open File Descriptions and Reference Counting",
+      "goal": "Shared Open File Descriptions and Reference Counting",
+      "accept": [
+        "ops-core/verify.sh vfs-file-description-offset-sharing exits 0"
+      ],
+      "depends_on": [
+        "rbos-9306"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9308",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-ahci-ncq-command-slot-reuse",
+      "title": "AHCI NCQ Command Slot Allocation and Reuse",
+      "goal": "AHCI NCQ Command Slot Allocation and Reuse",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-ncq-command-slot-reuse exits 0"
+      ],
+      "depends_on": [
+        "rbos-9307"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9309",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-pipe-ring-buffer",
+      "title": "POSIX Pipe Buffering, Blocking Semantics, and EOF",
+      "goal": "POSIX Pipe Buffering, Blocking Semantics, and EOF",
+      "accept": [
+        "ops-core/verify.sh userland-posix-pipe-ring-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-9308"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9310",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-wait-child-zombie-reap",
+      "title": "Child Exit Status and Zombie Process Reaping",
+      "goal": "Child Exit Status and Zombie Process Reaping",
+      "accept": [
+        "ops-core/verify.sh userland-wait-child-zombie-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9309"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9311",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-elf-dynamic-relocation",
+      "title": "Dynamic ELF64 Loader with Relocation and Shared Objects",
+      "goal": "Dynamic ELF64 Loader with Relocation and Shared Objects",
+      "accept": [
+        "ops-core/verify.sh userland-elf-dynamic-relocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9310"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9312",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-multiqueue-stress-smoke",
+      "title": "QEMU Multi-Queue Storage and Network Stress Smoke",
+      "goal": "QEMU Multi-Queue Storage and Network Stress Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-multiqueue-stress-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9311"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9313",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-iopl-bitmap",
+      "title": "TSS I/O Permission Bitmap and Per-Task IOPL Enforcement",
+      "goal": "TSS I/O Permission Bitmap and Per-Task IOPL Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-iopl-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9312"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9314",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-e1000-msix-mask-sync",
+      "title": "E1000 MSI-X Vector Masking and Interrupt-Ack Synchronization",
+      "goal": "E1000 MSI-X Vector Masking and Interrupt-Ack Synchronization",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-msix-mask-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-9313"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9315",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-savevm-loadvm-smoke",
+      "title": "QEMU SaveVM/LoadVM Virtio-BlK State Continuity Smoke Harness",
+      "goal": "QEMU SaveVM/LoadVM Virtio-BlK State Continuity Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-savevm-loadvm-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9314"
       ],
       "status": "pending",
       "timeout_min": 120
