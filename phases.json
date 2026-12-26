@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8699,
+  "pending": 8722,
   "completed": 30,
   "phases": [
     {
@@ -139837,6 +139837,374 @@
       ],
       "depends_on": [
         "rbos-8732"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8734",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-iret-tf-single-step-gate",
+      "title": "Trap-flag single-step gating across IRET",
+      "goal": "Trap-flag single-step gating across IRET",
+      "accept": [
+        "ops-core/verify.sh x86-arch-iret-tf-single-step-gate exits 0"
+      ],
+      "depends_on": [
+        "rbos-8733"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8735",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vma-pkey-access-disable",
+      "title": "VMA protection-key tracking and PKRU access-disable faults",
+      "goal": "VMA protection-key tracking and PKRU access-disable faults",
+      "accept": [
+        "ops-core/verify.sh mm-vma-pkey-access-disable exits 0"
+      ],
+      "depends_on": [
+        "rbos-8734"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8736",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-sched-wait-pid-reexec",
+      "title": "PID-generation guarded wait and reap semantics",
+      "goal": "PID-generation guarded wait and reap semantics",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-wait-pid-reexec exits 0"
+      ],
+      "depends_on": [
+        "rbos-8735"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8737",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-input-event-filter-drop",
+      "title": "VirtIO input malformed-event filtering",
+      "goal": "VirtIO input malformed-event filtering",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-input-event-filter-drop exits 0"
+      ],
+      "depends_on": [
+        "rbos-8736"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8738",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-cq-phase-wrap-check",
+      "title": "NVMe completion-queue phase wrap and CID validation",
+      "goal": "NVMe completion-queue phase wrap and CID validation",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-cq-phase-wrap-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-8737"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8739",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-directory-htree-index-lookup",
+      "title": "Ext2 htree directory index lookup",
+      "goal": "Ext2 htree directory index lookup",
+      "accept": [
+        "ops-core/verify.sh ext2-directory-htree-index-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-8738"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8740",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-statx-mount-id-generation",
+      "title": "statx mount ID and inode generation reporting",
+      "goal": "statx mount ID and inode generation reporting",
+      "accept": [
+        "ops-core/verify.sh vfs-statx-mount-id-generation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8739"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8741",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-pthread-key-destructor-order",
+      "title": "pthread key destructor iteration and deletion semantics",
+      "goal": "pthread key destructor iteration and deletion semantics",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-key-destructor-order exits 0"
+      ],
+      "depends_on": [
+        "rbos-8740"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8742",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-pthread-rwlock-robust-einval",
+      "title": "pthread rwlock invalid-state and deadlock error semantics",
+      "goal": "pthread rwlock invalid-state and deadlock error semantics",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-rwlock-robust-einval exits 0"
+      ],
+      "depends_on": [
+        "rbos-8741"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8743",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-futex-requeue-smoke",
+      "title": "QEMU SMP futex requeue smoke test",
+      "goal": "QEMU SMP futex requeue smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-futex-requeue-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8742"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8744",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-xstate-compacted-save-init-opt",
+      "title": "Compacted XSAVE state save with init optimization",
+      "goal": "Compacted XSAVE state save with init optimization",
+      "accept": [
+        "ops-core/verify.sh x86-xstate-compacted-save-init-opt exits 0"
+      ],
+      "depends_on": [
+        "rbos-8743"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8745",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vma-stackgrowth-rlimit-guard",
+      "title": "Stack growth bounded by RLIMIT_STACK and guard gap",
+      "goal": "Stack growth bounded by RLIMIT_STACK and guard gap",
+      "accept": [
+        "ops-core/verify.sh mm-vma-stackgrowth-rlimit-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-8744"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8746",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-rename-exchange-rollback",
+      "title": "Rollback-safe atomic RENAME_EXCHANGE",
+      "goal": "Rollback-safe atomic RENAME_EXCHANGE",
+      "accept": [
+        "ops-core/verify.sh vfs-rename-exchange-rollback exits 0"
+      ],
+      "depends_on": [
+        "rbos-8745"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8747",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-inode-dtime-iversion-update",
+      "title": "Ext2 inode deletion time and change-attribute accounting",
+      "goal": "Ext2 inode deletion time and change-attribute accounting",
+      "accept": [
+        "ops-core/verify.sh ext2-inode-dtime-iversion-update exits 0"
+      ],
+      "depends_on": [
+        "rbos-8746"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8748",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-pthread-once-fork-reset",
+      "title": "Reset in-progress pthread_once state after fork",
+      "goal": "Reset in-progress pthread_once state after fork",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-once-fork-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-8747"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8749",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-pthread-once-fork-smoke",
+      "title": "QEMU SMP pthread_once fork smoke test",
+      "goal": "QEMU SMP pthread_once fork smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pthread-once-fork-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8748"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8750",
+      "tier": 2,
+      "layer": 1,
+      "component": "acpi-madt-iso-polarity-override",
+      "title": "Apply ACPI MADT interrupt source overrides to IOAPIC routing",
+      "goal": "Apply ACPI MADT interrupt source overrides to IOAPIC routing",
+      "accept": [
+        "ops-core/verify.sh acpi-madt-iso-polarity-override exits 0"
+      ],
+      "depends_on": [
+        "rbos-8749"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8751",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-anon-mapcount-underflow-guard",
+      "title": "Guard anonymous page mapcount transitions against underflow",
+      "goal": "Guard anonymous page mapcount transitions against underflow",
+      "accept": [
+        "ops-core/verify.sh mm-anon-mapcount-underflow-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-8750"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8752",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-ahci-port-cmd-timeout-abort",
+      "title": "Abort timed-out AHCI port commands and rebuild the command list",
+      "goal": "Abort timed-out AHCI port commands and rebuild the command list",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-port-cmd-timeout-abort exits 0"
+      ],
+      "depends_on": [
+        "rbos-8751"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8753",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-sysret-noncanonical-fallback",
+      "title": "Non-canonical SYSRET fallback handling",
+      "goal": "Non-canonical SYSRET fallback handling",
+      "accept": [
+        "ops-core/verify.sh x86-arch-sysret-noncanonical-fallback exits 0"
+      ],
+      "depends_on": [
+        "rbos-8752"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8754",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rx-mergeable-buffer",
+      "title": "Virtio-net mergeable RX buffer handling",
+      "goal": "Virtio-net mergeable RX buffer handling",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-mergeable-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-8753"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8755",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-linkat-follow-symlink",
+      "title": "linkat AT_SYMLINK_FOLLOW resolution",
+      "goal": "linkat AT_SYMLINK_FOLLOW resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-linkat-follow-symlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-8754"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8756",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-net-mergeable-rx-smoke",
+      "title": "QEMU virtio-net mergeable RX smoke test",
+      "goal": "QEMU virtio-net mergeable RX smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-net-mergeable-rx-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8755"
       ],
       "status": "pending",
       "timeout_min": 120
