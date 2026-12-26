@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10314,
+  "pending": 10333,
   "completed": 30,
   "phases": [
     {
@@ -165677,6 +165677,310 @@
       ],
       "depends_on": [
         "rbos-10347"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10349",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-boot-gdt-tss-ist-stack",
+      "title": "x86-64 per-CPU GDT/TSS with IST stacks for critical exceptions",
+      "goal": "x86-64 per-CPU GDT/TSS with IST stacks for critical exceptions",
+      "accept": [
+        "ops-core/verify.sh x86-boot-gdt-tss-ist-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-10348"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10350",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-msr-tsc-deadline-timer",
+      "title": "x86-64 TSC-deadline local APIC one-shot and periodic timer",
+      "goal": "x86-64 TSC-deadline local APIC one-shot and periodic timer",
+      "accept": [
+        "ops-core/verify.sh x86-msr-tsc-deadline-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-10349"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10351",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-numa-mempolicy-mbind",
+      "title": "NUMA memory policy with MPOL_BIND and mbind range enforcement",
+      "goal": "NUMA memory policy with MPOL_BIND and mbind range enforcement",
+      "accept": [
+        "ops-core/verify.sh mm-numa-mempolicy-mbind exits 0"
+      ],
+      "depends_on": [
+        "rbos-10350"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10352",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-cgroup-cpu-weight-share",
+      "title": "Cgroup v2 hierarchical CPU weight and bandwidth accounting",
+      "goal": "Cgroup v2 hierarchical CPU weight and bandwidth accounting",
+      "accept": [
+        "ops-core/verify.sh sched-cgroup-cpu-weight-share exits 0"
+      ],
+      "depends_on": [
+        "rbos-10351"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10353",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-hub-suspend-resume",
+      "title": "USB hub port suspend, remote wakeup, and selective resume lifecycle",
+      "goal": "USB hub port suspend, remote wakeup, and selective resume lifecycle",
+      "accept": [
+        "ops-core/verify.sh driver-usb-hub-suspend-resume exits 0"
+      ],
+      "depends_on": [
+        "rbos-10352"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10354",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-aer-firmware-first-recovery",
+      "title": "PCIe AER firmware-first error handling with GHES/APEI recovery",
+      "goal": "PCIe AER firmware-first error handling with GHES/APEI recovery",
+      "accept": [
+        "ops-core/verify.sh driver-pci-aer-firmware-first-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-10353"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10355",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-splice-pipe-socket-zerocopy",
+      "title": "Zero-copy splice between pipes and socket send/receive paths",
+      "goal": "Zero-copy splice between pipes and socket send/receive paths",
+      "accept": [
+        "ops-core/verify.sh vfs-splice-pipe-socket-zerocopy exits 0"
+      ],
+      "depends_on": [
+        "rbos-10354"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10356",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fhandle-export-mount-id-decode",
+      "title": "File-handle export decoding with mount ID and stale-handle validation",
+      "goal": "File-handle export decoding with mount ID and stale-handle validation",
+      "accept": [
+        "ops-core/verify.sh vfs-fhandle-export-mount-id-decode exits 0"
+      ],
+      "depends_on": [
+        "rbos-10355"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10357",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dynamic-linker-relro-bind-now",
+      "title": "Userland ELF dynamic linker with RELRO and BIND_NOW support",
+      "goal": "Userland ELF dynamic linker with RELRO and BIND_NOW support",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-linker-relro-bind-now exits 0"
+      ],
+      "depends_on": [
+        "rbos-10356"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10358",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-tcg-vhost-user-net-harness",
+      "title": "QEMU TCG vhost-user-net boot and packet-path harness",
+      "goal": "QEMU TCG vhost-user-net boot and packet-path harness",
+      "accept": [
+        "ops-core/verify.sh qemu-tcg-vhost-user-net-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-10357"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10359",
+      "tier": 2,
+      "layer": 2,
+      "component": "sched-idle-load-balance-pull",
+      "title": "Per-CPU runqueue idle balancing with pull-based migration",
+      "goal": "Per-CPU runqueue idle balancing with pull-based migration",
+      "accept": [
+        "ops-core/verify.sh sched-idle-load-balance-pull exits 0"
+      ],
+      "depends_on": [
+        "rbos-10358"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10360",
+      "tier": 2,
+      "layer": 3,
+      "component": "net-tcp-rto-backoff-retransmit",
+      "title": "TCP retransmission timeout with exponential backoff and fast retransmit",
+      "goal": "TCP retransmission timeout with exponential backoff and fast retransmit",
+      "accept": [
+        "ops-core/verify.sh net-tcp-rto-backoff-retransmit exits 0"
+      ],
+      "depends_on": [
+        "rbos-10359"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10361",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-futex-pi-requeue-chain",
+      "title": "Priority-inheritance futex requeue and unlock handling",
+      "goal": "Priority-inheritance futex requeue and unlock handling",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-pi-requeue-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-10360"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10362",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-elf-static-tls-tcb",
+      "title": "ELF static TLS initialization and thread control block setup",
+      "goal": "ELF static TLS initialization and thread control block setup",
+      "accept": [
+        "ops-core/verify.sh userland-elf-static-tls-tcb exits 0"
+      ],
+      "depends_on": [
+        "rbos-10361"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10363",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virtio-9p-shared-folder-smoke",
+      "title": "QEMU virtio-9p shared-folder boot and filesystem smoke test",
+      "goal": "QEMU virtio-9p shared-folder boot and filesystem smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-9p-shared-folder-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10362"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10364",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-mce-bank-scrubber",
+      "title": "x86 Machine-Check Bank Patrol Scrub and CMCI Thresholding",
+      "goal": "x86 Machine-Check Bank Patrol Scrub and CMCI Thresholding",
+      "accept": [
+        "ops-core/verify.sh x86-arch-mce-bank-scrubber exits 0"
+      ],
+      "depends_on": [
+        "rbos-10363"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10365",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-uffd-wp-fork-inherit",
+      "title": "Userfaultfd Write-Protect Inheritance and COW Ordering Across fork()",
+      "goal": "Userfaultfd Write-Protect Inheritance and COW Ordering Across fork()",
+      "accept": [
+        "ops-core/verify.sh mm-uffd-wp-fork-inherit exits 0"
+      ],
+      "depends_on": [
+        "rbos-10364"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10366",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rx-wakeup-coalesce",
+      "title": "VirtIO-Net RX Interrupt Wakeup Coalescing and Budgeted NAPI Drain",
+      "goal": "VirtIO-Net RX Interrupt Wakeup Coalescing and Budgeted NAPI Drain",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-wakeup-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-10365"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10367",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-net-rx-coalesce-smoke",
+      "title": "Deterministic QEMU VirtIO-Net RX Coalescing and Lossless-Drain Smoke Harness",
+      "goal": "Deterministic QEMU VirtIO-Net RX Coalescing and Lossless-Drain Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-net-rx-coalesce-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10366"
       ],
       "status": "pending",
       "timeout_min": 120
