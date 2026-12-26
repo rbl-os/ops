@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8857,
+  "pending": 8880,
   "completed": 30,
   "phases": [
     {
@@ -142365,6 +142365,374 @@
       ],
       "depends_on": [
         "rbos-8890"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8892",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-tsc-deadline-migration-rearm",
+      "title": "x86 TSC-deadline migration rearm",
+      "goal": "x86 TSC-deadline migration rearm",
+      "accept": [
+        "ops-core/verify.sh x86-tsc-deadline-migration-rearm exits 0"
+      ],
+      "depends_on": [
+        "rbos-8891"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8893",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-sev-snp-rmp-page-validation",
+      "title": "x86 SEV-SNP RMP page validation",
+      "goal": "x86 SEV-SNP RMP page validation",
+      "accept": [
+        "ops-core/verify.sh x86-sev-snp-rmp-page-validation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8892"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8894",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-mca-recovery-page-isolation",
+      "title": "MM MCA recovery page isolation",
+      "goal": "MM MCA recovery page isolation",
+      "accept": [
+        "ops-core/verify.sh mm-mca-recovery-page-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8893"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8895",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-owner-stack-depot",
+      "title": "MM page-owner stack depot",
+      "goal": "MM page-owner stack depot",
+      "accept": [
+        "ops-core/verify.sh mm-page-owner-stack-depot exits 0"
+      ],
+      "depends_on": [
+        "rbos-8894"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8896",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-perf-event-aux-output",
+      "title": "Kernel perf event AUX output",
+      "goal": "Kernel perf event AUX output",
+      "accept": [
+        "ops-core/verify.sh kernel-perf-event-aux-output exits 0"
+      ],
+      "depends_on": [
+        "rbos-8895"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8897",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-ats-invalidation-queue",
+      "title": "PCIe ATS invalidation queue",
+      "goal": "PCIe ATS invalidation queue",
+      "accept": [
+        "ops-core/verify.sh driver-pci-ats-invalidation-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8896"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8898",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ntb-p2p-doorbell",
+      "title": "NTB peer-to-peer doorbell driver",
+      "goal": "NTB peer-to-peer doorbell driver",
+      "accept": [
+        "ops-core/verify.sh driver-ntb-p2p-doorbell exits 0"
+      ],
+      "depends_on": [
+        "rbos-8897"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8899",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-move-locked-subtree",
+      "title": "VFS move of locked mount subtree",
+      "goal": "VFS move of locked mount subtree",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-move-locked-subtree exits 0"
+      ],
+      "depends_on": [
+        "rbos-8898"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8900",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dynamic-linker-ifunc-resolver",
+      "title": "Dynamic linker IFUNC resolver",
+      "goal": "Dynamic linker IFUNC resolver",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-linker-ifunc-resolver exits 0"
+      ],
+      "depends_on": [
+        "rbos-8899"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8901",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-mca-recovery-smoke",
+      "title": "QEMU MCA recovery smoke harness",
+      "goal": "QEMU MCA recovery smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-mca-recovery-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8900"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8902",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-intel-pstate-hwp-epp",
+      "title": "Intel P-State HWP and EPP CPU Frequency Control",
+      "goal": "Intel P-State HWP and EPP CPU Frequency Control",
+      "accept": [
+        "ops-core/verify.sh x86-intel-pstate-hwp-epp exits 0"
+      ],
+      "depends_on": [
+        "rbos-8901"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8903",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-uncore-cbox-pmu",
+      "title": "x86 Uncore C-Box PMU Discovery and Perf Counters",
+      "goal": "x86 Uncore C-Box PMU Discovery and Perf Counters",
+      "accept": [
+        "ops-core/verify.sh x86-uncore-cbox-pmu exits 0"
+      ],
+      "depends_on": [
+        "rbos-8902"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8904",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-init-on-alloc-zeroing",
+      "title": "Allocator Zero-on-Allocate and Zero-on-Free Hardening",
+      "goal": "Allocator Zero-on-Allocate and Zero-on-Free Hardening",
+      "accept": [
+        "ops-core/verify.sh mm-init-on-alloc-zeroing exits 0"
+      ],
+      "depends_on": [
+        "rbos-8903"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8905",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-fprobe-dynamic-probe",
+      "title": "Fprobe Function Entry and Exit Probe Framework",
+      "goal": "Fprobe Function Entry and Exit Probe Framework",
+      "accept": [
+        "ops-core/verify.sh kernel-fprobe-dynamic-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-8904"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8906",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-cxl-region-decoder",
+      "title": "CXL Host Bridge Decoder Enumeration and Region Programming",
+      "goal": "CXL Host Bridge Decoder Enumeration and Region Programming",
+      "accept": [
+        "ops-core/verify.sh driver-cxl-region-decoder exits 0"
+      ],
+      "depends_on": [
+        "rbos-8905"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8907",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-mdio-phy-discovery",
+      "title": "MDIO Bus and Clause 22/45 PHY Link Management",
+      "goal": "MDIO Bus and Clause 22/45 PHY Link Management",
+      "accept": [
+        "ops-core/verify.sh driver-mdio-phy-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-8906"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8908",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-ecryptfs-stacked-crypto",
+      "title": "eCryptfs Stacked Encrypted Filesystem with Per-File Keys",
+      "goal": "eCryptfs Stacked Encrypted Filesystem with Per-File Keys",
+      "accept": [
+        "ops-core/verify.sh vfs-ecryptfs-stacked-crypto exits 0"
+      ],
+      "depends_on": [
+        "rbos-8907"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8909",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-rbos-ecryptfs-mount-helper",
+      "title": "eCryptfs Mount Helper and Passphrase Key Loading",
+      "goal": "eCryptfs Mount Helper and Passphrase Key Loading",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-ecryptfs-mount-helper exits 0"
+      ],
+      "depends_on": [
+        "rbos-8908"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8910",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ecryptfs-stacked-smoke",
+      "title": "Headless QEMU eCryptfs Encrypted File Roundtrip Smoke Test",
+      "goal": "Headless QEMU eCryptfs Encrypted File Roundtrip Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ecryptfs-stacked-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8909"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8911",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-hpet-clockevent-fallback",
+      "title": "HPET Main Counter and Per-CPU Clockevent Fallback",
+      "goal": "HPET Main Counter and Per-CPU Clockevent Fallback",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-clockevent-fallback exits 0"
+      ],
+      "depends_on": [
+        "rbos-8910"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8912",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-dma-coherent-pool",
+      "title": "Coherent DMA Buffer Pool and Streaming Mapping Helpers",
+      "goal": "Coherent DMA Buffer Pool and Streaming Mapping Helpers",
+      "accept": [
+        "ops-core/verify.sh mm-dma-coherent-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-8911"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8913",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-iommu-domain",
+      "title": "VirtIO IOMMU Domain, Mapping and Invalidation Queue",
+      "goal": "VirtIO IOMMU Domain, Mapping and Invalidation Queue",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-iommu-domain exits 0"
+      ],
+      "depends_on": [
+        "rbos-8912"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8914",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-iommu-smoke",
+      "title": "Headless QEMU VirtIO IOMMU DMA Isolation Smoke Harness",
+      "goal": "Headless QEMU VirtIO IOMMU DMA Isolation Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-iommu-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8913"
       ],
       "status": "pending",
       "timeout_min": 120
