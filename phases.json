@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8611,
+  "pending": 8633,
   "completed": 30,
   "phases": [
     {
@@ -138429,6 +138429,358 @@
       ],
       "depends_on": [
         "rbos-8644"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8646",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-fsgsbase-context-switch",
+      "title": "Enable FSGSBASE and preserve user FS/GS bases across context switches",
+      "goal": "Enable FSGSBASE and preserve user FS/GS bases across context switches",
+      "accept": [
+        "ops-core/verify.sh x86-fsgsbase-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-8645"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8647",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-page-reclaim",
+      "title": "Reclaim empty page-table pages on unmap and address-space teardown",
+      "goal": "Reclaim empty page-table pages on unmap and address-space teardown",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-page-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8646"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8648",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-deferred-workqueue-drain",
+      "title": "Ordered deferred workqueue with flush and cancellation semantics",
+      "goal": "Ordered deferred workqueue with flush and cancellation semantics",
+      "accept": [
+        "ops-core/verify.sh kernel-deferred-workqueue-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-8647"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8649",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-port-command-issue",
+      "title": "Issue AHCI port commands and recover from command failures",
+      "goal": "Issue AHCI port commands and recover from command failures",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-port-command-issue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8648"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8650",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-e1000-legacy-tx-descriptor-ring",
+      "title": "Transmit Ethernet frames through the e1000 legacy TX descriptor ring",
+      "goal": "Transmit Ethernet frames through the e1000 legacy TX descriptor ring",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-legacy-tx-descriptor-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-8649"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8651",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext2-bitmap-block-allocation",
+      "title": "Allocate and free ext2 data blocks through block bitmaps and group descriptors",
+      "goal": "Allocate and free ext2 data blocks through block bitmaps and group descriptors",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-bitmap-block-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8650"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8652",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-openat2-cached-path-walk",
+      "title": "Resolve openat2 paths using the VFS dentry cache",
+      "goal": "Resolve openat2 paths using the VFS dentry cache",
+      "accept": [
+        "ops-core/verify.sh vfs-openat2-cached-path-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-8651"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8653",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-shell-here-string-redirection",
+      "title": "Support here-string redirection in the Redblue userland shell",
+      "goal": "Support here-string redirection in the Redblue userland shell",
+      "accept": [
+        "ops-core/verify.sh userland-shell-here-string-redirection exits 0"
+      ],
+      "depends_on": [
+        "rbos-8652"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8654",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-mq-message-ipc",
+      "title": "Implement POSIX message queues backed by the VFS mqueue namespace",
+      "goal": "Implement POSIX message queues backed by the VFS mqueue namespace",
+      "accept": [
+        "ops-core/verify.sh userland-posix-mq-message-ipc exits 0"
+      ],
+      "depends_on": [
+        "rbos-8653"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8655",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-rootfs-reboot-persistence",
+      "title": "QEMU reboot persistence smoke test for ext2 root filesystem writes",
+      "goal": "QEMU reboot persistence smoke test for ext2 root filesystem writes",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-rootfs-reboot-persistence exits 0"
+      ],
+      "depends_on": [
+        "rbos-8654"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8656",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-ist-guard-page-containment",
+      "title": "x86-64 IST Guard Page Fault Containment",
+      "goal": "x86-64 IST Guard Page Fault Containment",
+      "accept": [
+        "ops-core/verify.sh x86-ist-guard-page-containment exits 0"
+      ],
+      "depends_on": [
+        "rbos-8655"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8657",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-slab-freelist-randomization",
+      "title": "SLAB Freelist Randomization and Redzone Verification",
+      "goal": "SLAB Freelist Randomization and Redzone Verification",
+      "accept": [
+        "ops-core/verify.sh mm-slab-freelist-randomization exits 0"
+      ],
+      "depends_on": [
+        "rbos-8656"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8658",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-deadline-inheritance-boost",
+      "title": "Scheduler Deadline Inheritance for RT Mutex Waiters",
+      "goal": "Scheduler Deadline Inheritance for RT Mutex Waiters",
+      "accept": [
+        "ops-core/verify.sh sched-deadline-inheritance-boost exits 0"
+      ],
+      "depends_on": [
+        "rbos-8657"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8659",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-ahci-command-slot-reclaim",
+      "title": "AHCI Command Slot Reclaim and Error Recovery",
+      "goal": "AHCI Command Slot Reclaim and Error Recovery",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-command-slot-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8658"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8660",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dentry-hash-collision-chain",
+      "title": "VFS Dentry Hash Collision Chain and LRU Shrink",
+      "goal": "VFS Dentry Hash Collision Chain and LRU Shrink",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-hash-collision-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-8659"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8661",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-pipe-ring-splice-transfer",
+      "title": "VFS Pipe Ring Splice-to-File Transfer",
+      "goal": "VFS Pipe Ring Splice-to-File Transfer",
+      "accept": [
+        "ops-core/verify.sh vfs-pipe-ring-splice-transfer exits 0"
+      ],
+      "depends_on": [
+        "rbos-8660"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8662",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-shell-arithmetic-expansion",
+      "title": "Userland Shell Arithmetic Expansion Parser",
+      "goal": "Userland Shell Arithmetic Expansion Parser",
+      "accept": [
+        "ops-core/verify.sh userland-shell-arithmetic-expansion exits 0"
+      ],
+      "depends_on": [
+        "rbos-8661"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8663",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-futex-requeue-pi-chain",
+      "title": "Userland Futex Requeue and PI Wait Chain",
+      "goal": "Userland Futex Requeue and PI Wait Chain",
+      "accept": [
+        "ops-core/verify.sh userland-futex-requeue-pi-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-8662"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8664",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-block-io-stress-smoke",
+      "title": "QEMU VirtIO Block I/O Stress Smoke Harness",
+      "goal": "QEMU VirtIO Block I/O Stress Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-block-io-stress-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8663"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8665",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-load-balance-periodic-pull",
+      "title": "Periodic cross-CPU load balancing with idle-pull and migration",
+      "goal": "Periodic cross-CPU load balancing with idle-pull and migration",
+      "accept": [
+        "ops-core/verify.sh sched-load-balance-periodic-pull exits 0"
+      ],
+      "depends_on": [
+        "rbos-8664"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8666",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext2-truncate-block-reclaim",
+      "title": "Ext2 truncate and indirect block reclamation",
+      "goal": "Ext2 truncate and indirect block reclamation",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-truncate-block-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8665"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8667",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-shell-command-substitution",
+      "title": "POSIX shell command substitution and exit-status propagation",
+      "goal": "POSIX shell command substitution and exit-status propagation",
+      "accept": [
+        "ops-core/verify.sh userland-shell-command-substitution exits 0"
+      ],
+      "depends_on": [
+        "rbos-8666"
       ],
       "status": "pending",
       "timeout_min": 120
