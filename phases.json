@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9357,
+  "pending": 9377,
   "completed": 30,
   "phases": [
     {
@@ -150365,6 +150365,326 @@
       ],
       "depends_on": [
         "rbos-9390"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9392",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-paging-kernel-higher-half-map",
+      "title": "Kernel Higher-Half Direct Map and Page-Table Bootstrap",
+      "goal": "Kernel Higher-Half Direct Map and Page-Table Bootstrap",
+      "accept": [
+        "ops-core/verify.sh x86-paging-kernel-higher-half-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-9391"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9393",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-physical-frame-zeroing-allocator",
+      "title": "Zeroed Physical Frame Allocator with Refcount and Free-List Guarding",
+      "goal": "Zeroed Physical Frame Allocator with Refcount and Free-List Guarding",
+      "accept": [
+        "ops-core/verify.sh mm-physical-frame-zeroing-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-9392"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9394",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-timer-tick-preemption",
+      "title": "APIC Timer Tick Preemption and Scheduler Accounting",
+      "goal": "APIC Timer Tick Preemption and Scheduler Accounting",
+      "accept": [
+        "ops-core/verify.sh kernel-timer-tick-preemption exits 0"
+      ],
+      "depends_on": [
+        "rbos-9393"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9395",
+      "tier": 2,
+      "layer": 3,
+      "component": "pci-msix-table-mask-programming",
+      "title": "PCI MSI-X Table Vector Masking and Unmask-On-Enable",
+      "goal": "PCI MSI-X Table Vector Masking and Unmask-On-Enable",
+      "accept": [
+        "ops-core/verify.sh pci-msix-table-mask-programming exits 0"
+      ],
+      "depends_on": [
+        "rbos-9394"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9396",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-tx-queue-dma-reclaim",
+      "title": "VirtIO-Net TX Descriptor Reclaim and DMA Buffer Lifecycle",
+      "goal": "VirtIO-Net TX Descriptor Reclaim and DMA Buffer Lifecycle",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-tx-queue-dma-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9395"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9397",
+      "tier": 2,
+      "layer": 4,
+      "component": "ahci-port-reset-identify",
+      "title": "AHCI Port COMRESET Recovery and IDENTIFY DEVICE Discovery",
+      "goal": "AHCI Port COMRESET Recovery and IDENTIFY DEVICE Discovery",
+      "accept": [
+        "ops-core/verify.sh ahci-port-reset-identify exits 0"
+      ],
+      "depends_on": [
+        "rbos-9396"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9398",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-path-lookup-dotdot-escape",
+      "title": "VFS Path Resolution Root-Escape Prevention and Normalization",
+      "goal": "VFS Path Resolution Root-Escape Prevention and Normalization",
+      "accept": [
+        "ops-core/verify.sh vfs-path-lookup-dotdot-escape exits 0"
+      ],
+      "depends_on": [
+        "rbos-9397"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9399",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-file-write-block-allocation",
+      "title": "Ext2 File Write Path with Block and Bitmap Allocation",
+      "goal": "Ext2 File Write Path with Block and Bitmap Allocation",
+      "accept": [
+        "ops-core/verify.sh ext2-file-write-block-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9398"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9400",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dynamic-loader-auxv-tls",
+      "title": "ELF64 Dynamic Loader Auxiliary Vector and TLS Initialization",
+      "goal": "ELF64 Dynamic Loader Auxiliary Vector and TLS Initialization",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-loader-auxv-tls exits 0"
+      ],
+      "depends_on": [
+        "rbos-9399"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9401",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-acpi-madt-topology-test",
+      "title": "QEMU SMP ACPI MADT Topology Boot Self-Test Harness",
+      "goal": "QEMU SMP ACPI MADT Topology Boot Self-Test Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-acpi-madt-topology-test exits 0"
+      ],
+      "depends_on": [
+        "rbos-9400"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9402",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-idt-vector-table-install",
+      "title": "Install x86-64 IDT with exception and IRQ vector stubs",
+      "goal": "Install x86-64 IDT with exception and IRQ vector stubs",
+      "accept": [
+        "ops-core/verify.sh x86-idt-vector-table-install exits 0"
+      ],
+      "depends_on": [
+        "rbos-9401"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9403",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-syscall-msr-entry-stub",
+      "title": "Enable SYSCALL/SYSRET MSR entry path with register-frame ABI",
+      "goal": "Enable SYSCALL/SYSRET MSR entry path with register-frame ABI",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-msr-entry-stub exits 0"
+      ],
+      "depends_on": [
+        "rbos-9402"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9404",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-scheduler-context-switch",
+      "title": "Add round-robin runqueue and callee-saved context switch",
+      "goal": "Add round-robin runqueue and callee-saved context switch",
+      "accept": [
+        "ops-core/verify.sh kernel-scheduler-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9403"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9405",
+      "tier": 1,
+      "layer": 4,
+      "component": "pci-config-space-bar-probe",
+      "title": "Enumerate PCI configuration space and size BARs",
+      "goal": "Enumerate PCI configuration space and size BARs",
+      "accept": [
+        "ops-core/verify.sh pci-config-space-bar-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-9404"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9406",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-e1000-rx-descriptor-ring",
+      "title": "Implement e1000 RX descriptor ring with interrupt-driven packet receive",
+      "goal": "Implement e1000 RX descriptor ring with interrupt-driven packet receive",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-rx-descriptor-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-9405"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9407",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-table-path-walk",
+      "title": "Resolve paths across mount points with mount table",
+      "goal": "Resolve paths across mount points with mount table",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-table-path-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-9406"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9408",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-elf64-static-exec",
+      "title": "Load and execute static ELF64 user binaries",
+      "goal": "Load and execute static ELF64 user binaries",
+      "accept": [
+        "ops-core/verify.sh userland-elf64-static-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-9407"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9409",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-serial-console-smoke-test",
+      "title": "Add QEMU serial-console smoke test harness for boot milestones",
+      "goal": "Add QEMU serial-console smoke test harness for boot milestones",
+      "accept": [
+        "ops-core/verify.sh qemu-serial-console-smoke-test exits 0"
+      ],
+      "depends_on": [
+        "rbos-9408"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9410",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-paging-range-tlb-shootdown-vec",
+      "title": "Range-Based TLB Shootdown with PCID and Per-CPU Targeting",
+      "goal": "Range-Based TLB Shootdown with PCID and Per-CPU Targeting",
+      "accept": [
+        "ops-core/verify.sh x86-paging-range-tlb-shootdown-vec exits 0"
+      ],
+      "depends_on": [
+        "rbos-9409"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9411",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-page-cache-dirty-ratio-writeback",
+      "title": "Dirty Page Ratio Throttling and Background Writeback Coordination",
+      "goal": "Dirty Page Ratio Throttling and Background Writeback Coordination",
+      "accept": [
+        "ops-core/verify.sh kernel-page-cache-dirty-ratio-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-9410"
       ],
       "status": "pending",
       "timeout_min": 120
