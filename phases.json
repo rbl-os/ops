@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8652,
+  "pending": 8675,
   "completed": 30,
   "phases": [
     {
@@ -139085,6 +139085,374 @@
       ],
       "depends_on": [
         "rbos-8685"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8687",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-ioapic-redirect-mask",
+      "title": "x86 IOAPIC Redirection Entry Programming and Masking",
+      "goal": "x86 IOAPIC Redirection Entry Programming and Masking",
+      "accept": [
+        "ops-core/verify.sh x86-ioapic-redirect-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-8686"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8688",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kfence-guard-allocation",
+      "title": "KFENCE-Style Guarded Allocation Sampler",
+      "goal": "KFENCE-Style Guarded Allocation Sampler",
+      "accept": [
+        "ops-core/verify.sh mm-kfence-guard-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8687"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8689",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-eevdf-eligibility-order",
+      "title": "EEVDF Eligibility Ordering and Virtual Deadline Selection",
+      "goal": "EEVDF Eligibility Ordering and Virtual Deadline Selection",
+      "accept": [
+        "ops-core/verify.sh sched-eevdf-eligibility-order exits 0"
+      ],
+      "depends_on": [
+        "rbos-8688"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8690",
+      "tier": 2,
+      "layer": 4,
+      "component": "e1000-rx-descriptor-reclaim",
+      "title": "e1000 RX Descriptor Reclaim and Buffer Refill",
+      "goal": "e1000 RX Descriptor Reclaim and Buffer Refill",
+      "accept": [
+        "ops-core/verify.sh e1000-rx-descriptor-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8689"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8691",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-balloon-page-free",
+      "title": "VirtIO-Balloon Page Deflation and Memory Reclaim",
+      "goal": "VirtIO-Balloon Page Deflation and Memory Reclaim",
+      "accept": [
+        "ops-core/verify.sh virtio-balloon-page-free exits 0"
+      ],
+      "depends_on": [
+        "rbos-8690"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8692",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-renameat2-exchange-swap",
+      "title": "VFS renameat2 RENAME_EXCHANGE Atomic Swap",
+      "goal": "VFS renameat2 RENAME_EXCHANGE Atomic Swap",
+      "accept": [
+        "ops-core/verify.sh vfs-renameat2-exchange-swap exits 0"
+      ],
+      "depends_on": [
+        "rbos-8691"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8693",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-xattr-block-storage",
+      "title": "Ext2 Extended Attribute Block Storage and Retrieval",
+      "goal": "Ext2 Extended Attribute Block Storage and Retrieval",
+      "accept": [
+        "ops-core/verify.sh ext2-xattr-block-storage exits 0"
+      ],
+      "depends_on": [
+        "rbos-8692"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8694",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-dlopen-symbol-scope",
+      "title": "Userland dlopen Symbol Scope and Dependency Loading",
+      "goal": "Userland dlopen Symbol Scope and Dependency Loading",
+      "accept": [
+        "ops-core/verify.sh userland-dlopen-symbol-scope exits 0"
+      ],
+      "depends_on": [
+        "rbos-8693"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8695",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ioapic-rng-smoke",
+      "title": "QEMU Smoke Test for IOAPIC Routing and VirtIO-RNG",
+      "goal": "QEMU Smoke Test for IOAPIC Routing and VirtIO-RNG",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ioapic-rng-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8694"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8696",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-ioapic-eoi-broadcast",
+      "title": "IOAPIC EOI broadcast and remote IRR clearing",
+      "goal": "IOAPIC EOI broadcast and remote IRR clearing",
+      "accept": [
+        "ops-core/verify.sh x86-ioapic-eoi-broadcast exits 0"
+      ],
+      "depends_on": [
+        "rbos-8695"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8697",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vma-split-merge-coalesce",
+      "title": "VMA boundary split and adjacent VMA coalescing",
+      "goal": "VMA boundary split and adjacent VMA coalescing",
+      "accept": [
+        "ops-core/verify.sh mm-vma-split-merge-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-8696"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8698",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-runqueue-min-vruntime",
+      "title": "Augmented runqueue minimum-vruntime selection",
+      "goal": "Augmented runqueue minimum-vruntime selection",
+      "accept": [
+        "ops-core/verify.sh sched-runqueue-min-vruntime exits 0"
+      ],
+      "depends_on": [
+        "rbos-8697"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8699",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-fis-receive-d2h",
+      "title": "AHCI D2H Register FIS receive and command completion",
+      "goal": "AHCI D2H Register FIS receive and command completion",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-fis-receive-d2h exits 0"
+      ],
+      "depends_on": [
+        "rbos-8698"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8700",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-e1000-tx-descriptor-writeback",
+      "title": "E1000 legacy transmit descriptor writeback and reclaim",
+      "goal": "E1000 legacy transmit descriptor writeback and reclaim",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-tx-descriptor-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-8699"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8701",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-renameat2-noreplace",
+      "title": "renameat2 RENAME_NOREPLACE atomic semantics",
+      "goal": "renameat2 RENAME_NOREPLACE atomic semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-renameat2-noreplace exits 0"
+      ],
+      "depends_on": [
+        "rbos-8700"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8702",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fallocate-allocate-range",
+      "title": "fallocate mode-0 range allocation",
+      "goal": "fallocate mode-0 range allocation",
+      "accept": [
+        "ops-core/verify.sh vfs-fallocate-allocate-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-8701"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8703",
+      "tier": 1,
+      "layer": 5,
+      "component": "ext2-inline-fast-symlink",
+      "title": "Ext2 inline fast symlink storage and readlink",
+      "goal": "Ext2 inline fast symlink storage and readlink",
+      "accept": [
+        "ops-core/verify.sh ext2-inline-fast-symlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-8702"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8704",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-pthread-atfork-handlers",
+      "title": "pthread_atfork registration and ordered fork handlers",
+      "goal": "pthread_atfork registration and ordered fork handlers",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-atfork-handlers exits 0"
+      ],
+      "depends_on": [
+        "rbos-8703"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8705",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ahci-fis-smoke",
+      "title": "QEMU AHCI D2H FIS boot and block-read smoke test",
+      "goal": "QEMU AHCI D2H FIS boot and block-read smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ahci-fis-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8704"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8706",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-demand-zero-fault",
+      "title": "Demand-zero anonymous VMA page fault handling",
+      "goal": "Demand-zero anonymous VMA page fault handling",
+      "accept": [
+        "ops-core/verify.sh mm-demand-zero-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-8705"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8707",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-inode-bitmap-alloc",
+      "title": "Ext2 inode bitmap allocation and free accounting",
+      "goal": "Ext2 inode bitmap allocation and free accounting",
+      "accept": [
+        "ops-core/verify.sh ext2-inode-bitmap-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-8706"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8708",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-pthread-cond-timedwait",
+      "title": "Userland pthread condition variable timed wait",
+      "goal": "Userland pthread condition variable timed wait",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-cond-timedwait exits 0"
+      ],
+      "depends_on": [
+        "rbos-8707"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8709",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-pthread-cond-smoke",
+      "title": "QEMU pthread condition variable smoke harness",
+      "goal": "QEMU pthread condition variable smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pthread-cond-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8708"
       ],
       "status": "pending",
       "timeout_min": 120
