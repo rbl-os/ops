@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9741,
+  "pending": 9756,
   "completed": 30,
   "phases": [
     {
@@ -156509,6 +156509,246 @@
       ],
       "depends_on": [
         "rbos-9774"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9776",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-gdt-tss-ist-stacks",
+      "title": "GDT/TSS and IST exception stacks for x86-64",
+      "goal": "GDT/TSS and IST exception stacks for x86-64",
+      "accept": [
+        "ops-core/verify.sh kernel-gdt-tss-ist-stacks exits 0"
+      ],
+      "depends_on": [
+        "rbos-9775"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9777",
+      "tier": 1,
+      "layer": 2,
+      "component": "mem-cow-fork-faults",
+      "title": "Copy-on-write page faults for fork",
+      "goal": "Copy-on-write page faults for fork",
+      "accept": [
+        "ops-core/verify.sh mem-cow-fork-faults exits 0"
+      ],
+      "depends_on": [
+        "rbos-9776"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9778",
+      "tier": 1,
+      "layer": 2,
+      "component": "sched-priority-runqueue-preempt",
+      "title": "Per-CPU priority runqueue and timer preemption",
+      "goal": "Per-CPU priority runqueue and timer preemption",
+      "accept": [
+        "ops-core/verify.sh sched-priority-runqueue-preempt exits 0"
+      ],
+      "depends_on": [
+        "rbos-9777"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9779",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dirty-page-writeback-flusher",
+      "title": "Periodic dirty page writeback and fsync flusher",
+      "goal": "Periodic dirty page writeback and fsync flusher",
+      "accept": [
+        "ops-core/verify.sh vfs-dirty-page-writeback-flusher exits 0"
+      ],
+      "depends_on": [
+        "rbos-9778"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9780",
+      "tier": 1,
+      "layer": 5,
+      "component": "elf-loader-auxv-tls-init",
+      "title": "ELF auxv, TLS setup, and process init hooks",
+      "goal": "ELF auxv, TLS setup, and process init hooks",
+      "accept": [
+        "ops-core/verify.sh elf-loader-auxv-tls-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-9779"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9781",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-ap-startup-smoke",
+      "title": "QEMU SMP application processor startup smoke test",
+      "goal": "QEMU SMP application processor startup smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-ap-startup-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9780"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9782",
+      "tier": 2,
+      "layer": 2,
+      "component": "vm-per-process-address-space",
+      "title": "Per-Process Address Spaces with Kernel Physmap & W^X Isolation",
+      "goal": "Per-Process Address Spaces with Kernel Physmap & W^X Isolation",
+      "accept": [
+        "ops-core/verify.sh vm-per-process-address-space exits 0"
+      ],
+      "depends_on": [
+        "rbos-9781"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9783",
+      "tier": 2,
+      "layer": 2,
+      "component": "heap-slab-percpu-magazines",
+      "title": "Slab Allocator with Per-CPU Magazines & Debug Canaries",
+      "goal": "Slab Allocator with Per-CPU Magazines & Debug Canaries",
+      "accept": [
+        "ops-core/verify.sh heap-slab-percpu-magazines exits 0"
+      ],
+      "depends_on": [
+        "rbos-9782"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9784",
+      "tier": 2,
+      "layer": 4,
+      "component": "ahci-sata-port-dma",
+      "title": "AHCI SATA Port DMA, NCQ & Hotplug",
+      "goal": "AHCI SATA Port DMA, NCQ & Hotplug",
+      "accept": [
+        "ops-core/verify.sh ahci-sata-port-dma exits 0"
+      ],
+      "depends_on": [
+        "rbos-9783"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9785",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-net-multiqueue-steering",
+      "title": "VirtIO-Net Multiqueue Queues & Flow Steering",
+      "goal": "VirtIO-Net Multiqueue Queues & Flow Steering",
+      "accept": [
+        "ops-core/verify.sh virtio-net-multiqueue-steering exits 0"
+      ],
+      "depends_on": [
+        "rbos-9784"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9786",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-file-lock-manager",
+      "title": "POSIX Advisory File Locks & Deadlock Detection",
+      "goal": "POSIX Advisory File Locks & Deadlock Detection",
+      "accept": [
+        "ops-core/verify.sh vfs-file-lock-manager exits 0"
+      ],
+      "depends_on": [
+        "rbos-9785"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9787",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-symlink-loop-resolution",
+      "title": "Symlink Resolution, Loop Limits & Mount Crossing",
+      "goal": "Symlink Resolution, Loop Limits & Mount Crossing",
+      "accept": [
+        "ops-core/verify.sh vfs-symlink-loop-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-9786"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9788",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-wx-nx-page-protection",
+      "title": "Enforce W^X and NX protections on kernel page tables",
+      "goal": "Enforce W^X and NX protections on kernel page tables",
+      "accept": [
+        "ops-core/verify.sh x86-wx-nx-page-protection exits 0"
+      ],
+      "depends_on": [
+        "rbos-9787"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9789",
+      "tier": 1,
+      "layer": 4,
+      "component": "ahci-sata-identify-device",
+      "title": "AHCI SATA IDENTIFY DEVICE and capacity discovery",
+      "goal": "AHCI SATA IDENTIFY DEVICE and capacity discovery",
+      "accept": [
+        "ops-core/verify.sh ahci-sata-identify-device exits 0"
+      ],
+      "depends_on": [
+        "rbos-9788"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9790",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-signal-delivery-sigreturn",
+      "title": "POSIX signal delivery frames and sigreturn",
+      "goal": "POSIX signal delivery frames and sigreturn",
+      "accept": [
+        "ops-core/verify.sh userland-signal-delivery-sigreturn exits 0"
+      ],
+      "depends_on": [
+        "rbos-9789"
       ],
       "status": "pending",
       "timeout_min": 120
