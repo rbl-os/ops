@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10174,
+  "pending": 10198,
   "completed": 30,
   "phases": [
     {
@@ -163437,6 +163437,390 @@
       ],
       "depends_on": [
         "rbos-10207"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10209",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-slab-kmalloc-kfree-caches",
+      "title": "Slab allocator caches for kmalloc/kfree",
+      "goal": "Slab allocator caches for kmalloc/kfree",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-kmalloc-kfree-caches exits 0"
+      ],
+      "depends_on": [
+        "rbos-10208"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10210",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-vmalloc-ioremap-guard",
+      "title": "vmalloc and ioremap mappings with guard pages",
+      "goal": "vmalloc and ioremap mappings with guard pages",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-vmalloc-ioremap-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-10209"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10211",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-smp-migration-load-balance",
+      "title": "SMP task migration and load balancing",
+      "goal": "SMP task migration and load balancing",
+      "accept": [
+        "ops-core/verify.sh sched-smp-migration-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-10210"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10212",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-fork-cow-process-reap",
+      "title": "Process fork with copy-on-write and reaping",
+      "goal": "Process fork with copy-on-write and reaping",
+      "accept": [
+        "ops-core/verify.sh kernel-fork-cow-process-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-10211"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10213",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-flush-ordering",
+      "title": "VirtIO block write and flush ordering",
+      "goal": "VirtIO block write and flush ordering",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-flush-ordering exits 0"
+      ],
+      "depends_on": [
+        "rbos-10212"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10214",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-e1000-tx-irq-reclaim",
+      "title": "E1000 transmit ring with interrupt reclaim",
+      "goal": "E1000 transmit ring with interrupt reclaim",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-tx-irq-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-10213"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10215",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-writable-inode-bitmap",
+      "title": "Writable Ext2 inode and block allocation",
+      "goal": "Writable Ext2 inode and block allocation",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-writable-inode-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-10214"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10216",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-namespace-bind-move",
+      "title": "Mount namespaces with bind mounts and moves",
+      "goal": "Mount namespaces with bind mounts and moves",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-namespace-bind-move exits 0"
+      ],
+      "depends_on": [
+        "rbos-10215"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10217",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf-dyn-ldso-reloc",
+      "title": "ELF64 dynamic linker and relocation runtime",
+      "goal": "ELF64 dynamic linker and relocation runtime",
+      "accept": [
+        "ops-core/verify.sh userland-elf-dyn-ldso-reloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-10216"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10218",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-ext2-userland-shell",
+      "title": "QEMU SMP ext2 userland shell integration test",
+      "goal": "QEMU SMP ext2 userland shell integration test",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-ext2-userland-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-10217"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10219",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-multiboot2-boot-protocol",
+      "title": "Multiboot2 Boot Information Parsing",
+      "goal": "Multiboot2 Boot Information Parsing",
+      "accept": [
+        "ops-core/verify.sh kernel-multiboot2-boot-protocol exits 0"
+      ],
+      "depends_on": [
+        "rbos-10218"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10220",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-early-serial-console",
+      "title": "Early 16550 Serial Console Output",
+      "goal": "Early 16550 Serial Console Output",
+      "accept": [
+        "ops-core/verify.sh kernel-early-serial-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-10219"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10221",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-physical-memory-map-parse",
+      "title": "x86 Physical Memory Map and Reserved Region Accounting",
+      "goal": "x86 Physical Memory Map and Reserved Region Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-physical-memory-map-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-10220"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10222",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-interrupt-stack-switch",
+      "title": "TSS IST and Interrupt Stack Switching",
+      "goal": "TSS IST and Interrupt Stack Switching",
+      "accept": [
+        "ops-core/verify.sh kernel-interrupt-stack-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-10221"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10223",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-serial-16550-line-config",
+      "title": "16550 UART Line Configuration and Flow Control",
+      "goal": "16550 UART Line Configuration and Flow Control",
+      "accept": [
+        "ops-core/verify.sh driver-serial-16550-line-config exits 0"
+      ],
+      "depends_on": [
+        "rbos-10222"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10224",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-ps2-mouse-packet-decode",
+      "title": "PS/2 Mouse Packet Decode and Event Queue",
+      "goal": "PS/2 Mouse Packet Decode and Event Queue",
+      "accept": [
+        "ops-core/verify.sh driver-ps2-mouse-packet-decode exits 0"
+      ],
+      "depends_on": [
+        "rbos-10223"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10225",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-identify-read",
+      "title": "AHCI IDENTIFY DEVICE Command Execution",
+      "goal": "AHCI IDENTIFY DEVICE Command Execution",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-identify-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-10224"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10226",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-path-cwd-resolution",
+      "title": "VFS Absolute and Relative Path Resolution",
+      "goal": "VFS Absolute and Relative Path Resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-path-cwd-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-10225"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10227",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-elf64-auxv-stack",
+      "title": "ELF64 Program Entry Stack and Auxiliary Vector Setup",
+      "goal": "ELF64 Program Entry Stack and Auxiliary Vector Setup",
+      "accept": [
+        "ops-core/verify.sh userland-elf64-auxv-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-10226"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10228",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-shell-smoke",
+      "title": "QEMU SMP Boot to Userland Shell Smoke Suite",
+      "goal": "QEMU SMP Boot to Userland Shell Smoke Suite",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-shell-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10227"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10229",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-64-syscall-msr-trampoline",
+      "title": "Ring-3 SYSCALL/SYSRET MSR Trampoline and Kernel Stack Switch",
+      "goal": "Ring-3 SYSCALL/SYSRET MSR Trampoline and Kernel Stack Switch",
+      "accept": [
+        "ops-core/verify.sh x86-64-syscall-msr-trampoline exits 0"
+      ],
+      "depends_on": [
+        "rbos-10228"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10230",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rx-irq-reclaim",
+      "title": "VirtIO-Net Interrupt-Driven RX/TX Queue Reclaim and Wakeups",
+      "goal": "VirtIO-Net Interrupt-Driven RX/TX Queue Reclaim and Wakeups",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-irq-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-10229"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10231",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-anonymous-pipe-ringbuffer",
+      "title": "Anonymous Pipe Ring Buffer with Blocking Semantics and FD Refcounts",
+      "goal": "Anonymous Pipe Ring Buffer with Blocking Semantics and FD Refcounts",
+      "accept": [
+        "ops-core/verify.sh vfs-anonymous-pipe-ringbuffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-10230"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10232",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ring3-shell-pipeline",
+      "title": "Ring-3 Shell Pipelines, Redirection, and Headless QEMU Integration",
+      "goal": "Ring-3 Shell Pipelines, Redirection, and Headless QEMU Integration",
+      "accept": [
+        "ops-core/verify.sh qemu-ring3-shell-pipeline exits 0"
+      ],
+      "depends_on": [
+        "rbos-10231"
       ],
       "status": "pending",
       "timeout_min": 120
