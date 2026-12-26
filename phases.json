@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9592,
+  "pending": 9603,
   "completed": 30,
   "phases": [
     {
@@ -154125,6 +154125,182 @@
       ],
       "depends_on": [
         "rbos-9625"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9627",
+      "tier": 2,
+      "layer": 1,
+      "component": "acpi-madt-apic-topology",
+      "title": "ACPI MADT Parsing and Local/IO APIC Topology Enumeration",
+      "goal": "ACPI MADT Parsing and Local/IO APIC Topology Enumeration",
+      "accept": [
+        "ops-core/verify.sh acpi-madt-apic-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-9626"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9628",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-heap-slab-allocator",
+      "title": "x86-64 Kernel Heap and Size-Class Slab Allocator",
+      "goal": "x86-64 Kernel Heap and Size-Class Slab Allocator",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-heap-slab-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-9627"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9629",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-blk-sector-cache",
+      "title": "VirtIO Block Device Sector Cache and Flush Semantics",
+      "goal": "VirtIO Block Device Sector Cache and Flush Semantics",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-sector-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-9628"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9630",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-path-resolution-mount-ns",
+      "title": "VFS Mount Namespace and Component-Wise Path Resolution",
+      "goal": "VFS Mount Namespace and Component-Wise Path Resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-path-resolution-mount-ns exits 0"
+      ],
+      "depends_on": [
+        "rbos-9629"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9631",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-vm-address-space",
+      "title": "Per-process virtual address space manager",
+      "goal": "Per-process virtual address space manager",
+      "accept": [
+        "ops-core/verify.sh kernel-vm-address-space exits 0"
+      ],
+      "depends_on": [
+        "rbos-9630"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9632",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-context-switch",
+      "title": "Kernel thread context switch and stack management",
+      "goal": "Kernel thread context switch and stack management",
+      "accept": [
+        "ops-core/verify.sh kernel-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9631"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9633",
+      "tier": 1,
+      "layer": 2,
+      "component": "syscall-msr-entry",
+      "title": "SYSCALL/SYSRET MSR entry configuration",
+      "goal": "SYSCALL/SYSRET MSR entry configuration",
+      "accept": [
+        "ops-core/verify.sh syscall-msr-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-9632"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9634",
+      "tier": 2,
+      "layer": 3,
+      "component": "initramfs-cpio-readonly",
+      "title": "Readonly initramfs CPIO newc parser",
+      "goal": "Readonly initramfs CPIO newc parser",
+      "accept": [
+        "ops-core/verify.sh initramfs-cpio-readonly exits 0"
+      ],
+      "depends_on": [
+        "rbos-9633"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9635",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-console-early-print",
+      "title": "Virtio-console early kernel output path",
+      "goal": "Virtio-console early kernel output path",
+      "accept": [
+        "ops-core/verify.sh virtio-console-early-print exits 0"
+      ],
+      "depends_on": [
+        "rbos-9634"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9636",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-serial-ci-exit",
+      "title": "QEMU serial and isa-debug-exit CI integration",
+      "goal": "QEMU serial and isa-debug-exit CI integration",
+      "accept": [
+        "ops-core/verify.sh qemu-serial-ci-exit exits 0"
+      ],
+      "depends_on": [
+        "rbos-9635"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9637",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-open-read-write-syscalls",
+      "title": "VFS open/read/write/close syscall path",
+      "goal": "VFS open/read/write/close syscall path",
+      "accept": [
+        "ops-core/verify.sh vfs-open-read-write-syscalls exits 0"
+      ],
+      "depends_on": [
+        "rbos-9636"
       ],
       "status": "pending",
       "timeout_min": 120
