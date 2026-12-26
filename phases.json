@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10259,
+  "pending": 10278,
   "completed": 30,
   "phases": [
     {
@@ -164797,6 +164797,310 @@
       ],
       "depends_on": [
         "rbos-10292"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10294",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-tsc-hpet-clocksource-calibration",
+      "title": "Calibrated monotonic clocksource and early timer",
+      "goal": "Calibrated monotonic clocksource and early timer",
+      "accept": [
+        "ops-core/verify.sh x86-tsc-hpet-clocksource-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-10293"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10295",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-process-address-space-cr3-pcid",
+      "title": "Per-process page tables with PCID switching",
+      "goal": "Per-process page tables with PCID switching",
+      "accept": [
+        "ops-core/verify.sh x86-process-address-space-cr3-pcid exits 0"
+      ],
+      "depends_on": [
+        "rbos-10294"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10296",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-vruntime-runqueue-balance",
+      "title": "Fair per-CPU runqueue with load balancing",
+      "goal": "Fair per-CPU runqueue with load balancing",
+      "accept": [
+        "ops-core/verify.sh sched-vruntime-runqueue-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-10295"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10297",
+      "tier": 1,
+      "layer": 3,
+      "component": "ipc-unix-socketpair-fd-passing",
+      "title": "AF_UNIX socketpair with SCM_RIGHTS",
+      "goal": "AF_UNIX socketpair with SCM_RIGHTS",
+      "accept": [
+        "ops-core/verify.sh ipc-unix-socketpair-fd-passing exits 0"
+      ],
+      "depends_on": [
+        "rbos-10296"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10298",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-tmpfs-swap-page-eviction",
+      "title": "Swappable tmpfs backed by a swap device",
+      "goal": "Swappable tmpfs backed by a swap device",
+      "accept": [
+        "ops-core/verify.sh fs-tmpfs-swap-page-eviction exits 0"
+      ],
+      "depends_on": [
+        "rbos-10297"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10299",
+      "tier": 2,
+      "layer": 6,
+      "component": "elf64-dynamic-linker-ldso",
+      "title": "ELF64 dynamic loader for shared libraries",
+      "goal": "ELF64 dynamic loader for shared libraries",
+      "accept": [
+        "ops-core/verify.sh elf64-dynamic-linker-ldso exits 0"
+      ],
+      "depends_on": [
+        "rbos-10298"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10300",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-invlpgb-range-tlb-flush",
+      "title": "x86 INVLPGB Range TLB Flush",
+      "goal": "x86 INVLPGB Range TLB Flush",
+      "accept": [
+        "ops-core/verify.sh x86-invlpgb-range-tlb-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-10299"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10301",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-page-walk-accessed-dirty-bits",
+      "title": "x86 Page-Walk Accessed/Dirty Bit Propagation",
+      "goal": "x86 Page-Walk Accessed/Dirty Bit Propagation",
+      "accept": [
+        "ops-core/verify.sh x86-page-walk-accessed-dirty-bits exits 0"
+      ],
+      "depends_on": [
+        "rbos-10300"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10302",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-cfs-load-weighted-evr",
+      "title": "CFS Load-Weighted Eligible Virtual Runtime",
+      "goal": "CFS Load-Weighted Eligible Virtual Runtime",
+      "accept": [
+        "ops-core/verify.sh sched-cfs-load-weighted-evr exits 0"
+      ],
+      "depends_on": [
+        "rbos-10301"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10303",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-pipe-ring-buffer-blocking",
+      "title": "Blocking Pipe Ring Buffer IPC",
+      "goal": "Blocking Pipe Ring Buffer IPC",
+      "accept": [
+        "ops-core/verify.sh ipc-pipe-ring-buffer-blocking exits 0"
+      ],
+      "depends_on": [
+        "rbos-10302"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10304",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-mount-namespace-isolation",
+      "title": "VFS Mount Namespace Isolation",
+      "goal": "VFS Mount Namespace Isolation",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-namespace-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-10303"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10305",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-fat32-cluster-chain",
+      "title": "FAT32 Cluster Chain Read/Write",
+      "goal": "FAT32 Cluster Chain Read/Write",
+      "accept": [
+        "ops-core/verify.sh fs-fat32-cluster-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-10304"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10306",
+      "tier": 2,
+      "layer": 4,
+      "component": "drivers-ahci-identify-device",
+      "title": "AHCI IDENTIFY DEVICE Parsing",
+      "goal": "AHCI IDENTIFY DEVICE Parsing",
+      "accept": [
+        "ops-core/verify.sh drivers-ahci-identify-device exits 0"
+      ],
+      "depends_on": [
+        "rbos-10305"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10307",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-rng-entropy-seed",
+      "title": "VirtIO RNG Entropy Seeding",
+      "goal": "VirtIO RNG Entropy Seeding",
+      "accept": [
+        "ops-core/verify.sh virtio-rng-entropy-seed exits 0"
+      ],
+      "depends_on": [
+        "rbos-10306"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10308",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-pipe-fork-shell",
+      "title": "POSIX Pipe, Fork & Shell Pipeline",
+      "goal": "POSIX Pipe, Fork & Shell Pipeline",
+      "accept": [
+        "ops-core/verify.sh userland-posix-pipe-fork-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-10307"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10309",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-rng-boot-smoke",
+      "title": "QEMU VirtIO-RNG Boot Smoke Test",
+      "goal": "QEMU VirtIO-RNG Boot Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-rng-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10308"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10310",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vma-anon-rmap-reclaim",
+      "title": "Anonymous VMA reverse-map tracking and munmap page reclaim",
+      "goal": "Anonymous VMA reverse-map tracking and munmap page reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-vma-anon-rmap-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-10309"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10311",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-open-unlink-lifetime",
+      "title": "Dentry revalidation and open-unlinked inode lifetime",
+      "goal": "Dentry revalidation and open-unlinked inode lifetime",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-open-unlink-lifetime exits 0"
+      ],
+      "depends_on": [
+        "rbos-10310"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10312",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-af-inet-socket-fd-bridge",
+      "title": "Userland AF_INET socket syscalls and QEMU TCP smoke",
+      "goal": "Userland AF_INET socket syscalls and QEMU TCP smoke",
+      "accept": [
+        "ops-core/verify.sh userland-af-inet-socket-fd-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-10311"
       ],
       "status": "pending",
       "timeout_min": 120
