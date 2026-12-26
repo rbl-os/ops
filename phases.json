@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9897,
+  "pending": 9921,
   "completed": 30,
   "phases": [
     {
@@ -159005,6 +159005,390 @@
       ],
       "depends_on": [
         "rbos-9930"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9932",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-tmpfs-shmem-page-cache",
+      "title": "Tmpfs Shared-Memory Page Cache and Swap-Backed Frames",
+      "goal": "Tmpfs Shared-Memory Page Cache and Swap-Backed Frames",
+      "accept": [
+        "ops-core/verify.sh mm-tmpfs-shmem-page-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-9931"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9933",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-tmpfs-inode-operations",
+      "title": "VFS Tmpfs Mount Driver, Directory Ops, and Inode Lifecycle",
+      "goal": "VFS Tmpfs Mount Driver, Directory Ops, and Inode Lifecycle",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-inode-operations exits 0"
+      ],
+      "depends_on": [
+        "rbos-9932"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9934",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-mount-namespace-bind-mount",
+      "title": "VFS Mount Namespace, Path Resolution, and Bind Mounts",
+      "goal": "VFS Mount Namespace, Path Resolution, and Bind Mounts",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-namespace-bind-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-9933"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9935",
+      "tier": 1,
+      "layer": 5,
+      "component": "syscall-mount-umount-dispatch",
+      "title": "Syscall Dispatch for Mount, Umount2, and Statfs",
+      "goal": "Syscall Dispatch for Mount, Umount2, and Statfs",
+      "accept": [
+        "ops-core/verify.sh syscall-mount-umount-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9934"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9936",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-tmpfs-mount-write-smoke",
+      "title": "Userland Tmpfs Mount, Write, Rename, and Readback Smoke",
+      "goal": "Userland Tmpfs Mount, Write, Rename, and Readback Smoke",
+      "accept": [
+        "ops-core/verify.sh userland-tmpfs-mount-write-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9935"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9937",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-tmpfs-mount-persist-smoke",
+      "title": "QEMU Boot Smoke for Tmpfs Mount Lifecycle and Persistence",
+      "goal": "QEMU Boot Smoke for Tmpfs Mount Lifecycle and Persistence",
+      "accept": [
+        "ops-core/verify.sh qemu-tmpfs-mount-persist-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9936"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9938",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-poll-waitqueue-notification",
+      "title": "VFS Waitqueues and Poll/Select Readiness Notification",
+      "goal": "VFS Waitqueues and Poll/Select Readiness Notification",
+      "accept": [
+        "ops-core/verify.sh vfs-poll-waitqueue-notification exits 0"
+      ],
+      "depends_on": [
+        "rbos-9937"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9939",
+      "tier": 1,
+      "layer": 5,
+      "component": "syscall-poll-ppoll-dispatch",
+      "title": "Syscall Dispatch for Poll, PPoll, and Eventfd",
+      "goal": "Syscall Dispatch for Poll, PPoll, and Eventfd",
+      "accept": [
+        "ops-core/verify.sh syscall-poll-ppoll-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9938"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9940",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-poll-select-smoke",
+      "title": "Userland Poll, Select, and Eventfd Readiness Smoke",
+      "goal": "Userland Poll, Select, and Eventfd Readiness Smoke",
+      "accept": [
+        "ops-core/verify.sh userland-poll-select-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9939"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9941",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-poll-waitqueue-wakeup-smoke",
+      "title": "QEMU Boot Smoke for Poll Waitqueue Wakeup and Eventfd",
+      "goal": "QEMU Boot Smoke for Poll Waitqueue Wakeup and Eventfd",
+      "accept": [
+        "ops-core/verify.sh qemu-poll-waitqueue-wakeup-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9940"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9942",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-dirty-page-writeback-queue",
+      "title": "Dirty page tracking and ordered background writeback queue",
+      "goal": "Dirty page tracking and ordered background writeback queue",
+      "accept": [
+        "ops-core/verify.sh mm-dirty-page-writeback-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-9941"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9943",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-uaccess-pagefault-copy",
+      "title": "Fault-tolerant user-memory copy and validation helpers",
+      "goal": "Fault-tolerant user-memory copy and validation helpers",
+      "accept": [
+        "ops-core/verify.sh kernel-uaccess-pagefault-copy exits 0"
+      ],
+      "depends_on": [
+        "rbos-9942"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9944",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-blk-write-cache-flush",
+      "title": "VirtIO block write-cache flush and barrier request support",
+      "goal": "VirtIO block write-cache flush and barrier request support",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-write-cache-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-9943"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9945",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-ext2-block-allocation-bitmaps",
+      "title": "Ext2 block and inode bitmap allocation with rollback",
+      "goal": "Ext2 block and inode bitmap allocation with rollback",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-block-allocation-bitmaps exits 0"
+      ],
+      "depends_on": [
+        "rbos-9944"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9946",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-ext2-indirect-block-write",
+      "title": "Ext2 direct, indirect, double-indirect, and triple-indirect write mapping",
+      "goal": "Ext2 direct, indirect, double-indirect, and triple-indirect write mapping",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-indirect-block-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-9945"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9947",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dcache-invalidate-revalidate",
+      "title": "Dentry cache invalidation and revalidation on metadata changes",
+      "goal": "Dentry cache invalidation and revalidation on metadata changes",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-invalidate-revalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-9946"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9948",
+      "tier": 1,
+      "layer": 5,
+      "component": "syscall-mmap-munmap-mprotect-dispatch",
+      "title": "mmap, munmap, mprotect, and msync syscall dispatch",
+      "goal": "mmap, munmap, mprotect, and msync syscall dispatch",
+      "accept": [
+        "ops-core/verify.sh syscall-mmap-munmap-mprotect-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9947"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9949",
+      "tier": 1,
+      "layer": 5,
+      "component": "syscall-fsync-fdatasync-dispatch",
+      "title": "fsync and fdatasync syscall dispatch with durability guarantees",
+      "goal": "fsync and fdatasync syscall dispatch with durability guarantees",
+      "accept": [
+        "ops-core/verify.sh syscall-fsync-fdatasync-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9948"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9950",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-mmap-file-writeback-smoke",
+      "title": "Userland mmap file writeback and msync smoke program",
+      "goal": "Userland mmap file writeback and msync smoke program",
+      "accept": [
+        "ops-core/verify.sh userland-mmap-file-writeback-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9949"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9951",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-mmap-fsync-persist-smoke",
+      "title": "QEMU ext2 mmap writeback and fsync persistence smoke test",
+      "goal": "QEMU ext2 mmap writeback and fsync persistence smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-mmap-fsync-persist-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9950"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9952",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-process-umask-creation-mask",
+      "title": "Per-process VFS umask storage and creation-mode masking",
+      "goal": "Per-process VFS umask storage and creation-mode masking",
+      "accept": [
+        "ops-core/verify.sh vfs-process-umask-creation-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-9951"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9953",
+      "tier": 1,
+      "layer": 5,
+      "component": "syscall-umask-dispatch",
+      "title": "umask syscall dispatch with old-mask return semantics",
+      "goal": "umask syscall dispatch with old-mask return semantics",
+      "accept": [
+        "ops-core/verify.sh syscall-umask-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9952"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9954",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-posix-umask-create-mode-smoke",
+      "title": "Userland POSIX umask inheritance and create-mode smoke test",
+      "goal": "Userland POSIX umask inheritance and create-mode smoke test",
+      "accept": [
+        "ops-core/verify.sh userland-posix-umask-create-mode-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9953"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9955",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-umask-persist-smoke",
+      "title": "QEMU ext2 umask creation and remount persistence smoke test",
+      "goal": "QEMU ext2 umask creation and remount persistence smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-umask-persist-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9954"
       ],
       "status": "pending",
       "timeout_min": 120
