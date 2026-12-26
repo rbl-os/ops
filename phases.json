@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9603,
+  "pending": 9627,
   "completed": 30,
   "phases": [
     {
@@ -154301,6 +154301,390 @@
       ],
       "depends_on": [
         "rbos-9636"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9638",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-idt-ist-double-fault-handoff",
+      "title": "x86-64 IST Double-Fault Stack Handoff and Guarded Panic Path",
+      "goal": "x86-64 IST Double-Fault Stack Handoff and Guarded Panic Path",
+      "accept": [
+        "ops-core/verify.sh x86-idt-ist-double-fault-handoff exits 0"
+      ],
+      "depends_on": [
+        "rbos-9637"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9639",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pti-user-pagetable-clone-switch",
+      "title": "KPTI User Page-Table Clone and Minimal Trampoline Switch",
+      "goal": "KPTI User Page-Table Clone and Minimal Trampoline Switch",
+      "accept": [
+        "ops-core/verify.sh x86-pti-user-pagetable-clone-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9638"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9640",
+      "tier": 2,
+      "layer": 2,
+      "component": "vm-page-table-reclaim-quarantine",
+      "title": "Deferred Page-Table Reclamation with TLB Epoch Quarantine",
+      "goal": "Deferred Page-Table Reclamation with TLB Epoch Quarantine",
+      "accept": [
+        "ops-core/verify.sh vm-page-table-reclaim-quarantine exits 0"
+      ],
+      "depends_on": [
+        "rbos-9639"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9641",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-deadline-edf-admission-control",
+      "title": "EDF Deadline Scheduling with CBS Bandwidth Admission Control",
+      "goal": "EDF Deadline Scheduling with CBS Bandwidth Admission Control",
+      "accept": [
+        "ops-core/verify.sh sched-deadline-edf-admission-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-9640"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9642",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-blk-fua-barrier-ordering",
+      "title": "VirtIO Block FUA and Flush Barrier Ordering",
+      "goal": "VirtIO Block FUA and Flush Barrier Ordering",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-fua-barrier-ordering exits 0"
+      ],
+      "depends_on": [
+        "rbos-9641"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9643",
+      "tier": 2,
+      "layer": 4,
+      "component": "ahci-hotplug-port-multiplier-scan",
+      "title": "AHCI Hotplug Detection and SATA Port Multiplier Enumeration",
+      "goal": "AHCI Hotplug Detection and SATA Port Multiplier Enumeration",
+      "accept": [
+        "ops-core/verify.sh ahci-hotplug-port-multiplier-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-9642"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9644",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-atomic-rename-no-replace",
+      "title": "Atomic renameat2 RENAME_NOREPLACE and RENAME_EXCHANGE",
+      "goal": "Atomic renameat2 RENAME_NOREPLACE and RENAME_EXCHANGE",
+      "accept": [
+        "ops-core/verify.sh vfs-atomic-rename-no-replace exits 0"
+      ],
+      "depends_on": [
+        "rbos-9643"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9645",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fiemap-extent-query-ioctl",
+      "title": "FIEMAP Extent Query and Physical Block Mapping",
+      "goal": "FIEMAP Extent Query and Physical Block Mapping",
+      "accept": [
+        "ops-core/verify.sh vfs-fiemap-extent-query-ioctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-9644"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9646",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-seccomp-bpf-filter-install",
+      "title": "Seccomp Classic BPF Filter Installation and Inheritance",
+      "goal": "Seccomp Classic BPF Filter Installation and Inheritance",
+      "accept": [
+        "ops-core/verify.sh userland-seccomp-bpf-filter-install exits 0"
+      ],
+      "depends_on": [
+        "rbos-9645"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9647",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ninep-host-share-fsck-harness",
+      "title": "QEMU 9P VirtFS Host-Share Conformance and Consistency Harness",
+      "goal": "QEMU 9P VirtFS Host-Share Conformance and Consistency Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-ninep-host-share-fsck-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9646"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9648",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-kaslr-physical-reloc",
+      "title": "x86-64 Kernel Physical KASLR Relocation",
+      "goal": "x86-64 Kernel Physical KASLR Relocation",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-kaslr-physical-reloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-9647"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9649",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-buddy-zone-watermark-reclaim",
+      "title": "Buddy Allocator Zone Watermarks and Direct Reclaim",
+      "goal": "Buddy Allocator Zone Watermarks and Direct Reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-zone-watermark-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9648"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9650",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-mmap-vma-merge-split-lock",
+      "title": "VMA Merge and Split Under Maple/Fine-Grained Lock",
+      "goal": "VMA Merge and Split Under Maple/Fine-Grained Lock",
+      "accept": [
+        "ops-core/verify.sh mm-mmap-vma-merge-split-lock exits 0"
+      ],
+      "depends_on": [
+        "rbos-9649"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9651",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-cfs-util-clamp-misfit-migration",
+      "title": "Scheduler Utilization Clamp and Misfit Task Migration",
+      "goal": "Scheduler Utilization Clamp and Misfit Task Migration",
+      "accept": [
+        "ops-core/verify.sh sched-cfs-util-clamp-misfit-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-9650"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9652",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-msi-x-vector-allocator",
+      "title": "PCI MSI-X Table Allocation and Affinity Routing",
+      "goal": "PCI MSI-X Table Allocation and Affinity Routing",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msi-x-vector-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-9651"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9653",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-admin-identify-ns-list",
+      "title": "NVMe Admin Identify Controller and Namespace Enumeration",
+      "goal": "NVMe Admin Identify Controller and Namespace Enumeration",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-identify-ns-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-9652"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9654",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-superblock-freeze-thaw-drain",
+      "title": "Filesystem Freeze, Thaw, and Writeback Drain",
+      "goal": "Filesystem Freeze, Thaw, and Writeback Drain",
+      "accept": [
+        "ops-core/verify.sh vfs-superblock-freeze-thaw-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-9653"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9655",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dentry-shrinker-lru-rotation",
+      "title": "Dentry LRU Shrinker with Lockless Lookup Rotation",
+      "goal": "Dentry LRU Shrinker with Lockless Lookup Rotation",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-shrinker-lru-rotation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9654"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9656",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dynamic-linker-rpath-order",
+      "title": "Dynamic Linker DT_RPATH and RUNPATH Resolution Order",
+      "goal": "Dynamic Linker DT_RPATH and RUNPATH Resolution Order",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-linker-rpath-order exits 0"
+      ],
+      "depends_on": [
+        "rbos-9655"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9657",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-writeback-freeze-smoke",
+      "title": "QEMU Writeback Freeze-Thaw Smoke Harness",
+      "goal": "QEMU Writeback Freeze-Thaw Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-writeback-freeze-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9656"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9658",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-syscall-msr-entry-stack-switch",
+      "title": "x86 SYSCALL MSR entry with per-CPU kernel stack switch",
+      "goal": "x86 SYSCALL MSR entry with per-CPU kernel stack switch",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-msr-entry-stack-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9657"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9659",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-demand-zero-page-fault-fill",
+      "title": "Demand zero-fill anonymous page faults",
+      "goal": "Demand zero-fill anonymous page faults",
+      "accept": [
+        "ops-core/verify.sh mm-demand-zero-page-fault-fill exits 0"
+      ],
+      "depends_on": [
+        "rbos-9658"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9660",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-net-rx-refill-batch",
+      "title": "Virtio-net RX descriptor refill batching",
+      "goal": "Virtio-net RX descriptor refill batching",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-refill-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9659"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9661",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dirty-inode-writeback-queue",
+      "title": "Dirty inode writeback queue with range tracking",
+      "goal": "Dirty inode writeback queue with range tracking",
+      "accept": [
+        "ops-core/verify.sh vfs-dirty-inode-writeback-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-9660"
       ],
       "status": "pending",
       "timeout_min": 120
