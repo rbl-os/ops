@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9627,
+  "pending": 9646,
   "completed": 30,
   "phases": [
     {
@@ -154685,6 +154685,310 @@
       ],
       "depends_on": [
         "rbos-9660"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9662",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-syscall-entry-smep",
+      "title": "SYSCALL/SYSRET entry with SMEP/SMAP and per-CPU state",
+      "goal": "SYSCALL/SYSRET entry with SMEP/SMAP and per-CPU state",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-entry-smep exits 0"
+      ],
+      "depends_on": [
+        "rbos-9661"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9663",
+      "tier": 1,
+      "layer": 2,
+      "component": "ahci-dma-command-list",
+      "title": "AHCI port engine with command list and PRDT DMA",
+      "goal": "AHCI port engine with command list and PRDT DMA",
+      "accept": [
+        "ops-core/verify.sh ahci-dma-command-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-9662"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9664",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-read-write-allocation",
+      "title": "ext2 read/write path with block and inode allocation",
+      "goal": "ext2 read/write path with block and inode allocation",
+      "accept": [
+        "ops-core/verify.sh ext2-read-write-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9663"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9665",
+      "tier": 2,
+      "layer": 5,
+      "component": "elf64-static-user-exec",
+      "title": "ELF64 static executable loader and user entry",
+      "goal": "ELF64 static executable loader and user entry",
+      "accept": [
+        "ops-core/verify.sh elf64-static-user-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-9664"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9666",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-q35-boot-smoke",
+      "title": "QEMU q35 boot smoke and serial milestone harness",
+      "goal": "QEMU q35 boot smoke and serial milestone harness",
+      "accept": [
+        "ops-core/verify.sh qemu-q35-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9665"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9667",
+      "tier": 2,
+      "layer": 2,
+      "component": "usb-device-descriptor-enumeration",
+      "title": "USB Device Enumeration: Address Assignment and Full Descriptor Tree Parse",
+      "goal": "USB Device Enumeration: Address Assignment and Full Descriptor Tree Parse",
+      "accept": [
+        "ops-core/verify.sh usb-device-descriptor-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-9666"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9668",
+      "tier": 2,
+      "layer": 2,
+      "component": "usb-configuration-interface-claim",
+      "title": "USB Configuration Selection and Interface Endpoint Binding",
+      "goal": "USB Configuration Selection and Interface Endpoint Binding",
+      "accept": [
+        "ops-core/verify.sh usb-configuration-interface-claim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9667"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9669",
+      "tier": 2,
+      "layer": 2,
+      "component": "usb-mass-storage-bot-transport",
+      "title": "USB Mass Storage Bulk-Only Transport: CBW, Data Stage, and CSW",
+      "goal": "USB Mass Storage Bulk-Only Transport: CBW, Data Stage, and CSW",
+      "accept": [
+        "ops-core/verify.sh usb-mass-storage-bot-transport exits 0"
+      ],
+      "depends_on": [
+        "rbos-9668"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9670",
+      "tier": 2,
+      "layer": 2,
+      "component": "usb-scsi-inquiry-read-capacity",
+      "title": "USB SCSI Command Layer: INQUIRY, TEST UNIT READY, and READ CAPACITY",
+      "goal": "USB SCSI Command Layer: INQUIRY, TEST UNIT READY, and READ CAPACITY",
+      "accept": [
+        "ops-core/verify.sh usb-scsi-inquiry-read-capacity exits 0"
+      ],
+      "depends_on": [
+        "rbos-9669"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9671",
+      "tier": 2,
+      "layer": 3,
+      "component": "usb-scsi-block-read-write",
+      "title": "USB SCSI Block I/O: READ(10), WRITE(10), SYNCHRONIZE CACHE, and Bio Bridging",
+      "goal": "USB SCSI Block I/O: READ(10), WRITE(10), SYNCHRONIZE CACHE, and Bio Bridging",
+      "accept": [
+        "ops-core/verify.sh usb-scsi-block-read-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-9670"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9672",
+      "tier": 2,
+      "layer": 3,
+      "component": "usb-hid-report-descriptor-parser",
+      "title": "USB HID Report Descriptor Parser and Report Field Model",
+      "goal": "USB HID Report Descriptor Parser and Report Field Model",
+      "accept": [
+        "ops-core/verify.sh usb-hid-report-descriptor-parser exits 0"
+      ],
+      "depends_on": [
+        "rbos-9671"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9673",
+      "tier": 2,
+      "layer": 4,
+      "component": "usb-hid-keyboard-input-driver",
+      "title": "USB HID Keyboard Driver: Interrupt IN Reports to Input Subsystem Events",
+      "goal": "USB HID Keyboard Driver: Interrupt IN Reports to Input Subsystem Events",
+      "accept": [
+        "ops-core/verify.sh usb-hid-keyboard-input-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-9672"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9674",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-usb-block-device-nodes",
+      "title": "VFS and devtmpfs Integration for USB Block Devices",
+      "goal": "VFS and devtmpfs Integration for USB Block Devices",
+      "accept": [
+        "ops-core/verify.sh vfs-usb-block-device-nodes exits 0"
+      ],
+      "depends_on": [
+        "rbos-9673"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9675",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-usb-storage-mount-helper",
+      "title": "Userland USB Storage Auto-Mount Helper and Safe Eject",
+      "goal": "Userland USB Storage Auto-Mount Helper and Safe Eject",
+      "accept": [
+        "ops-core/verify.sh userland-usb-storage-mount-helper exits 0"
+      ],
+      "depends_on": [
+        "rbos-9674"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9676",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-usb-storage-boot-harness",
+      "title": "QEMU xHCI USB Storage End-to-End Boot and I/O Harness",
+      "goal": "QEMU xHCI USB Storage End-to-End Boot and I/O Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-usb-storage-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9675"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9677",
+      "tier": 2,
+      "layer": 3,
+      "component": "proc-exit-wait-reap",
+      "title": "Process Lifecycle: Exit, wait4 Reaping & Orphan Reparenting",
+      "goal": "Process Lifecycle: Exit, wait4 Reaping & Orphan Reparenting",
+      "accept": [
+        "ops-core/verify.sh proc-exit-wait-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9676"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9678",
+      "tier": 2,
+      "layer": 4,
+      "component": "tty-canonical-discipline",
+      "title": "TTY Core: Canonical Line Discipline, Echo & Foreground Signals",
+      "goal": "TTY Core: Canonical Line Discipline, Echo & Foreground Signals",
+      "accept": [
+        "ops-core/verify.sh tty-canonical-discipline exits 0"
+      ],
+      "depends_on": [
+        "rbos-9677"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9679",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-poll-readiness-core",
+      "title": "VFS Readiness: poll/select/epoll Wait Queues",
+      "goal": "VFS Readiness: poll/select/epoll Wait Queues",
+      "accept": [
+        "ops-core/verify.sh vfs-poll-readiness-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-9678"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9680",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-shell-job-pipeline-control",
+      "title": "Userland Shell: Job Control, Pipelines & Foreground/Background Groups",
+      "goal": "Userland Shell: Job Control, Pipelines & Foreground/Background Groups",
+      "accept": [
+        "ops-core/verify.sh userland-shell-job-pipeline-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-9679"
       ],
       "status": "pending",
       "timeout_min": 120
