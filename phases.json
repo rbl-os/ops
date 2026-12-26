@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10149,
+  "pending": 10162,
   "completed": 30,
   "phases": [
     {
@@ -163037,6 +163037,214 @@
       ],
       "depends_on": [
         "rbos-10182"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10184",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-buddy-frame-allocator",
+      "title": "Buddy physical frame allocator",
+      "goal": "Buddy physical frame allocator",
+      "accept": [
+        "ops-core/verify.sh kernel-buddy-frame-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-10183"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10185",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-page-table-manager",
+      "title": "Higher-half page table manager",
+      "goal": "Higher-half page table manager",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-page-table-manager exits 0"
+      ],
+      "depends_on": [
+        "rbos-10184"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10186",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-lapic-timer-tick",
+      "title": "LAPIC timer tick source",
+      "goal": "LAPIC timer tick source",
+      "accept": [
+        "ops-core/verify.sh x86-lapic-timer-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-10185"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10187",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-ecam-config-enumeration",
+      "title": "PCIe ECAM configuration enumeration",
+      "goal": "PCIe ECAM configuration enumeration",
+      "accept": [
+        "ops-core/verify.sh pci-ecam-config-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-10186"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10188",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-pci-virtqueue-init",
+      "title": "Virtio PCI virtqueue initialization",
+      "goal": "Virtio PCI virtqueue initialization",
+      "accept": [
+        "ops-core/verify.sh virtio-pci-virtqueue-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-10187"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10189",
+      "tier": 1,
+      "layer": 4,
+      "component": "tmpfs-page-cache-file-io",
+      "title": "tmpfs page-cache file I/O",
+      "goal": "tmpfs page-cache file I/O",
+      "accept": [
+        "ops-core/verify.sh tmpfs-page-cache-file-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-10188"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10190",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-elf64-program-loader",
+      "title": "ELF64 user program loader",
+      "goal": "ELF64 user program loader",
+      "accept": [
+        "ops-core/verify.sh userland-elf64-program-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-10189"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10191",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-boot-smoke-suite",
+      "title": "QEMU x86-64 boot smoke suite",
+      "goal": "QEMU x86-64 boot smoke suite",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-boot-smoke-suite exits 0"
+      ],
+      "depends_on": [
+        "rbos-10190"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10192",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-thread-context-switch",
+      "title": "Kernel thread creation and context switching",
+      "goal": "Kernel thread creation and context switching",
+      "accept": [
+        "ops-core/verify.sh kernel-thread-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-10191"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10193",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-syscall-abi-dispatch",
+      "title": "System call entry and ABI dispatch",
+      "goal": "System call entry and ABI dispatch",
+      "accept": [
+        "ops-core/verify.sh userland-syscall-abi-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-10192"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10194",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-initrd-console-boot",
+      "title": "QEMU initrd boot to serial console",
+      "goal": "QEMU initrd boot to serial console",
+      "accept": [
+        "ops-core/verify.sh qemu-initrd-console-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-10193"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10195",
+      "tier": 1,
+      "layer": 3,
+      "component": "pit-programmable-interval-timer",
+      "title": "Program PIT channel 0 as periodic kernel tick",
+      "goal": "Program PIT channel 0 as periodic kernel tick",
+      "accept": [
+        "ops-core/verify.sh pit-programmable-interval-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-10194"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10196",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-init-pid1-reaper",
+      "title": "PID 1 init process with child reaping",
+      "goal": "PID 1 init process with child reaping",
+      "accept": [
+        "ops-core/verify.sh userland-init-pid1-reaper exits 0"
+      ],
+      "depends_on": [
+        "rbos-10195"
       ],
       "status": "pending",
       "timeout_min": 120
