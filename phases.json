@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9281,
+  "pending": 9302,
   "completed": 30,
   "phases": [
     {
@@ -149149,6 +149149,342 @@
       ],
       "depends_on": [
         "rbos-9314"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9316",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-hrtimer-wheel-cancel",
+      "title": "Per-CPU Hierarchical Timer Wheel and Safe Timer Cancellation",
+      "goal": "Per-CPU Hierarchical Timer Wheel and Safe Timer Cancellation",
+      "accept": [
+        "ops-core/verify.sh kernel-hrtimer-wheel-cancel exits 0"
+      ],
+      "depends_on": [
+        "rbos-9315"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9317",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-cache-dirty-writeback",
+      "title": "Page Cache Dirty-Page Tracking, Writeback Flush, and Clean Reclaim",
+      "goal": "Page Cache Dirty-Page Tracking, Writeback Flush, and Clean Reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-page-cache-dirty-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-9316"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9318",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-symlink-lookup-loop-guard",
+      "title": "VFS Symlink Resolution Depth Guard and RCU-Walk Fallback",
+      "goal": "VFS Symlink Resolution Depth Guard and RCU-Walk Fallback",
+      "accept": [
+        "ops-core/verify.sh vfs-symlink-lookup-loop-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-9317"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9319",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-port-error-recovery",
+      "title": "AHCI Port Error Recovery and FIS-Based Reset Escalation",
+      "goal": "AHCI Port Error Recovery and FIS-Based Reset Escalation",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-port-error-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-9318"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9320",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-signal-altstack-delivery",
+      "title": "Signal Delivery on Alternate Stacks with Frame Validation",
+      "goal": "Signal Delivery on Alternate Stacks with Frame Validation",
+      "accept": [
+        "ops-core/verify.sh kernel-signal-altstack-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-9319"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9321",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-pthread-futex-wait-wake",
+      "title": "Futex Wait/Wake, Priority Inheritance, and Robust List Handling",
+      "goal": "Futex Wait/Wake, Priority Inheritance, and Robust List Handling",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-futex-wait-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-9320"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9322",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-nvme-admin-identify-ctrl",
+      "title": "NVMe Admin Identify Controller, Namespace Discovery, and Queue Capability Probing",
+      "goal": "NVMe Admin Identify Controller, Namespace Discovery, and Queue Capability Probing",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-identify-ctrl exits 0"
+      ],
+      "depends_on": [
+        "rbos-9321"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9323",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-console-smoke",
+      "title": "QEMU Virtio-Console Boot and Multiport I/O Smoke Harness",
+      "goal": "QEMU Virtio-Console Boot and Multiport I/O Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-console-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9322"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9324",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-fsgsbase-usermode-tls-switch",
+      "title": "FSGSBASE Usermode TLS Switching and Per-CPU GS Isolation",
+      "goal": "FSGSBASE Usermode TLS Switching and Per-CPU GS Isolation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-fsgsbase-usermode-tls-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9323"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9325",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-split-thp-rmap",
+      "title": "Transparent Huge Page Split with Reverse-Map and Refcount Coherence",
+      "goal": "Transparent Huge Page Split with Reverse-Map and Refcount Coherence",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-split-thp-rmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9324"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9326",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-kmem-cache-merge-accounting",
+      "title": "Slab Cache Merge Detection and Per-Cgroup Object Accounting",
+      "goal": "Slab Cache Merge Detection and Per-Cgroup Object Accounting",
+      "accept": [
+        "ops-core/verify.sh mm-kmem-cache-merge-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-9325"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9327",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-deadline-bandwidth-throttle",
+      "title": "Deadline Scheduling Bandwidth Throttling and Runtime Replenishment",
+      "goal": "Deadline Scheduling Bandwidth Throttling and Runtime Replenishment",
+      "accept": [
+        "ops-core/verify.sh sched-deadline-bandwidth-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-9326"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9328",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-input-hid-report",
+      "title": "VirtIO Input HID Keyboard and Pointer Report Queue",
+      "goal": "VirtIO Input HID Keyboard and Pointer Report Queue",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-input-hid-report exits 0"
+      ],
+      "depends_on": [
+        "rbos-9327"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9329",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-admin-create-io-cq",
+      "title": "NVMe Admin Queue Create IO Completion Queue and Submission Queue",
+      "goal": "NVMe Admin Queue Create IO Completion Queue and Submission Queue",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-create-io-cq exits 0"
+      ],
+      "depends_on": [
+        "rbos-9328"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9330",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-file-range-hole-punch",
+      "title": "VFS File Range Hole Punch and Sparse Extent Coherency",
+      "goal": "VFS File Range Hole Punch and Sparse Extent Coherency",
+      "accept": [
+        "ops-core/verify.sh vfs-file-range-hole-punch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9329"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9331",
+      "tier": 1,
+      "layer": 5,
+      "component": "fat32-directory-entry-delete-truncate",
+      "title": "FAT32 Short and Long Directory Entry Deletion with Cluster Chain Truncation",
+      "goal": "FAT32 Short and Long Directory Entry Deletion with Cluster Chain Truncation",
+      "accept": [
+        "ops-core/verify.sh fat32-directory-entry-delete-truncate exits 0"
+      ],
+      "depends_on": [
+        "rbos-9330"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9332",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-unix-socket-shutdown-rights",
+      "title": "Unix Domain Socket Shutdown Semantics and SCM_RIGHTS Descriptor Passing",
+      "goal": "Unix Domain Socket Shutdown Semantics and SCM_RIGHTS Descriptor Passing",
+      "accept": [
+        "ops-core/verify.sh userland-unix-socket-shutdown-rights exits 0"
+      ],
+      "depends_on": [
+        "rbos-9331"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9333",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-gpu-framebuffer-smoke",
+      "title": "QEMU VirtIO GPU Scanout Framebuffer Boot Smoke Harness",
+      "goal": "QEMU VirtIO GPU Scanout Framebuffer Boot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-gpu-framebuffer-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9332"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9334",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-file-backed-mmap-page-fault",
+      "title": "Handle file-backed mmap page faults via page cache with COW",
+      "goal": "Handle file-backed mmap page faults via page cache with COW",
+      "accept": [
+        "ops-core/verify.sh mm-file-backed-mmap-page-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-9333"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9335",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-ext4-journal-replay-mount",
+      "title": "Replay ext4 JBD2 journal during read-write mount",
+      "goal": "Replay ext4 JBD2 journal during read-write mount",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-journal-replay-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-9334"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9336",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-nvme-io-queue-submit-completion",
+      "title": "Submit NVMe I/O requests and reap completions",
+      "goal": "Submit NVMe I/O requests and reap completions",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-io-queue-submit-completion exits 0"
+      ],
+      "depends_on": [
+        "rbos-9335"
       ],
       "status": "pending",
       "timeout_min": 120
