@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9377,
+  "pending": 9397,
   "completed": 30,
   "phases": [
     {
@@ -150685,6 +150685,326 @@
       ],
       "depends_on": [
         "rbos-9410"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9412",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-virtual-memory-demand-paging",
+      "title": "Demand Paging and Copy-on-Write for Anonymous Mappings",
+      "goal": "Demand Paging and Copy-on-Write for Anonymous Mappings",
+      "accept": [
+        "ops-core/verify.sh kernel-virtual-memory-demand-paging exits 0"
+      ],
+      "depends_on": [
+        "rbos-9411"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9413",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-preemptive-scheduler-load-balance",
+      "title": "SMP Round-Robin Scheduler with Affinity and Idle Load Balancing",
+      "goal": "SMP Round-Robin Scheduler with Affinity and Idle Load Balancing",
+      "accept": [
+        "ops-core/verify.sh kernel-preemptive-scheduler-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-9412"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9414",
+      "tier": 2,
+      "layer": 2,
+      "component": "driver-virtio-net-rx-tx-rings",
+      "title": "Virtio-Net Split Virtqueue Driver with RX/TX Completion",
+      "goal": "Virtio-Net Split Virtqueue Driver with RX/TX Completion",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-tx-rings exits 0"
+      ],
+      "depends_on": [
+        "rbos-9413"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9415",
+      "tier": 2,
+      "layer": 2,
+      "component": "driver-nvme-admin-io-queues",
+      "title": "NVMe Controller Admin and I/O Queue Submission with Completion Polling",
+      "goal": "NVMe Controller Admin and I/O Queue Submission with Completion Polling",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-io-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-9414"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9416",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-inode-dentry-cache-lru",
+      "title": "VFS Inode and Dentry Cache with LRU Reclaim",
+      "goal": "VFS Inode and Dentry Cache with LRU Reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-dentry-cache-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-9415"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9417",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-ext2-read-write-inodes",
+      "title": "Ext2 Filesystem Read/Write Support for Inodes, Directories, and Block Maps",
+      "goal": "Ext2 Filesystem Read/Write Support for Inodes, Directories, and Block Maps",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-read-write-inodes exits 0"
+      ],
+      "depends_on": [
+        "rbos-9416"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9418",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-ipv4-arp-ethernet-stack",
+      "title": "Ethernet, ARP, and IPv4 Packet Stack over Virtio-Net",
+      "goal": "Ethernet, ARP, and IPv4 Packet Stack over Virtio-Net",
+      "accept": [
+        "ops-core/verify.sh net-ipv4-arp-ethernet-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-9417"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9419",
+      "tier": 1,
+      "layer": 4,
+      "component": "ipc-pipe-ring-buffer-blocking-io",
+      "title": "Blocking Pipe IPC with Ring Buffers and Wait Queues",
+      "goal": "Blocking Pipe IPC with Ring Buffers and Wait Queues",
+      "accept": [
+        "ops-core/verify.sh ipc-pipe-ring-buffer-blocking-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-9418"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9420",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-elf64-dynamic-linker-stub",
+      "title": "ELF64 Dynamic Loader with Shared Object Relocation",
+      "goal": "ELF64 Dynamic Loader with Shared Object Relocation",
+      "accept": [
+        "ops-core/verify.sh userland-elf64-dynamic-linker-stub exits 0"
+      ],
+      "depends_on": [
+        "rbos-9419"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9421",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-boot-smoke-reboot-panic-harness",
+      "title": "Automated QEMU Boot, Panic, and Reboot Smoke Harness",
+      "goal": "Automated QEMU Boot, Panic, and Reboot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-smoke-reboot-panic-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9420"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9422",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-lapic-spurious-eoi-rearm",
+      "title": "Fix LAPIC spurious-vector handling and EOI re-arm ordering",
+      "goal": "Fix LAPIC spurious-vector handling and EOI re-arm ordering",
+      "accept": [
+        "ops-core/verify.sh x86-lapic-spurious-eoi-rearm exits 0"
+      ],
+      "depends_on": [
+        "rbos-9421"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9423",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-cow-fault-refcount-accounting",
+      "title": "Account copy-on-write page references across fork and fault",
+      "goal": "Account copy-on-write page references across fork and fault",
+      "accept": [
+        "ops-core/verify.sh kernel-cow-fault-refcount-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-9422"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9424",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-runqueue-cpu-hotplug-drain",
+      "title": "Drain and restore per-CPU runqueues on CPU hotplug",
+      "goal": "Drain and restore per-CPU runqueues on CPU hotplug",
+      "accept": [
+        "ops-core/verify.sh kernel-runqueue-cpu-hotplug-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-9423"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9425",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-e1000-tx-scatter-gather-dma",
+      "title": "Build e1000 TX scatter-gather descriptors with completion reclaim",
+      "goal": "Build e1000 TX scatter-gather descriptors with completion reclaim",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-tx-scatter-gather-dma exits 0"
+      ],
+      "depends_on": [
+        "rbos-9424"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9426",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-prdt-dma-rw",
+      "title": "Issue AHCI read/write commands via PRDT DMA",
+      "goal": "Issue AHCI read/write commands via PRDT DMA",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-prdt-dma-rw exits 0"
+      ],
+      "depends_on": [
+        "rbos-9425"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9427",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fd-table-install-close-race",
+      "title": "Make fd-table install and close safe under concurrency",
+      "goal": "Make fd-table install and close safe under concurrency",
+      "accept": [
+        "ops-core/verify.sh vfs-fd-table-install-close-race exits 0"
+      ],
+      "depends_on": [
+        "rbos-9426"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9428",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-negative-lookup-validate",
+      "title": "Validate and invalidate negative dentry cache entries",
+      "goal": "Validate and invalidate negative dentry cache entries",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-negative-lookup-validate exits 0"
+      ],
+      "depends_on": [
+        "rbos-9427"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9429",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf64-got-plt-lazy-binding",
+      "title": "Implement lazy GOT/PLT binding for ELF64 dynamic binaries",
+      "goal": "Implement lazy GOT/PLT binding for ELF64 dynamic binaries",
+      "accept": [
+        "ops-core/verify.sh userland-elf64-got-plt-lazy-binding exits 0"
+      ],
+      "depends_on": [
+        "rbos-9428"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9430",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-posix-signal-return-trampoline",
+      "title": "Deliver POSIX signal frames and sigreturn trampoline",
+      "goal": "Deliver POSIX signal frames and sigreturn trampoline",
+      "accept": [
+        "ops-core/verify.sh userland-posix-signal-return-trampoline exits 0"
+      ],
+      "depends_on": [
+        "rbos-9429"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9431",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-futex-waitqueue",
+      "title": "Futex-style wait queues with timeout and wake",
+      "goal": "Futex-style wait queues with timeout and wake",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-waitqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-9430"
       ],
       "status": "pending",
       "timeout_min": 120
