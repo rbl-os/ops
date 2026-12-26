@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9756,
+  "pending": 9779,
   "completed": 30,
   "phases": [
     {
@@ -156749,6 +156749,374 @@
       ],
       "depends_on": [
         "rbos-9789"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9791",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-64-kernel-cpuid-feature-gate",
+      "title": "CPUID and XCR0 Feature Negotiation for Kernel Boot",
+      "goal": "CPUID and XCR0 Feature Negotiation for Kernel Boot",
+      "accept": [
+        "ops-core/verify.sh x86-64-kernel-cpuid-feature-gate exits 0"
+      ],
+      "depends_on": [
+        "rbos-9790"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9792",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-64-kernel-syscall-msr-entry",
+      "title": "SYSCALL/SYSRET MSR Setup and Kernel Entry Trampoline",
+      "goal": "SYSCALL/SYSRET MSR Setup and Kernel Entry Trampoline",
+      "accept": [
+        "ops-core/verify.sh x86-64-kernel-syscall-msr-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-9791"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9793",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-early-bump-physmap-init",
+      "title": "Early Physical Memory Map and Kernel Direct-Map Bootstrap",
+      "goal": "Early Physical Memory Map and Kernel Direct-Map Bootstrap",
+      "accept": [
+        "ops-core/verify.sh mm-early-bump-physmap-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-9792"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9794",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-sleep-wakeup-timer-wheel",
+      "title": "Hierarchical Timer Wheel for Sleep and Wakeup Scheduling",
+      "goal": "Hierarchical Timer Wheel for Sleep and Wakeup Scheduling",
+      "accept": [
+        "ops-core/verify.sh sched-sleep-wakeup-timer-wheel exits 0"
+      ],
+      "depends_on": [
+        "rbos-9793"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9795",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-acpi-root-table-discovery",
+      "title": "ACPI RSDP/RSDT/XSDT Discovery and Table Enumeration",
+      "goal": "ACPI RSDP/RSDT/XSDT Discovery and Table Enumeration",
+      "accept": [
+        "ops-core/verify.sh driver-acpi-root-table-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-9794"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9796",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-flush-writeback",
+      "title": "VirtIO Block Flush and Writeback Request Support",
+      "goal": "VirtIO Block Flush and Writeback Request Support",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-flush-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-9795"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9797",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-file-descriptor-table-lifecycle",
+      "title": "Per-Process File Descriptor Table with Dup, Close and CLOEXEC",
+      "goal": "Per-Process File Descriptor Table with Dup, Close and CLOEXEC",
+      "accept": [
+        "ops-core/verify.sh vfs-file-descriptor-table-lifecycle exits 0"
+      ],
+      "depends_on": [
+        "rbos-9796"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9798",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-superblock-inode-read",
+      "title": "ext2 Superblock, Block Group and Inode Read Path",
+      "goal": "ext2 Superblock, Block Group and Inode Read Path",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-superblock-inode-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-9797"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9799",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-x86-64-static-init-smoke",
+      "title": "QEMU Boot Smoke Test for Static ELF Init and Serial Exit",
+      "goal": "QEMU Boot Smoke Test for Static ELF Init and Serial Exit",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-static-init-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9798"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9800",
+      "tier": 1,
+      "layer": 1,
+      "component": "sim-dma-controller",
+      "title": "Tier 1 OS Simulator: DMA Controller Channel Transfers, Descriptor Rings & IRQ",
+      "goal": "Tier 1 OS Simulator: DMA Controller Channel Transfers, Descriptor Rings & IRQ",
+      "accept": [
+        "ops-core/verify.sh sim-dma-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-9799"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9801",
+      "tier": 1,
+      "layer": 1,
+      "component": "sim-pic-irq-arbiter",
+      "title": "Tier 1 OS Simulator: 8259 PIC Master/Slave Priority Arbitration & EOI",
+      "goal": "Tier 1 OS Simulator: 8259 PIC Master/Slave Priority Arbitration & EOI",
+      "accept": [
+        "ops-core/verify.sh sim-pic-irq-arbiter exits 0"
+      ],
+      "depends_on": [
+        "rbos-9800"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9802",
+      "tier": 2,
+      "layer": 2,
+      "component": "arch-x86-64-idt-gate-dpl-check",
+      "title": "x86-64 IDT Gate DPL Validation & IST Selection Enforcement",
+      "goal": "x86-64 IDT Gate DPL Validation & IST Selection Enforcement",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-idt-gate-dpl-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-9801"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9803",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-i8259-spurious-irq-detect",
+      "title": "8259 PIC Spurious IRQ7/IRQ15 Detection & Safe EOI Handling",
+      "goal": "8259 PIC Spurious IRQ7/IRQ15 Detection & Safe EOI Handling",
+      "accept": [
+        "ops-core/verify.sh driver-i8259-spurious-irq-detect exits 0"
+      ],
+      "depends_on": [
+        "rbos-9802"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9804",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-irq-softirq-vector-dispatch",
+      "title": "Per-CPU Softirq Vector Mask, Raise, Budgeted Drain & Bottom-Half Dispatch",
+      "goal": "Per-CPU Softirq Vector Mask, Raise, Budgeted Drain & Bottom-Half Dispatch",
+      "accept": [
+        "ops-core/verify.sh kernel-irq-softirq-vector-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9803"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9805",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dcache-sequence-lock-lookup",
+      "title": "VFS Dentry Cache Seqlock Lookup & Parallel Rename Safe Retry",
+      "goal": "VFS Dentry Cache Seqlock Lookup & Parallel Rename Safe Retry",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-sequence-lock-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-9804"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9806",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-inode-orphan-list-splice",
+      "title": "VFS Orphan Inode List Splicing, Open-File Retention & Last-Close Reclaim",
+      "goal": "VFS Orphan Inode List Splicing, Open-File Retention & Last-Close Reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-orphan-list-splice exits 0"
+      ],
+      "depends_on": [
+        "rbos-9805"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9807",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-superblock-sync-fs-barrier",
+      "title": "VFS syncfs Superblock Dirty-Inode Flush & Write Barrier Ordering",
+      "goal": "VFS syncfs Superblock Dirty-Inode Flush & Write Barrier Ordering",
+      "accept": [
+        "ops-core/verify.sh vfs-superblock-sync-fs-barrier exits 0"
+      ],
+      "depends_on": [
+        "rbos-9806"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9808",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-shell-heredoc-expansion",
+      "title": "POSIX Shell Here-Document Parsing, Quoted Delimiters & Redirection",
+      "goal": "POSIX Shell Here-Document Parsing, Quoted Delimiters & Redirection",
+      "accept": [
+        "ops-core/verify.sh userland-shell-heredoc-expansion exits 0"
+      ],
+      "depends_on": [
+        "rbos-9807"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9809",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-boot-cpuid-softirq-smoke",
+      "title": "QEMU Boot Smoke: CPUID Sanity, Softirq Counters & Serial Ready Markers",
+      "goal": "QEMU Boot Smoke: CPUID Sanity, Softirq Counters & Serial Ready Markers",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-boot-cpuid-softirq-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9808"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9810",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-blk-chained-sg-dma",
+      "title": "VirtIO-Block Chained Scatter-Gather DMA Requests",
+      "goal": "VirtIO-Block Chained Scatter-Gather DMA Requests",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-chained-sg-dma exits 0"
+      ],
+      "depends_on": [
+        "rbos-9809"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9811",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-write-alloc-create",
+      "title": "Writable Ext2 Block Allocation, Create, Unlink and Truncate",
+      "goal": "Writable Ext2 Block Allocation, Create, Unlink and Truncate",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-write-alloc-create exits 0"
+      ],
+      "depends_on": [
+        "rbos-9810"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9812",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-job-control-process-groups",
+      "title": "POSIX Process Groups, Sessions and Shell Job Control",
+      "goal": "POSIX Process Groups, Sessions and Shell Job Control",
+      "accept": [
+        "ops-core/verify.sh userland-job-control-process-groups exits 0"
+      ],
+      "depends_on": [
+        "rbos-9811"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9813",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-write-persistence-smoke",
+      "title": "QEMU Writable Ext2 Persistence and Job-Control Smoke Test",
+      "goal": "QEMU Writable Ext2 Persistence and Job-Control Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-write-persistence-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9812"
       ],
       "status": "pending",
       "timeout_min": 120
