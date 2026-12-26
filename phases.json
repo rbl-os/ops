@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9810,
+  "pending": 9823,
   "completed": 30,
   "phases": [
     {
@@ -157613,6 +157613,214 @@
       ],
       "depends_on": [
         "rbos-9843"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9845",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-64-fsgsbase-swapgs-user-access",
+      "title": "Enable FSGSBASE, SWAPGS, and user FS/GS base save/restore",
+      "goal": "Enable FSGSBASE, SWAPGS, and user FS/GS base save/restore",
+      "accept": [
+        "ops-core/verify.sh x86-64-fsgsbase-swapgs-user-access exits 0"
+      ],
+      "depends_on": [
+        "rbos-9844"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9846",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-owner-rmap-tracking",
+      "title": "Physical page owner tracking and reverse-mapping lookup",
+      "goal": "Physical page owner tracking and reverse-mapping lookup",
+      "accept": [
+        "ops-core/verify.sh mm-page-owner-rmap-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-9845"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9847",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-hugetlb-anonymous-page-fault",
+      "title": "Anonymous huge-page allocation and fault handling",
+      "goal": "Anonymous huge-page allocation and fault handling",
+      "accept": [
+        "ops-core/verify.sh mm-hugetlb-anonymous-page-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-9846"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9848",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-timerfd-interval-clock",
+      "title": "Monotonic and realtime timerfd interval clock handling",
+      "goal": "Monotonic and realtime timerfd interval clock handling",
+      "accept": [
+        "ops-core/verify.sh kernel-timerfd-interval-clock exits 0"
+      ],
+      "depends_on": [
+        "rbos-9847"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9849",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-virtio-input-modern-probe",
+      "title": "PCI modern VirtIO-input probe and feature negotiation",
+      "goal": "PCI modern VirtIO-input probe and feature negotiation",
+      "accept": [
+        "ops-core/verify.sh pci-virtio-input-modern-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-9848"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9850",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-input-event-queue-dma",
+      "title": "VirtIO-input event virtqueue DMA and interrupt completion",
+      "goal": "VirtIO-input event virtqueue DMA and interrupt completion",
+      "accept": [
+        "ops-core/verify.sh virtio-input-event-queue-dma exits 0"
+      ],
+      "depends_on": [
+        "rbos-9849"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9851",
+      "tier": 2,
+      "layer": 5,
+      "component": "input-subsystem-evdev-event-codes",
+      "title": "Input core event routing and evdev event-code translation",
+      "goal": "Input core event routing and evdev event-code translation",
+      "accept": [
+        "ops-core/verify.sh input-subsystem-evdev-event-codes exits 0"
+      ],
+      "depends_on": [
+        "rbos-9850"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9852",
+      "tier": 2,
+      "layer": 5,
+      "component": "input-evdev-blocking-read-poll",
+      "title": "Evdev blocking read, poll readiness, and nonblocking semantics",
+      "goal": "Evdev blocking read, poll readiness, and nonblocking semantics",
+      "accept": [
+        "ops-core/verify.sh input-evdev-blocking-read-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-9851"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9853",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-keymap-ioctl-translate",
+      "title": "Userland keymap ioctl translation and evtest-style inspection",
+      "goal": "Userland keymap ioctl translation and evtest-style inspection",
+      "accept": [
+        "ops-core/verify.sh userland-keymap-ioctl-translate exits 0"
+      ],
+      "depends_on": [
+        "rbos-9852"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9854",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-input-keyboard-smoke",
+      "title": "QEMU VirtIO keyboard input end-to-end smoke test",
+      "goal": "QEMU VirtIO keyboard input end-to-end smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-input-keyboard-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9853"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9855",
+      "tier": 1,
+      "layer": 4,
+      "component": "tmpfs-ramfs-inode-ops",
+      "title": "Add in-memory tmpfs filesystem",
+      "goal": "Add in-memory tmpfs filesystem",
+      "accept": [
+        "ops-core/verify.sh tmpfs-ramfs-inode-ops exits 0"
+      ],
+      "depends_on": [
+        "rbos-9854"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9856",
+      "tier": 2,
+      "layer": 5,
+      "component": "syscall-open-read-write-dispatch",
+      "title": "Dispatch basic POSIX file syscalls",
+      "goal": "Dispatch basic POSIX file syscalls",
+      "accept": [
+        "ops-core/verify.sh syscall-open-read-write-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9855"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9857",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-elf-initramfs-smoke",
+      "title": "Boot and run a user ELF from initramfs in QEMU",
+      "goal": "Boot and run a user ELF from initramfs in QEMU",
+      "accept": [
+        "ops-core/verify.sh qemu-elf-initramfs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9856"
       ],
       "status": "pending",
       "timeout_min": 120
