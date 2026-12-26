@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9795,
+  "pending": 9810,
   "completed": 30,
   "phases": [
     {
@@ -157373,6 +157373,246 @@
       ],
       "depends_on": [
         "rbos-9828"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9830",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-stack-guard",
+      "title": "Kernel stack guard pages and overflow reporting",
+      "goal": "Kernel stack guard pages and overflow reporting",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-stack-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-9829"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9831",
+      "tier": 2,
+      "layer": 1,
+      "component": "vmm-cow-page-fault",
+      "title": "Copy-on-write page fault handling for forked address spaces",
+      "goal": "Copy-on-write page fault handling for forked address spaces",
+      "accept": [
+        "ops-core/verify.sh vmm-cow-page-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-9830"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9832",
+      "tier": 1,
+      "layer": 2,
+      "component": "pci-msix-capability-setup",
+      "title": "PCIe MSI-X capability discovery and vector table programming",
+      "goal": "PCIe MSI-X capability discovery and vector table programming",
+      "accept": [
+        "ops-core/verify.sh pci-msix-capability-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-9831"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9833",
+      "tier": 1,
+      "layer": 2,
+      "component": "virtio-net-rx-queue-refill",
+      "title": "Virtio-net receive queue descriptor refill and buffer recycling",
+      "goal": "Virtio-net receive queue descriptor refill and buffer recycling",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-queue-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-9832"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9834",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-smp-ap-boot-handshake",
+      "title": "QEMU SMP application-processor startup handshake",
+      "goal": "QEMU SMP application-processor startup handshake",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-ap-boot-handshake exits 0"
+      ],
+      "depends_on": [
+        "rbos-9833"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9835",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-iret-frame-canonical-check",
+      "title": "Validate canonical addresses and selectors on iretq frame restore",
+      "goal": "Validate canonical addresses and selectors on iretq frame restore",
+      "accept": [
+        "ops-core/verify.sh x86-iret-frame-canonical-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-9834"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9836",
+      "tier": 2,
+      "layer": 2,
+      "component": "vmm-demand-zero-page-fault",
+      "title": "Demand-zero anonymous page fault allocation",
+      "goal": "Demand-zero anonymous page fault allocation",
+      "accept": [
+        "ops-core/verify.sh vmm-demand-zero-page-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-9835"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9837",
+      "tier": 2,
+      "layer": 2,
+      "component": "vmm-pte-accessed-dirty-bits",
+      "title": "Maintain PTE accessed and dirty bits with TLB-safe updates",
+      "goal": "Maintain PTE accessed and dirty bits with TLB-safe updates",
+      "accept": [
+        "ops-core/verify.sh vmm-pte-accessed-dirty-bits exits 0"
+      ],
+      "depends_on": [
+        "rbos-9836"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9838",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-waitqueue-exclusive-wakeup",
+      "title": "Exclusive waitqueue wakeup with fair handoff",
+      "goal": "Exclusive waitqueue wakeup with fair handoff",
+      "accept": [
+        "ops-core/verify.sh kernel-waitqueue-exclusive-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-9837"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9839",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-futex-wait-wake-arbitration",
+      "title": "Futex wait and wake arbitration with pending-wake accounting",
+      "goal": "Futex wait and wake arbitration with pending-wake accounting",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-wait-wake-arbitration exits 0"
+      ],
+      "depends_on": [
+        "rbos-9838"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9840",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-symlink-path-loop-limit",
+      "title": "Symlink expansion with loop detection and traversal limit",
+      "goal": "Symlink expansion with loop detection and traversal limit",
+      "accept": [
+        "ops-core/verify.sh vfs-symlink-path-loop-limit exits 0"
+      ],
+      "depends_on": [
+        "rbos-9839"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9841",
+      "tier": 2,
+      "layer": 5,
+      "component": "virtio-blk-request-timeout-recovery",
+      "title": "Virtio block request timeout detection and device recovery",
+      "goal": "Virtio block request timeout detection and device recovery",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-request-timeout-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-9840"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9842",
+      "tier": 2,
+      "layer": 5,
+      "component": "ahci-port-command-issue-completion",
+      "title": "AHCI port command issue and completion handling",
+      "goal": "AHCI port command issue and completion handling",
+      "accept": [
+        "ops-core/verify.sh ahci-port-command-issue-completion exits 0"
+      ],
+      "depends_on": [
+        "rbos-9841"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9843",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-mmap-file-backing",
+      "title": "POSIX file-backed mmap mapping and unmap semantics",
+      "goal": "POSIX file-backed mmap mapping and unmap semantics",
+      "accept": [
+        "ops-core/verify.sh userland-posix-mmap-file-backing exits 0"
+      ],
+      "depends_on": [
+        "rbos-9842"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9844",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-blk-io-smoke",
+      "title": "QEMU virtio-blk read/write and persistence smoke test",
+      "goal": "QEMU virtio-blk read/write and persistence smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-blk-io-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9843"
       ],
       "status": "pending",
       "timeout_min": 120
