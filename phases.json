@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8983,
+  "pending": 8997,
   "completed": 30,
   "phases": [
     {
@@ -144381,6 +144381,230 @@
       ],
       "depends_on": [
         "rbos-9016"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9018",
+      "tier": 2,
+      "layer": 3,
+      "component": "pci-msix-capability-parse",
+      "title": "Parse PCI MSI-X capability and configure interrupt vectors",
+      "goal": "Parse PCI MSI-X capability and configure interrupt vectors",
+      "accept": [
+        "ops-core/verify.sh pci-msix-capability-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-9017"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9019",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-pci-modern-negotiation",
+      "title": "Bring up virtio-pci modern devices with feature negotiation",
+      "goal": "Bring up virtio-pci modern devices with feature negotiation",
+      "accept": [
+        "ops-core/verify.sh virtio-pci-modern-negotiation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9018"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9020",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-block-request-queue",
+      "title": "Submit and complete virtio-block read and write requests",
+      "goal": "Submit and complete virtio-block read and write requests",
+      "accept": [
+        "ops-core/verify.sh virtio-block-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-9019"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9021",
+      "tier": 1,
+      "layer": 5,
+      "component": "elf-userland-static-loader",
+      "title": "Load and launch static ELF64 user programs",
+      "goal": "Load and launch static ELF64 user programs",
+      "accept": [
+        "ops-core/verify.sh elf-userland-static-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-9020"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9022",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-buddy-order-allocator",
+      "title": "Replace bump allocation with an order-based buddy physical allocator",
+      "goal": "Replace bump allocation with an order-based buddy physical allocator",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-order-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-9021"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9023",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-anonymous-cow-fault",
+      "title": "Handle anonymous copy-on-write faults with page refcounts",
+      "goal": "Handle anonymous copy-on-write faults with page refcounts",
+      "accept": [
+        "ops-core/verify.sh mm-anonymous-cow-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-9022"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9024",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-idle-work-stealing",
+      "title": "Balance runnable tasks with idle CPUs stealing from busy run queues",
+      "goal": "Balance runnable tasks with idle CPUs stealing from busy run queues",
+      "accept": [
+        "ops-core/verify.sh sched-idle-work-stealing exits 0"
+      ],
+      "depends_on": [
+        "rbos-9023"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9025",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-msi-enable",
+      "title": "Enable PCI MSI with capability parsing and per-device mask control",
+      "goal": "Enable PCI MSI with capability parsing and per-device mask control",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msi-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-9024"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9026",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-flush-request",
+      "title": "Implement VIRTIO_BLK_T_FLUSH and ordered write completion",
+      "goal": "Implement VIRTIO_BLK_T_FLUSH and ordered write completion",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-flush-request exits 0"
+      ],
+      "depends_on": [
+        "rbos-9025"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9027",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dynamic-elf-relocation",
+      "title": "Load dynamically linked ELF64 userland with PIE relocations",
+      "goal": "Load dynamically linked ELF64 userland with PIE relocations",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-elf-relocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9026"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9028",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-apic-ipi-reschedule-vector",
+      "title": "x86 APIC: IPI Reschedule Vector & Remote TLB Shootdown",
+      "goal": "x86 APIC: IPI Reschedule Vector & Remote TLB Shootdown",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ipi-reschedule-vector exits 0"
+      ],
+      "depends_on": [
+        "rbos-9027"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9029",
+      "tier": 2,
+      "layer": 3,
+      "component": "mm-userfaultfd-missing-fault",
+      "title": "MM: Userfaultfd Missing-Fault Registration & Handling",
+      "goal": "MM: Userfaultfd Missing-Fault Registration & Handling",
+      "accept": [
+        "ops-core/verify.sh mm-userfaultfd-missing-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-9028"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9030",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext4-orphan-inode-recovery",
+      "title": "VFS: ext4 Orphan Inode List Recovery on Mount",
+      "goal": "VFS: ext4 Orphan Inode List Recovery on Mount",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-orphan-inode-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-9029"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9031",
+      "tier": 1,
+      "layer": 5,
+      "component": "qemu-coverage-trace-harness",
+      "title": "QEMU: Boot Coverage Trace Harness & Phase Regression Gate",
+      "goal": "QEMU: Boot Coverage Trace Harness & Phase Regression Gate",
+      "accept": [
+        "ops-core/verify.sh qemu-coverage-trace-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9030"
       ],
       "status": "pending",
       "timeout_min": 120
