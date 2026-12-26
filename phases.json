@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8775,
+  "pending": 8797,
   "completed": 30,
   "phases": [
     {
@@ -141053,6 +141053,358 @@
       ],
       "depends_on": [
         "rbos-8808"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8810",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-path-canonicalization",
+      "title": "Canonical VFS path resolution",
+      "goal": "Canonical VFS path resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-path-canonicalization exits 0"
+      ],
+      "depends_on": [
+        "rbos-8809"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8811",
+      "tier": 1,
+      "layer": 3,
+      "component": "block-cache-lru-eviction",
+      "title": "Block cache LRU eviction",
+      "goal": "Block cache LRU eviction",
+      "accept": [
+        "ops-core/verify.sh block-cache-lru-eviction exits 0"
+      ],
+      "depends_on": [
+        "rbos-8810"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8812",
+      "tier": 1,
+      "layer": 5,
+      "component": "elf-pt-load-segment-mapper",
+      "title": "ELF PT_LOAD segment mapping",
+      "goal": "ELF PT_LOAD segment mapping",
+      "accept": [
+        "ops-core/verify.sh elf-pt-load-segment-mapper exits 0"
+      ],
+      "depends_on": [
+        "rbos-8811"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8813",
+      "tier": 1,
+      "layer": 5,
+      "component": "syscall-open-read-close",
+      "title": "Basic file syscalls",
+      "goal": "Basic file syscalls",
+      "accept": [
+        "ops-core/verify.sh syscall-open-read-close exits 0"
+      ],
+      "depends_on": [
+        "rbos-8812"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8814",
+      "tier": 1,
+      "layer": 2,
+      "component": "process-fd-table",
+      "title": "Per-process file descriptor table",
+      "goal": "Per-process file descriptor table",
+      "accept": [
+        "ops-core/verify.sh process-fd-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-8813"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8815",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-blk-read-request",
+      "title": "Virtio-blk read request path",
+      "goal": "Virtio-blk read request path",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-read-request exits 0"
+      ],
+      "depends_on": [
+        "rbos-8814"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8816",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-bar-mmio-mapper",
+      "title": "PCI BAR MMIO mapping",
+      "goal": "PCI BAR MMIO mapping",
+      "accept": [
+        "ops-core/verify.sh pci-bar-mmio-mapper exits 0"
+      ],
+      "depends_on": [
+        "rbos-8815"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8817",
+      "tier": 1,
+      "layer": 2,
+      "component": "scheduler-round-robin-preempt",
+      "title": "Preemptive round-robin scheduler",
+      "goal": "Preemptive round-robin scheduler",
+      "accept": [
+        "ops-core/verify.sh scheduler-round-robin-preempt exits 0"
+      ],
+      "depends_on": [
+        "rbos-8816"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8818",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-serial-kernel-log",
+      "title": "QEMU serial kernel log harness",
+      "goal": "QEMU serial kernel log harness",
+      "accept": [
+        "ops-core/verify.sh qemu-serial-kernel-log exits 0"
+      ],
+      "depends_on": [
+        "rbos-8817"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8819",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-hpet-main-counter-clockevent",
+      "title": "x86 HPET main counter and comparator programming",
+      "goal": "x86 HPET main counter and comparator programming",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-main-counter-clockevent exits 0"
+      ],
+      "depends_on": [
+        "rbos-8818"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8820",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pci-msi-msix-capability-enable",
+      "title": "PCI MSI/MSI-X capability parsing and interrupt enabling",
+      "goal": "PCI MSI/MSI-X capability parsing and interrupt enabling",
+      "accept": [
+        "ops-core/verify.sh x86-pci-msi-msix-capability-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-8819"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8821",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-iommu-dma-remapping-domain",
+      "title": "x86 IOMMU DMA remapping domain mapping",
+      "goal": "x86 IOMMU DMA remapping domain mapping",
+      "accept": [
+        "ops-core/verify.sh x86-iommu-dma-remapping-domain exits 0"
+      ],
+      "depends_on": [
+        "rbos-8820"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8822",
+      "tier": 1,
+      "layer": 3,
+      "component": "mm-slab-kmem-cache-reclaim",
+      "title": "Kernel slab cache allocation and reclaim",
+      "goal": "Kernel slab cache allocation and reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-slab-kmem-cache-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8821"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8823",
+      "tier": 1,
+      "layer": 4,
+      "component": "block-virtio-pci-queue-notify",
+      "title": "Virtio PCI block queue setup and notification",
+      "goal": "Virtio PCI block queue setup and notification",
+      "accept": [
+        "ops-core/verify.sh block-virtio-pci-queue-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-8822"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8824",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-inode-block-allocation-bitmaps",
+      "title": "Ext2 inode and block allocation bitmap management",
+      "goal": "Ext2 inode and block allocation bitmap management",
+      "accept": [
+        "ops-core/verify.sh ext2-inode-block-allocation-bitmaps exits 0"
+      ],
+      "depends_on": [
+        "rbos-8823"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8825",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-namespace-bind-propagation",
+      "title": "VFS mount namespace and bind mount propagation",
+      "goal": "VFS mount namespace and bind mount propagation",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-namespace-bind-propagation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8824"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8826",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-signalfd-sigprocmask-integration",
+      "title": "Userland signalfd and signal mask integration",
+      "goal": "Userland signalfd and signal mask integration",
+      "accept": [
+        "ops-core/verify.sh userland-signalfd-sigprocmask-integration exits 0"
+      ],
+      "depends_on": [
+        "rbos-8825"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8827",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-tcg-debug-exit-test-harness",
+      "title": "QEMU TCG debug-exit test harness integration",
+      "goal": "QEMU TCG debug-exit test harness integration",
+      "accept": [
+        "ops-core/verify.sh qemu-tcg-debug-exit-test-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-8826"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8828",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-tsc-deadline-apic-timer-calibration",
+      "title": "x86 TSC deadline timer calibration and programming",
+      "goal": "x86 TSC deadline timer calibration and programming",
+      "accept": [
+        "ops-core/verify.sh x86-tsc-deadline-apic-timer-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-8827"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8829",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-local-apic-ipi-delivery",
+      "title": "Inter-processor interrupt delivery via local APIC",
+      "goal": "Inter-processor interrupt delivery via local APIC",
+      "accept": [
+        "ops-core/verify.sh x86-local-apic-ipi-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-8828"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8830",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-idt-page-fault-recovery",
+      "title": "Page-fault handler with demand paging and kernel oops reporting",
+      "goal": "Page-fault handler with demand paging and kernel oops reporting",
+      "accept": [
+        "ops-core/verify.sh x86-idt-page-fault-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-8829"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8831",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-tcg-kernel-selftest-harness",
+      "title": "In-guest self-test runner with QEMU debug-exit verdicts",
+      "goal": "In-guest self-test runner with QEMU debug-exit verdicts",
+      "accept": [
+        "ops-core/verify.sh qemu-tcg-kernel-selftest-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-8830"
       ],
       "status": "pending",
       "timeout_min": 120
