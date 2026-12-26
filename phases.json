@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8552,
+  "pending": 8572,
   "completed": 30,
   "phases": [
     {
@@ -137485,6 +137485,326 @@
       ],
       "depends_on": [
         "rbos-8585"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8587",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-tss-ist-stack-switch",
+      "title": "Per-CPU TSS with IST stacks for exception isolation",
+      "goal": "Per-CPU TSS with IST stacks for exception isolation",
+      "accept": [
+        "ops-core/verify.sh x86-tss-ist-stack-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-8586"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8588",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-syscall-entry-stub",
+      "title": "SYSCALL/SYSRET entry path with user register save",
+      "goal": "SYSCALL/SYSRET entry path with user register save",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-entry-stub exits 0"
+      ],
+      "depends_on": [
+        "rbos-8587"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8589",
+      "tier": 1,
+      "layer": 2,
+      "component": "pmm-buddy-frame-allocator",
+      "title": "Buddy allocator for physical 4 KiB frames",
+      "goal": "Buddy allocator for physical 4 KiB frames",
+      "accept": [
+        "ops-core/verify.sh pmm-buddy-frame-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-8588"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8590",
+      "tier": 1,
+      "layer": 2,
+      "component": "vmm-demand-zero-page",
+      "title": "Demand-zero anonymous mappings in kernel page tables",
+      "goal": "Demand-zero anonymous mappings in kernel page tables",
+      "accept": [
+        "ops-core/verify.sh vmm-demand-zero-page exits 0"
+      ],
+      "depends_on": [
+        "rbos-8589"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8591",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-ecam-mmconfig-access",
+      "title": "PCIe ECAM configuration space access",
+      "goal": "PCIe ECAM configuration space access",
+      "accept": [
+        "ops-core/verify.sh pci-ecam-mmconfig-access exits 0"
+      ],
+      "depends_on": [
+        "rbos-8590"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8592",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-pci-queue-notify",
+      "title": "Virtio PCI split queue setup and doorbell notification",
+      "goal": "Virtio PCI split queue setup and doorbell notification",
+      "accept": [
+        "ops-core/verify.sh virtio-pci-queue-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-8591"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8593",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-inode-block-map",
+      "title": "Ext2 inode direct and indirect block mapping",
+      "goal": "Ext2 inode direct and indirect block mapping",
+      "accept": [
+        "ops-core/verify.sh ext2-inode-block-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-8592"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8594",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-isa-debug-exit-harness",
+      "title": "QEMU test harness using isa-debug-exit",
+      "goal": "QEMU test harness using isa-debug-exit",
+      "accept": [
+        "ops-core/verify.sh qemu-isa-debug-exit-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-8593"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8595",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-gdt-segment-descriptor-load",
+      "title": "Initialize GDT and reload flat kernel code/data segments",
+      "goal": "Initialize GDT and reload flat kernel code/data segments",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-segment-descriptor-load exits 0"
+      ],
+      "depends_on": [
+        "rbos-8594"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8596",
+      "tier": 2,
+      "layer": 2,
+      "component": "acpi-rsdp-root-discovery",
+      "title": "Locate and validate ACPI RSDP then enumerate RSDT/XSDT tables",
+      "goal": "Locate and validate ACPI RSDP then enumerate RSDT/XSDT tables",
+      "accept": [
+        "ops-core/verify.sh acpi-rsdp-root-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-8595"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8597",
+      "tier": 2,
+      "layer": 3,
+      "component": "io-apic-irq-routing",
+      "title": "Program IOAPIC redirection entries for legacy ISA IRQs",
+      "goal": "Program IOAPIC redirection entries for legacy ISA IRQs",
+      "accept": [
+        "ops-core/verify.sh io-apic-irq-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-8596"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8598",
+      "tier": 2,
+      "layer": 4,
+      "component": "ps2-keyboard-scancode-driver",
+      "title": "Initialize PS/2 keyboard and translate scan codes into key events",
+      "goal": "Initialize PS/2 keyboard and translate scan codes into key events",
+      "accept": [
+        "ops-core/verify.sh ps2-keyboard-scancode-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-8597"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8599",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-blk-virtqueue-init",
+      "title": "Initialize a virtio-blk PCI device and request virtqueue",
+      "goal": "Initialize a virtio-blk PCI device and request virtqueue",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-virtqueue-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-8598"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8600",
+      "tier": 1,
+      "layer": 5,
+      "component": "mbr-partition-table-parser",
+      "title": "Parse MBR partition entries and register block partition ranges",
+      "goal": "Parse MBR partition entries and register block partition ranges",
+      "accept": [
+        "ops-core/verify.sh mbr-partition-table-parser exits 0"
+      ],
+      "depends_on": [
+        "rbos-8599"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8601",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-syscall-dispatch-table",
+      "title": "Add kernel syscall dispatch table for userland VFS calls",
+      "goal": "Add kernel syscall dispatch table for userland VFS calls",
+      "accept": [
+        "ops-core/verify.sh userland-syscall-dispatch-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-8600"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8602",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-serial-console-smoke-boot",
+      "title": "Boot rbos under QEMU with serial console smoke checks",
+      "goal": "Boot rbos under QEMU with serial console smoke checks",
+      "accept": [
+        "ops-core/verify.sh qemu-serial-console-smoke-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-8601"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8603",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-paging-nx-enforcement",
+      "title": "x86-64 Paging NX and W^X Enforcement",
+      "goal": "x86-64 Paging NX and W^X Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-paging-nx-enforcement exits 0"
+      ],
+      "depends_on": [
+        "rbos-8602"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8604",
+      "tier": 1,
+      "layer": 4,
+      "component": "virtio-blk-request-chain",
+      "title": "VirtIO Block Scatter-Gather Request Chains",
+      "goal": "VirtIO Block Scatter-Gather Request Chains",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-request-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-8603"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8605",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-openat-resolve-beneath",
+      "title": "VFS openat2 RESOLVE_BENEATH Confinement",
+      "goal": "VFS openat2 RESOLVE_BENEATH Confinement",
+      "accept": [
+        "ops-core/verify.sh vfs-openat-resolve-beneath exits 0"
+      ],
+      "depends_on": [
+        "rbos-8604"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8606",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-nx-openat-smoke",
+      "title": "QEMU Smoke Boot for NX Faults and openat2 Confinement",
+      "goal": "QEMU Smoke Boot for NX Faults and openat2 Confinement",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nx-openat-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8605"
       ],
       "status": "pending",
       "timeout_min": 120
