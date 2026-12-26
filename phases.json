@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10355,
+  "pending": 10378,
   "completed": 30,
   "phases": [
     {
@@ -166333,6 +166333,374 @@
       ],
       "depends_on": [
         "rbos-10388"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10390",
+      "tier": 1,
+      "layer": 1,
+      "component": "physmem-bitmap-allocator",
+      "title": "Physical memory bitmap allocator",
+      "goal": "Physical memory bitmap allocator",
+      "accept": [
+        "ops-core/verify.sh physmem-bitmap-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-10389"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10391",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-vmm-paging",
+      "title": "Kernel virtual memory paging manager",
+      "goal": "Kernel virtual memory paging manager",
+      "accept": [
+        "ops-core/verify.sh kernel-vmm-paging exits 0"
+      ],
+      "depends_on": [
+        "rbos-10390"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10392",
+      "tier": 1,
+      "layer": 1,
+      "component": "idt-isr-exception-routing",
+      "title": "IDT and CPU exception routing",
+      "goal": "IDT and CPU exception routing",
+      "accept": [
+        "ops-core/verify.sh idt-isr-exception-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-10391"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10393",
+      "tier": 1,
+      "layer": 2,
+      "component": "lapic-ioapic-init",
+      "title": "LAPIC and IOAPIC interrupt controller setup",
+      "goal": "LAPIC and IOAPIC interrupt controller setup",
+      "accept": [
+        "ops-core/verify.sh lapic-ioapic-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-10392"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10394",
+      "tier": 2,
+      "layer": 2,
+      "component": "virtio-blk-device-init",
+      "title": "VirtIO block device initialization",
+      "goal": "VirtIO block device initialization",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-device-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-10393"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10395",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-core-inode-api",
+      "title": "VFS core inode and path API",
+      "goal": "VFS core inode and path API",
+      "accept": [
+        "ops-core/verify.sh vfs-core-inode-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-10394"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10396",
+      "tier": 2,
+      "layer": 4,
+      "component": "tmpfs-basic-ops",
+      "title": "tmpfs basic file operations",
+      "goal": "tmpfs basic file operations",
+      "accept": [
+        "ops-core/verify.sh tmpfs-basic-ops exits 0"
+      ],
+      "depends_on": [
+        "rbos-10395"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10397",
+      "tier": 2,
+      "layer": 5,
+      "component": "elf64-userspace-loader",
+      "title": "ELF64 user-space process loader",
+      "goal": "ELF64 user-space process loader",
+      "accept": [
+        "ops-core/verify.sh elf64-userspace-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-10396"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10398",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-kernel-boot-smoke",
+      "title": "QEMU headless kernel boot smoke test",
+      "goal": "QEMU headless kernel boot smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-kernel-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10397"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10399",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-idt-ist-double-fault",
+      "title": "x86-64 IDT IST Double-Fault and NMI Fallback Stacks",
+      "goal": "x86-64 IDT IST Double-Fault and NMI Fallback Stacks",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-idt-ist-double-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-10398"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10400",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-pte-dirty-bit-tracking",
+      "title": "Page Table Dirty and Accessed Bit Tracking",
+      "goal": "Page Table Dirty and Accessed Bit Tracking",
+      "accept": [
+        "ops-core/verify.sh mm-pte-dirty-bit-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-10399"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10401",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-percpu-page-lists",
+      "title": "Per-CPU Page Lists for Fast Order-0 Allocation",
+      "goal": "Per-CPU Page Lists for Fast Order-0 Allocation",
+      "accept": [
+        "ops-core/verify.sh mm-percpu-page-lists exits 0"
+      ],
+      "depends_on": [
+        "rbos-10400"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10402",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-migration-affinity",
+      "title": "Scheduler CPU Affinity and Migration Throttling",
+      "goal": "Scheduler CPU Affinity and Migration Throttling",
+      "accept": [
+        "ops-core/verify.sh sched-migration-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-10401"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10403",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-rseq-syscall-registration",
+      "title": "Kernel rseq Syscall Registration and Restart Handling",
+      "goal": "Kernel rseq Syscall Registration and Restart Handling",
+      "accept": [
+        "ops-core/verify.sh kernel-rseq-syscall-registration exits 0"
+      ],
+      "depends_on": [
+        "rbos-10402"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10404",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-command-timeout-abort",
+      "title": "AHCI Command Timeout and Port Abort Recovery",
+      "goal": "AHCI Command Timeout and Port Abort Recovery",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-command-timeout-abort exits 0"
+      ],
+      "depends_on": [
+        "rbos-10403"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10405",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dentry-shrinker-lru",
+      "title": "VFS Dentry Shrinker and LRU Reclaim",
+      "goal": "VFS Dentry Shrinker and LRU Reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-shrinker-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-10404"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10406",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-atomic-writebegin-rollback",
+      "title": "VFS Atomic Write Begin and Rollback Support",
+      "goal": "VFS Atomic Write Begin and Rollback Support",
+      "accept": [
+        "ops-core/verify.sh vfs-atomic-writebegin-rollback exits 0"
+      ],
+      "depends_on": [
+        "rbos-10405"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10407",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-service-dependency-graph",
+      "title": "Userland Init Service Dependency Graph and Parallel Startup",
+      "goal": "Userland Init Service Dependency Graph and Parallel Startup",
+      "accept": [
+        "ops-core/verify.sh userland-service-dependency-graph exits 0"
+      ],
+      "depends_on": [
+        "rbos-10406"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10408",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-nvme-multipath-fault-harness",
+      "title": "QEMU NVMe Multipath Fault-Injection Harness",
+      "goal": "QEMU NVMe Multipath Fault-Injection Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-nvme-multipath-fault-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-10407"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10409",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-irq-stack-guard-overflow",
+      "title": "Per-CPU IRQ stack guard page and overflow detection",
+      "goal": "Per-CPU IRQ stack guard page and overflow detection",
+      "accept": [
+        "ops-core/verify.sh x86-arch-irq-stack-guard-overflow exits 0"
+      ],
+      "depends_on": [
+        "rbos-10408"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10410",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vmemmap-pfn-metadata-init",
+      "title": "vmemmap struct page metadata initialization for physical memory",
+      "goal": "vmemmap struct page metadata initialization for physical memory",
+      "accept": [
+        "ops-core/verify.sh mm-vmemmap-pfn-metadata-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-10409"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10411",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-rng-virtqueue-reseed",
+      "title": "VirtIO RNG virtqueue request submission and CSPRNG reseed",
+      "goal": "VirtIO RNG virtqueue request submission and CSPRNG reseed",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-rng-virtqueue-reseed exits 0"
+      ],
+      "depends_on": [
+        "rbos-10410"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10412",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-arc4random-fork-reseed",
+      "title": "Fork-safe arc4random state with getrandom-backed reseeding",
+      "goal": "Fork-safe arc4random state with getrandom-backed reseeding",
+      "accept": [
+        "ops-core/verify.sh userland-libc-arc4random-fork-reseed exits 0"
+      ],
+      "depends_on": [
+        "rbos-10411"
       ],
       "status": "pending",
       "timeout_min": 120
