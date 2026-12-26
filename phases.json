@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8962,
+  "pending": 8983,
   "completed": 30,
   "phases": [
     {
@@ -144045,6 +144045,342 @@
       ],
       "depends_on": [
         "rbos-8995"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8997",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-smap-supervisor-access-prevention",
+      "title": "x86 SMAP Supervisor Access Prevention and Explicit uaccess Overrides",
+      "goal": "x86 SMAP Supervisor Access Prevention and Explicit uaccess Overrides",
+      "accept": [
+        "ops-core/verify.sh x86-smap-supervisor-access-prevention exits 0"
+      ],
+      "depends_on": [
+        "rbos-8996"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8998",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-khugep-collapse-anonymous",
+      "title": "MM: Anonymous THP Collapse of Aligned 2MB VMA Ranges",
+      "goal": "MM: Anonymous THP Collapse of Aligned 2MB VMA Ranges",
+      "accept": [
+        "ops-core/verify.sh mm-khugep-collapse-anonymous exits 0"
+      ],
+      "depends_on": [
+        "rbos-8997"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8999",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-latency-nice",
+      "title": "Kernel Scheduler Latency-Nice and Wakeup Placement Hints",
+      "goal": "Kernel Scheduler Latency-Nice and Wakeup Placement Hints",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-latency-nice exits 0"
+      ],
+      "depends_on": [
+        "rbos-8998"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9000",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-pipe-resize-fcntl",
+      "title": "VFS Pipe Capacity Resizing via F_SETPIPE_SZ and F_GETPIPE_SZ",
+      "goal": "VFS Pipe Capacity Resizing via F_SETPIPE_SZ and F_GETPIPE_SZ",
+      "accept": [
+        "ops-core/verify.sh vfs-pipe-resize-fcntl exits 0"
+      ],
+      "depends_on": [
+        "rbos-8999"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9001",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fanotify-mark-evict",
+      "title": "fanotify Mark Eviction, Inode Reincarnation, and Ignored Mask Handling",
+      "goal": "fanotify Mark Eviction, Inode Reincarnation, and Ignored Mask Handling",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-mark-evict exits 0"
+      ],
+      "depends_on": [
+        "rbos-9000"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9002",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-rbos-df-fstype-filter",
+      "title": "rbos-df Filesystem Type Filtering and JSON Output",
+      "goal": "rbos-df Filesystem Type Filtering and JSON Output",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-df-fstype-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-9001"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9003",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-ip-route-table",
+      "title": "rbos-ip Route Table Display and Policy Rule Filtering",
+      "goal": "rbos-ip Route Table Display and Policy Rule Filtering",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-ip-route-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-9002"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9004",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-dsm-deallocate",
+      "title": "NVMe Dataset Management Deallocate and Write-Zeroes Handling",
+      "goal": "NVMe Dataset Management Deallocate and Write-Zeroes Handling",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-dsm-deallocate exits 0"
+      ],
+      "depends_on": [
+        "rbos-9003"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9005",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-sgl-smoke",
+      "title": "Headless QEMU NVMe Scatter-Gather List I/O Smoke Harness",
+      "goal": "Headless QEMU NVMe Scatter-Gather List I/O Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-sgl-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9004"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9006",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-fsgsbase-swapgs-kernel",
+      "title": "Enable FSGSBASE and SWAPGS-aware kernel entry paths",
+      "goal": "Enable FSGSBASE and SWAPGS-aware kernel entry paths",
+      "accept": [
+        "ops-core/verify.sh x86-fsgsbase-swapgs-kernel exits 0"
+      ],
+      "depends_on": [
+        "rbos-9005"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9007",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-rmap-anon-exclusive-marker",
+      "title": "Anonymous rmap exclusive mapping marker",
+      "goal": "Anonymous rmap exclusive mapping marker",
+      "accept": [
+        "ops-core/verify.sh mm-rmap-anon-exclusive-marker exits 0"
+      ],
+      "depends_on": [
+        "rbos-9006"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9008",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-request-batching",
+      "title": "Virtio-blk request submission batching",
+      "goal": "Virtio-blk request submission batching",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-request-batching exits 0"
+      ],
+      "depends_on": [
+        "rbos-9007"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9009",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-iomap-dio-unaligned-fallback",
+      "title": "Direct I/O unaligned extent fallback",
+      "goal": "Direct I/O unaligned extent fallback",
+      "accept": [
+        "ops-core/verify.sh vfs-iomap-dio-unaligned-fallback exits 0"
+      ],
+      "depends_on": [
+        "rbos-9008"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9010",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-negative-timeout",
+      "title": "Negative dentry timeout and revalidation",
+      "goal": "Negative dentry timeout and revalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-negative-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-9009"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9011",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-lsattr-cli",
+      "title": "rbos lsattr extended attribute listing utility",
+      "goal": "rbos lsattr extended attribute listing utility",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-lsattr-cli exits 0"
+      ],
+      "depends_on": [
+        "rbos-9010"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9012",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-lsattr-smoke",
+      "title": "Headless QEMU smoke test for rbos lsattr",
+      "goal": "Headless QEMU smoke test for rbos lsattr",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-lsattr-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9011"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9013",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-sysret-rflags-mask",
+      "title": "Mask unsafe RFLAGS bits on SYSRET",
+      "goal": "Mask unsafe RFLAGS bits on SYSRET",
+      "accept": [
+        "ops-core/verify.sh x86-sysret-rflags-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-9012"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9014",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-ksm-stable-tree-age",
+      "title": "Kernel same-page merging with stable-tree aging",
+      "goal": "Kernel same-page merging with stable-tree aging",
+      "accept": [
+        "ops-core/verify.sh mm-ksm-stable-tree-age exits 0"
+      ],
+      "depends_on": [
+        "rbos-9013"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9015",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-umip-address-check-emulation",
+      "title": "x86 UMIP: User-Mode Instruction Prevention and Kernel SGDT/SIDT Emulation",
+      "goal": "x86 UMIP: User-Mode Instruction Prevention and Kernel SGDT/SIDT Emulation",
+      "accept": [
+        "ops-core/verify.sh x86-umip-address-check-emulation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9014"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9016",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-mlock-accounted-vma-limit",
+      "title": "MM: RLIMIT_MEMLOCK Accounting for Locked VMAs and Pages",
+      "goal": "MM: RLIMIT_MEMLOCK Accounting for Locked VMAs and Pages",
+      "accept": [
+        "ops-core/verify.sh mm-mlock-accounted-vma-limit exits 0"
+      ],
+      "depends_on": [
+        "rbos-9015"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9017",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-write-zeroes-req",
+      "title": "Virtio-BLK: VIRTIO_BLK_T_WRITE_ZEROES Request and Status Handling",
+      "goal": "Virtio-BLK: VIRTIO_BLK_T_WRITE_ZEROES Request and Status Handling",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-write-zeroes-req exits 0"
+      ],
+      "depends_on": [
+        "rbos-9016"
       ],
       "status": "pending",
       "timeout_min": 120
