@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9944,
+  "pending": 9963,
   "completed": 30,
   "phases": [
     {
@@ -159757,6 +159757,310 @@
       ],
       "depends_on": [
         "rbos-9977"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9979",
+      "tier": 2,
+      "layer": 2,
+      "component": "slab-kmalloc-caches",
+      "title": "Tier 2 Layer 2: Slab Allocator with Size Classes, Per-CPU Magazines & kmalloc/kfree",
+      "goal": "Tier 2 Layer 2: Slab Allocator with Size Classes, Per-CPU Magazines & kmalloc/kfree",
+      "accept": [
+        "ops-core/verify.sh slab-kmalloc-caches exits 0"
+      ],
+      "depends_on": [
+        "rbos-9978"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9980",
+      "tier": 2,
+      "layer": 3,
+      "component": "kthread-lifecycle",
+      "title": "Tier 2 Layer 3: Kernel Threads with Guarded Stacks, Join, Exit & Reaping",
+      "goal": "Tier 2 Layer 3: Kernel Threads with Guarded Stacks, Join, Exit & Reaping",
+      "accept": [
+        "ops-core/verify.sh kthread-lifecycle exits 0"
+      ],
+      "depends_on": [
+        "rbos-9979"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9981",
+      "tier": 2,
+      "layer": 3,
+      "component": "fork-wait-lifecycle",
+      "title": "Tier 2 Layer 3: Fork/Clone Address-Space Duplication, waitpid Reaping & Orphan Reparenting",
+      "goal": "Tier 2 Layer 3: Fork/Clone Address-Space Duplication, waitpid Reaping & Orphan Reparenting",
+      "accept": [
+        "ops-core/verify.sh fork-wait-lifecycle exits 0"
+      ],
+      "depends_on": [
+        "rbos-9980"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9982",
+      "tier": 2,
+      "layer": 4,
+      "component": "ahci-sata-block",
+      "title": "Tier 2 Layer 4: AHCI SATA Controller, DMA PRDT & Block-Device Driver",
+      "goal": "Tier 2 Layer 4: AHCI SATA Controller, DMA PRDT & Block-Device Driver",
+      "accept": [
+        "ops-core/verify.sh ahci-sata-block exits 0"
+      ],
+      "depends_on": [
+        "rbos-9981"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9983",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-writable",
+      "title": "Tier 2 Layer 5: Read-Write Ext2 Filesystem with Bitmap Allocation & Directory Mutation",
+      "goal": "Tier 2 Layer 5: Read-Write Ext2 Filesystem with Bitmap Allocation & Directory Mutation",
+      "accept": [
+        "ops-core/verify.sh ext2-writable exits 0"
+      ],
+      "depends_on": [
+        "rbos-9982"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9984",
+      "tier": 2,
+      "layer": 6,
+      "component": "shell-job-control",
+      "title": "Tier 2 Layer 6: Shell Pipelines, Process Groups, Sessions & Job Control",
+      "goal": "Tier 2 Layer 6: Shell Pipelines, Process Groups, Sessions & Job Control",
+      "accept": [
+        "ops-core/verify.sh shell-job-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-9983"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9985",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-matrix-harness",
+      "title": "Tier 2 Layer 6: Deterministic QEMU Boot Matrix, Timeout Logging & CI Result Aggregation",
+      "goal": "Tier 2 Layer 6: Deterministic QEMU Boot Matrix, Timeout Logging & CI Result Aggregation",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-matrix-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9984"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9986",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-8259-pic-remap",
+      "title": "Remap and mask legacy 8259 PIC IRQs",
+      "goal": "Remap and mask legacy 8259 PIC IRQs",
+      "accept": [
+        "ops-core/verify.sh x86-8259-pic-remap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9985"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9987",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-pit-tick-calibration",
+      "title": "Program PIT channel 0 for periodic kernel ticks",
+      "goal": "Program PIT channel 0 for periodic kernel ticks",
+      "accept": [
+        "ops-core/verify.sh x86-pit-tick-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-9986"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9988",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-exception-idt-dispatch",
+      "title": "Install IDT gates and exception dispatch stubs",
+      "goal": "Install IDT gates and exception dispatch stubs",
+      "accept": [
+        "ops-core/verify.sh x86-exception-idt-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9987"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9989",
+      "tier": 1,
+      "layer": 2,
+      "component": "vmm-kernel-direct-map",
+      "title": "Establish kernel virtual direct map and page-table API",
+      "goal": "Establish kernel virtual direct map and page-table API",
+      "accept": [
+        "ops-core/verify.sh vmm-kernel-direct-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-9988"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9990",
+      "tier": 1,
+      "layer": 4,
+      "component": "pci-config-enumeration",
+      "title": "Enumerate PCI devices via configuration space",
+      "goal": "Enumerate PCI devices via configuration space",
+      "accept": [
+        "ops-core/verify.sh pci-config-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-9989"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9991",
+      "tier": 1,
+      "layer": 4,
+      "component": "uart-16550-polling-console",
+      "title": "Bring up 16550 UART polling console",
+      "goal": "Bring up 16550 UART polling console",
+      "accept": [
+        "ops-core/verify.sh uart-16550-polling-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-9990"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9992",
+      "tier": 2,
+      "layer": 3,
+      "component": "round-robin-scheduler",
+      "title": "Preemptive round-robin kernel scheduler",
+      "goal": "Preemptive round-robin kernel scheduler",
+      "accept": [
+        "ops-core/verify.sh round-robin-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-9991"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9993",
+      "tier": 2,
+      "layer": 6,
+      "component": "elf-static-user-exec",
+      "title": "Load and execute static ELF user programs",
+      "goal": "Load and execute static ELF user programs",
+      "accept": [
+        "ops-core/verify.sh elf-static-user-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-9992"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9994",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-tsc-invariant-calibration",
+      "title": "x86 TSC Invariant Calibration & Monotonic Clock Source",
+      "goal": "x86 TSC Invariant Calibration & Monotonic Clock Source",
+      "accept": [
+        "ops-core/verify.sh x86-tsc-invariant-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-9993"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9995",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-futex-requeue-wake",
+      "title": "Kernel Futex Requeue PI Wait-Queue Wakeup",
+      "goal": "Kernel Futex Requeue PI Wait-Queue Wakeup",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-requeue-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-9994"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9996",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-ext2-fsck-orphan-recovery",
+      "title": "VFS Ext2 Orphan Inode Recovery & Metadata Integrity Check",
+      "goal": "VFS Ext2 Orphan Inode Recovery & Metadata Integrity Check",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-fsck-orphan-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-9995"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9997",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-shell-function-definitions",
+      "title": "Userland Shell Function Definitions & Local Scopes",
+      "goal": "Userland Shell Function Definitions & Local Scopes",
+      "accept": [
+        "ops-core/verify.sh userland-shell-function-definitions exits 0"
+      ],
+      "depends_on": [
+        "rbos-9996"
       ],
       "status": "pending",
       "timeout_min": 120
