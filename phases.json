@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9676,
+  "pending": 9690,
   "completed": 30,
   "phases": [
     {
@@ -155469,6 +155469,230 @@
       ],
       "depends_on": [
         "rbos-9709"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9711",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-fault-cow-share",
+      "title": "Copy-on-Write Fork Sharing and Write-Fault Break",
+      "goal": "Copy-on-Write Fork Sharing and Write-Fault Break",
+      "accept": [
+        "ops-core/verify.sh mm-page-fault-cow-share exits 0"
+      ],
+      "depends_on": [
+        "rbos-9710"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9712",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-msix-mask-unmask",
+      "title": "PCIe MSI-X Table Mask/Unmask and Function-Level Enable",
+      "goal": "PCIe MSI-X Table Mask/Unmask and Function-Level Enable",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msix-mask-unmask exits 0"
+      ],
+      "depends_on": [
+        "rbos-9711"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9713",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-blk-scatter-gather-chain",
+      "title": "VirtIO Block Scatter-Gather Descriptor Chains",
+      "goal": "VirtIO Block Scatter-Gather Descriptor Chains",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-scatter-gather-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-9712"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9714",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virtio-net-ping-smoke",
+      "title": "QEMU VirtIO-Net Boot and ICMP Echo Smoke Harness",
+      "goal": "QEMU VirtIO-Net Boot and ICMP Echo Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-net-ping-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9713"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9715",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-idt-tss-ist-stack",
+      "title": "x86-64 IDT, TSS and IST exception stacks",
+      "goal": "x86-64 IDT, TSS and IST exception stacks",
+      "accept": [
+        "ops-core/verify.sh x86-idt-tss-ist-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-9714"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9716",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vma-anon-mmap",
+      "title": "Anonymous VMA mmap and munmap",
+      "goal": "Anonymous VMA mmap and munmap",
+      "accept": [
+        "ops-core/verify.sh mm-vma-anon-mmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9715"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9717",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-pci-msi-vector-alloc",
+      "title": "PCI MSI vector allocation and enablement",
+      "goal": "PCI MSI vector allocation and enablement",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msi-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-9716"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9718",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-virtio-net-rx-ring",
+      "title": "Virtio-net RX virtqueue and packet receive path",
+      "goal": "Virtio-net RX virtqueue and packet receive path",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-9717"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9719",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-tmpfs-file-io",
+      "title": "tmpfs create, read, write, and truncate",
+      "goal": "tmpfs create, read, write, and truncate",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-file-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-9718"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9720",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-initramfs-serial-boot",
+      "title": "QEMU initramfs boot to serial shell smoke",
+      "goal": "QEMU initramfs boot to serial shell smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-initramfs-serial-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-9719"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9721",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-kstack-guard-page-fault",
+      "title": "Kernel Stack Guard Page and Overflow Fault Handling",
+      "goal": "Kernel Stack Guard Page and Overflow Fault Handling",
+      "accept": [
+        "ops-core/verify.sh kernel-kstack-guard-page-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-9720"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9722",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-16550-uart-irq-rx-ring",
+      "title": "16550 UART Interrupt-Driven RX Ring and TX Drain",
+      "goal": "16550 UART Interrupt-Driven RX Ring and TX Drain",
+      "accept": [
+        "ops-core/verify.sh driver-16550-uart-irq-rx-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-9721"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9723",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-symlink-eloop-resolution",
+      "title": "VFS Symlink Resolution with ELOOP and Relative Target Traversal",
+      "goal": "VFS Symlink Resolution with ELOOP and Relative Target Traversal",
+      "accept": [
+        "ops-core/verify.sh vfs-symlink-eloop-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-9722"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9724",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-userland-pid1-reap-smoke",
+      "title": "QEMU PID 1 Orphan Reaping and Serial Exit Smoke",
+      "goal": "QEMU PID 1 Orphan Reaping and Serial Exit Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-userland-pid1-reap-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9723"
       ],
       "status": "pending",
       "timeout_min": 120
