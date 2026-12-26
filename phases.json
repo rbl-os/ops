@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10120,
+  "pending": 10127,
   "completed": 30,
   "phases": [
     {
@@ -162573,6 +162573,118 @@
       ],
       "depends_on": [
         "rbos-10153"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10155",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-gdt-tss-init",
+      "title": "Initialize GDT and 64-bit TSS",
+      "goal": "Initialize GDT and 64-bit TSS",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-tss-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-10154"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10156",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-paging-isolation",
+      "title": "Build kernel page tables with higher-half isolation",
+      "goal": "Build kernel page tables with higher-half isolation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-paging-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-10155"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10157",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-block-device-driver",
+      "title": "Expose virtio-blk as a block device",
+      "goal": "Expose virtio-blk as a block device",
+      "accept": [
+        "ops-core/verify.sh virtio-block-device-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-10156"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10158",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-mount-root-filesystem",
+      "title": "Mount a read-only root filesystem through VFS",
+      "goal": "Mount a read-only root filesystem through VFS",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-root-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-10157"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10159",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-userland-boot-smoke",
+      "title": "Boot to userland init under QEMU",
+      "goal": "Boot to userland init under QEMU",
+      "accept": [
+        "ops-core/verify.sh qemu-userland-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10158"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10160",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-user-address-space",
+      "title": "Per-process user address space isolation",
+      "goal": "Per-process user address space isolation",
+      "accept": [
+        "ops-core/verify.sh kernel-user-address-space exits 0"
+      ],
+      "depends_on": [
+        "rbos-10159"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10161",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-shell-command-loop",
+      "title": "Minimal userland shell command loop",
+      "goal": "Minimal userland shell command loop",
+      "accept": [
+        "ops-core/verify.sh userland-shell-command-loop exits 0"
+      ],
+      "depends_on": [
+        "rbos-10160"
       ],
       "status": "pending",
       "timeout_min": 120
