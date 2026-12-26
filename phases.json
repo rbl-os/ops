@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10023,
+  "pending": 10046,
   "completed": 30,
   "phases": [
     {
@@ -161021,6 +161021,374 @@
       ],
       "depends_on": [
         "rbos-10056"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10058",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-acpi-madt-numa-pxm-affinity",
+      "title": "ACPI MADT/SRAT NUMA PXM Affinity Map",
+      "goal": "ACPI MADT/SRAT NUMA PXM Affinity Map",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-madt-numa-pxm-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-10057"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10059",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-buddy-pcp-high-order-drain",
+      "title": "Buddy PCP High-Order Batch Drain and Watermark Recheck",
+      "goal": "Buddy PCP High-Order Batch Drain and Watermark Recheck",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-pcp-high-order-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-10058"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10060",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vma-anon-merge-uffd-wp",
+      "title": "Anonymous VMA Merge with Userfaultfd-WP Preservation",
+      "goal": "Anonymous VMA Merge with Userfaultfd-WP Preservation",
+      "accept": [
+        "ops-core/verify.sh mm-vma-anon-merge-uffd-wp exits 0"
+      ],
+      "depends_on": [
+        "rbos-10059"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10061",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-futex-pi-robust-wake-chain",
+      "title": "Futex PI Robust List Wake Chain Validation",
+      "goal": "Futex PI Robust List Wake Chain Validation",
+      "accept": [
+        "ops-core/verify.sh sched-futex-pi-robust-wake-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-10060"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10062",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-io-sgl-prp-split-resync",
+      "title": "NVMe I/O SGL/PRP Split and Resync Completion",
+      "goal": "NVMe I/O SGL/PRP Split and Resync Completion",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-io-sgl-prp-split-resync exits 0"
+      ],
+      "depends_on": [
+        "rbos-10061"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10063",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rss-rx-queue-steer",
+      "title": "Virtio-Net RSS RX Queue Steering and Flow Hash",
+      "goal": "Virtio-Net RSS RX Queue Steering and Flow Hash",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rss-rx-queue-steer exits 0"
+      ],
+      "depends_on": [
+        "rbos-10062"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10064",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-idmapped-mount-acl-shift-inherit",
+      "title": "Idmapped Mount ACL Shift and Default Inheritance",
+      "goal": "Idmapped Mount ACL Shift and Default Inheritance",
+      "accept": [
+        "ops-core/verify.sh vfs-idmapped-mount-acl-shift-inherit exits 0"
+      ],
+      "depends_on": [
+        "rbos-10063"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10065",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-elf-auxv-rseq-vdso-parse",
+      "title": "ELF Auxv RSEQ and vDSO Parsing in Dynamic Loader",
+      "goal": "ELF Auxv RSEQ and vDSO Parsing in Dynamic Loader",
+      "accept": [
+        "ops-core/verify.sh userland-elf-auxv-rseq-vdso-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-10064"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10066",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-malloc-arena-madvise-trim",
+      "title": "libc malloc Arena Madvise Trim and Decommit",
+      "goal": "libc malloc Arena Madvise Trim and Decommit",
+      "accept": [
+        "ops-core/verify.sh userland-libc-malloc-arena-madvise-trim exits 0"
+      ],
+      "depends_on": [
+        "rbos-10065"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10067",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-nvme-io-prp-list-reset-smoke",
+      "title": "QEMU NVMe PRP-List I/O Reset Recovery Smoke",
+      "goal": "QEMU NVMe PRP-List I/O Reset Recovery Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-nvme-io-prp-list-reset-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10066"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10068",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pcid-invpcid-tlb-shootdown",
+      "title": "PCID-aware address-space switches with INVPCID and targeted shootdown IPIs",
+      "goal": "PCID-aware address-space switches with INVPCID and targeted shootdown IPIs",
+      "accept": [
+        "ops-core/verify.sh x86-pcid-invpcid-tlb-shootdown exits 0"
+      ],
+      "depends_on": [
+        "rbos-10067"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10069",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-percpu-page-list-highorder-drain",
+      "title": "Per-CPU page-list batches with watermarks and high-order buddy drain",
+      "goal": "Per-CPU page-list batches with watermarks and high-order buddy drain",
+      "accept": [
+        "ops-core/verify.sh mm-percpu-page-list-highorder-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-10068"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10070",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-eevdf-lag-deadline-placement",
+      "title": "EEVDF virtual-deadline selection with lag tracking and slice placement",
+      "goal": "EEVDF virtual-deadline selection with lag tracking and slice placement",
+      "accept": [
+        "ops-core/verify.sh sched-eevdf-lag-deadline-placement exits 0"
+      ],
+      "depends_on": [
+        "rbos-10069"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10071",
+      "tier": 2,
+      "layer": 3,
+      "component": "irq-msix-vector-affinity-allocation",
+      "title": "MSI-X vector allocation with per-CPU affinity and irq_domain mapping",
+      "goal": "MSI-X vector allocation with per-CPU affinity and irq_domain mapping",
+      "accept": [
+        "ops-core/verify.sh irq-msix-vector-affinity-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-10070"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10072",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-queue-reset-recovery",
+      "title": "virtio-blk multiqueue submission with used-ring reaping and reset recovery",
+      "goal": "virtio-blk multiqueue submission with used-ring reaping and reset recovery",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-queue-reset-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-10071"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10073",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-e1000-napi-rx-reclaim-watchdog",
+      "title": "e1000/e1000e NAPI budgeted RX reclaim with TX completion watchdog",
+      "goal": "e1000/e1000e NAPI budgeted RX reclaim with TX completion watchdog",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-napi-rx-reclaim-watchdog exits 0"
+      ],
+      "depends_on": [
+        "rbos-10072"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10074",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dentry-inode-shrinker-lru",
+      "title": "dentry and inode LRU shrinkers with RCU path lookup",
+      "goal": "dentry and inode LRU shrinkers with RCU path lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-inode-shrinker-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-10073"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10075",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext4-jbd2-replay-checkpoint-order",
+      "title": "ext4 JBD2 journal replay and checkpoint ordering on mount",
+      "goal": "ext4 JBD2 journal replay and checkpoint ordering on mount",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-jbd2-replay-checkpoint-order exits 0"
+      ],
+      "depends_on": [
+        "rbos-10074"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10076",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-ldso-relro-ifunc-tls-versioning",
+      "title": "Dynamic linker RELRO enforcement with IFUNC, TLS, and symbol versioning",
+      "goal": "Dynamic linker RELRO enforcement with IFUNC, TLS, and symbol versioning",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-relro-ifunc-tls-versioning exits 0"
+      ],
+      "depends_on": [
+        "rbos-10075"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10077",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-apic-ipi-shorthand-broadcast",
+      "title": "Add x86 APIC IPI shorthand broadcast and self-IPI fast paths",
+      "goal": "Add x86 APIC IPI shorthand broadcast and self-IPI fast paths",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ipi-shorthand-broadcast exits 0"
+      ],
+      "depends_on": [
+        "rbos-10076"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10078",
+      "tier": 1,
+      "layer": 3,
+      "component": "mm-slab-percpu-cache-reap-balance",
+      "title": "Balance and reap per-CPU slab caches under memory pressure",
+      "goal": "Balance and reap per-CPU slab caches under memory pressure",
+      "accept": [
+        "ops-core/verify.sh mm-slab-percpu-cache-reap-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-10077"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10079",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dcache-dotdot-parent-revalidate",
+      "title": "Revalidate dot and dotdot dentries across rename and mount changes",
+      "goal": "Revalidate dot and dotdot dentries across rename and mount changes",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-dotdot-parent-revalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-10078"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10080",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-smp-apic-tlb-shootdown-smoke",
+      "title": "Add QEMU SMP smoke test for cross-CPU TLB shootdown",
+      "goal": "Add QEMU SMP smoke test for cross-CPU TLB shootdown",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-smp-apic-tlb-shootdown-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10079"
       ],
       "status": "pending",
       "timeout_min": 120
