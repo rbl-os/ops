@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8836,
+  "pending": 8857,
   "completed": 30,
   "phases": [
     {
@@ -142029,6 +142029,342 @@
       ],
       "depends_on": [
         "rbos-8869"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8871",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-cpuid-topology-cache-leaf",
+      "title": "x86 CPUID Topology and Cache Leaf Parsing",
+      "goal": "x86 CPUID Topology and Cache Leaf Parsing",
+      "accept": [
+        "ops-core/verify.sh x86-cpuid-topology-cache-leaf exits 0"
+      ],
+      "depends_on": [
+        "rbos-8870"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8872",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-syscall-ptrace-single-step-trap",
+      "title": "x86 Syscall Ptrace Single-Step Trap Handling",
+      "goal": "x86 Syscall Ptrace Single-Step Trap Handling",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-ptrace-single-step-trap exits 0"
+      ],
+      "depends_on": [
+        "rbos-8871"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8873",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-pt-access-dirty-bit-testclear",
+      "title": "Page Table Accessed and Dirty Bit Test-and-Clear",
+      "goal": "Page Table Accessed and Dirty Bit Test-and-Clear",
+      "accept": [
+        "ops-core/verify.sh mm-pt-access-dirty-bit-testclear exits 0"
+      ],
+      "depends_on": [
+        "rbos-8872"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8874",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-waitqueue-exclusive-wakeup",
+      "title": "Scheduler Waitqueue Exclusive Wakeup Ordering",
+      "goal": "Scheduler Waitqueue Exclusive Wakeup Ordering",
+      "accept": [
+        "ops-core/verify.sh sched-waitqueue-exclusive-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-8873"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8875",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-acpi-ec-space-battery-query",
+      "title": "ACPI Embedded Controller Space Battery Query",
+      "goal": "ACPI Embedded Controller Space Battery Query",
+      "accept": [
+        "ops-core/verify.sh driver-acpi-ec-space-battery-query exits 0"
+      ],
+      "depends_on": [
+        "rbos-8874"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8876",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-i2c-adapter-transfer",
+      "title": "VirtIO I2C Adapter Transfer Engine",
+      "goal": "VirtIO I2C Adapter Transfer Engine",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-i2c-adapter-transfer exits 0"
+      ],
+      "depends_on": [
+        "rbos-8875"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8877",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-quota-project-id-enforce",
+      "title": "VFS Project Quota ID Enforcement",
+      "goal": "VFS Project Quota ID Enforcement",
+      "accept": [
+        "ops-core/verify.sh vfs-quota-project-id-enforce exits 0"
+      ],
+      "depends_on": [
+        "rbos-8876"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8878",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-procfs-kpageinfo-fragmentation",
+      "title": "Procfs kpageinfo Fragmentation Reporting",
+      "goal": "Procfs kpageinfo Fragmentation Reporting",
+      "accept": [
+        "ops-core/verify.sh fs-procfs-kpageinfo-fragmentation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8877"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8879",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-dlopen-symbol-scope",
+      "title": "Userland Libc dlopen Symbol Scope Resolution",
+      "goal": "Userland Libc dlopen Symbol Scope Resolution",
+      "accept": [
+        "ops-core/verify.sh userland-libc-dlopen-symbol-scope exits 0"
+      ],
+      "depends_on": [
+        "rbos-8878"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8880",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-procfs-kpageinfo-smoke",
+      "title": "QEMU rbos Procfs kpageinfo Smoke Harness",
+      "goal": "QEMU rbos Procfs kpageinfo Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-procfs-kpageinfo-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8879"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8881",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-ucode-early-loader",
+      "title": "Early Intel/AMD Microcode Blob Parser and Per-CPU Revision Loader",
+      "goal": "Early Intel/AMD Microcode Blob Parser and Per-CPU Revision Loader",
+      "accept": [
+        "ops-core/verify.sh x86-ucode-early-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-8880"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8882",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-swap-cache-lookup",
+      "title": "Swap Cache XArray Lookup, Exclusive Ownership and Fault-In Deduplication",
+      "goal": "Swap Cache XArray Lookup, Exclusive Ownership and Fault-In Deduplication",
+      "accept": [
+        "ops-core/verify.sh mm-swap-cache-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-8881"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8883",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-filemap-large-folio",
+      "title": "Multi-Order Filemap Large Folios for Page Cache Read, Write and Fault",
+      "goal": "Multi-Order Filemap Large Folios for Page Cache Read, Write and Fault",
+      "accept": [
+        "ops-core/verify.sh mm-filemap-large-folio exits 0"
+      ],
+      "depends_on": [
+        "rbos-8882"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8884",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-io-uring-ring",
+      "title": "io_uring Shared Submission/Completion Rings, Worker Offload and Registration",
+      "goal": "io_uring Shared Submission/Completion Rings, Worker Offload and Registration",
+      "accept": [
+        "ops-core/verify.sh kernel-io-uring-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-8883"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8885",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-ww-mutex-deadlock",
+      "title": "Wound-Wait Mutex Deadlock Avoidance and Priority Inheritance Integration",
+      "goal": "Wound-Wait Mutex Deadlock Avoidance and Priority Inheritance Integration",
+      "accept": [
+        "ops-core/verify.sh kernel-ww-mutex-deadlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-8884"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8886",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-p2pdma-host-bridge",
+      "title": "PCI Peer-to-Peer DMA Provider Discovery, Host Bridge Windows and Mapping",
+      "goal": "PCI Peer-to-Peer DMA Provider Discovery, Host Bridge Windows and Mapping",
+      "accept": [
+        "ops-core/verify.sh driver-p2pdma-host-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-8885"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8887",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-bluetooth-l2cap",
+      "title": "Bluetooth HCI Core, L2CAP Channels and RFCOMM TTY Transport",
+      "goal": "Bluetooth HCI Core, L2CAP Channels and RFCOMM TTY Transport",
+      "accept": [
+        "ops-core/verify.sh driver-bluetooth-l2cap exits 0"
+      ],
+      "depends_on": [
+        "rbos-8886"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8888",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-io-uring-file-ops",
+      "title": "io_uring VFS Opcodes for Read/Write, Openat, Close, Fsync and Poll",
+      "goal": "io_uring VFS Opcodes for Read/Write, Openat, Close, Fsync and Poll",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-file-ops exits 0"
+      ],
+      "depends_on": [
+        "rbos-8887"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8889",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-liburing-ring-wrapper",
+      "title": "Minimal liburing-Style Ring Mapping, SQE Preparation and CQE Reaping API",
+      "goal": "Minimal liburing-Style Ring Mapping, SQE Preparation and CQE Reaping API",
+      "accept": [
+        "ops-core/verify.sh userland-liburing-ring-wrapper exits 0"
+      ],
+      "depends_on": [
+        "rbos-8888"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8890",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-io-uring-virtio-blk-smoke",
+      "title": "Headless QEMU io_uring File I/O and Cancellation Smoke Harness",
+      "goal": "Headless QEMU io_uring File I/O and Cancellation Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-io-uring-virtio-blk-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8889"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8891",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-tsc-deadline-clockevent",
+      "title": "Add per-CPU TSC-deadline clockevent support",
+      "goal": "Add per-CPU TSC-deadline clockevent support",
+      "accept": [
+        "ops-core/verify.sh x86-tsc-deadline-clockevent exits 0"
+      ],
+      "depends_on": [
+        "rbos-8890"
       ],
       "status": "pending",
       "timeout_min": 120
