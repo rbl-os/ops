@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9710,
+  "pending": 9726,
   "completed": 30,
   "phases": [
     {
@@ -156013,6 +156013,262 @@
       ],
       "depends_on": [
         "rbos-9743"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9745",
+      "tier": 2,
+      "layer": 2,
+      "component": "pmm-buddy-order-coalescing",
+      "title": "Buddy Physical Frame Allocator with Order Coalescing and Split",
+      "goal": "Buddy Physical Frame Allocator with Order Coalescing and Split",
+      "accept": [
+        "ops-core/verify.sh pmm-buddy-order-coalescing exits 0"
+      ],
+      "depends_on": [
+        "rbos-9744"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9746",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-tlb-shootdown-unmap",
+      "title": "Page Table Unmap and IPI TLB Shootdown",
+      "goal": "Page Table Unmap and IPI TLB Shootdown",
+      "accept": [
+        "ops-core/verify.sh mm-tlb-shootdown-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9745"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9747",
+      "tier": 2,
+      "layer": 3,
+      "component": "irq-ioapic-routing-mask",
+      "title": "IOAPIC Redirection Table Routing and Mask Control",
+      "goal": "IOAPIC Redirection Table Routing and Mask Control",
+      "accept": [
+        "ops-core/verify.sh irq-ioapic-routing-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-9746"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9748",
+      "tier": 2,
+      "layer": 4,
+      "component": "ps2-mouse-aux-irq-packet",
+      "title": "PS/2 Auxiliary Mouse IRQ Packet Decoder",
+      "goal": "PS/2 Auxiliary Mouse IRQ Packet Decoder",
+      "accept": [
+        "ops-core/verify.sh ps2-mouse-aux-irq-packet exits 0"
+      ],
+      "depends_on": [
+        "rbos-9747"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9749",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dentry-inode-refcount-shrink",
+      "title": "VFS Dentry and Inode Refcount Shrinker",
+      "goal": "VFS Dentry and Inode Refcount Shrinker",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-inode-refcount-shrink exits 0"
+      ],
+      "depends_on": [
+        "rbos-9748"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9750",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-openat-dirfd-resolution",
+      "title": "VFS openat and Relative Dirfd Path Resolution",
+      "goal": "VFS openat and Relative Dirfd Path Resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-openat-dirfd-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-9749"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9751",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-syscall-errno",
+      "title": "Userland libc Syscall Wrapper and errno Translation",
+      "goal": "Userland libc Syscall Wrapper and errno Translation",
+      "accept": [
+        "ops-core/verify.sh userland-libc-syscall-errno exits 0"
+      ],
+      "depends_on": [
+        "rbos-9750"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9752",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-paging-higher-half-map",
+      "title": "Establish 4-level paging with higher-half kernel direct map",
+      "goal": "Establish 4-level paging with higher-half kernel direct map",
+      "accept": [
+        "ops-core/verify.sh x86-paging-higher-half-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-9751"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9753",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-lapic-periodic-tick",
+      "title": "Bring up local APIC and calibrated periodic timer tick",
+      "goal": "Bring up local APIC and calibrated periodic timer tick",
+      "accept": [
+        "ops-core/verify.sh x86-lapic-periodic-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-9752"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9754",
+      "tier": 1,
+      "layer": 4,
+      "component": "pci-bus-enumeration-config",
+      "title": "Enumerate PCI buses and assign BAR resources",
+      "goal": "Enumerate PCI buses and assign BAR resources",
+      "accept": [
+        "ops-core/verify.sh pci-bus-enumeration-config exits 0"
+      ],
+      "depends_on": [
+        "rbos-9753"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9755",
+      "tier": 2,
+      "layer": 5,
+      "component": "kernel-preemptive-round-robin",
+      "title": "Add preemptive round-robin scheduler with context switching",
+      "goal": "Add preemptive round-robin scheduler with context switching",
+      "accept": [
+        "ops-core/verify.sh kernel-preemptive-round-robin exits 0"
+      ],
+      "depends_on": [
+        "rbos-9754"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9756",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-syscall-init-exec",
+      "title": "Implement syscall entry and minimal userland init process",
+      "goal": "Implement syscall entry and minimal userland init process",
+      "accept": [
+        "ops-core/verify.sh userland-syscall-init-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-9755"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9757",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-serial-console-smoke",
+      "title": "Add QEMU boot smoke test with serial console assertions",
+      "goal": "Add QEMU boot smoke test with serial console assertions",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-serial-console-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9756"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9758",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-demand-paging-page-fault",
+      "title": "Implement demand paging and anonymous page-fault handling",
+      "goal": "Implement demand paging and anonymous page-fault handling",
+      "accept": [
+        "ops-core/verify.sh mm-demand-paging-page-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-9757"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9759",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-ramfs-create-read-write",
+      "title": "Add in-memory ramfs with create, read, write, and unlink",
+      "goal": "Add in-memory ramfs with create, read, write, and unlink",
+      "accept": [
+        "ops-core/verify.sh vfs-ramfs-create-read-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-9758"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9760",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-fork-exec-wait-status",
+      "title": "Implement fork, exec, and wait with exit status propagation",
+      "goal": "Implement fork, exec, and wait with exit status propagation",
+      "accept": [
+        "ops-core/verify.sh userland-fork-exec-wait-status exits 0"
+      ],
+      "depends_on": [
+        "rbos-9759"
       ],
       "status": "pending",
       "timeout_min": 120
