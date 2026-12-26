@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9187,
+  "pending": 9204,
   "completed": 30,
   "phases": [
     {
@@ -147645,6 +147645,278 @@
       ],
       "depends_on": [
         "rbos-9220"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9222",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-early-pmm-bitmap",
+      "title": "Early physical memory bitmap allocator",
+      "goal": "Early physical memory bitmap allocator",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-early-pmm-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9221"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9223",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-vmm-address-space-clone",
+      "title": "Virtual address space clone and teardown",
+      "goal": "Virtual address space clone and teardown",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-vmm-address-space-clone exits 0"
+      ],
+      "depends_on": [
+        "rbos-9222"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9224",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dentry-cache-reclaim",
+      "title": "VFS dentry cache lookup and reclaim",
+      "goal": "VFS dentry cache lookup and reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-cache-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9223"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9225",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-symlink-resolution-loop-guard",
+      "title": "Symlink resolution with loop limit",
+      "goal": "Symlink resolution with loop limit",
+      "accept": [
+        "ops-core/verify.sh vfs-symlink-resolution-loop-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-9224"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9226",
+      "tier": 1,
+      "layer": 4,
+      "component": "fat32-lfn-entry-checksum",
+      "title": "FAT32 long filename assembly and checksum validation",
+      "goal": "FAT32 long filename assembly and checksum validation",
+      "accept": [
+        "ops-core/verify.sh fat32-lfn-entry-checksum exits 0"
+      ],
+      "depends_on": [
+        "rbos-9225"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9227",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-init-orphan-reaping",
+      "title": "Init process orphan reaping and signal disposition",
+      "goal": "Init process orphan reaping and signal disposition",
+      "accept": [
+        "ops-core/verify.sh userland-init-orphan-reaping exits 0"
+      ],
+      "depends_on": [
+        "rbos-9226"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9228",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-uefi-boot-smoke-harness",
+      "title": "QEMU UEFI boot smoke-test harness",
+      "goal": "QEMU UEFI boot smoke-test harness",
+      "accept": [
+        "ops-core/verify.sh qemu-uefi-boot-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9227"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9229",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-espfix-iret-frame",
+      "title": "x86-64 ESPFIX 16-bit Stack Frame Return Path",
+      "goal": "x86-64 ESPFIX 16-bit Stack Frame Return Path",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-espfix-iret-frame exits 0"
+      ],
+      "depends_on": [
+        "rbos-9228"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9230",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-range-tlb-flush-batch",
+      "title": "Range-Batched TLB Flush with Generation Counters",
+      "goal": "Range-Batched TLB Flush with Generation Counters",
+      "accept": [
+        "ops-core/verify.sh mm-range-tlb-flush-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9229"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9231",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-wakeup-preempt-granularity",
+      "title": "Wakeup Preemption Granularity for Scheduler Fairness",
+      "goal": "Wakeup Preemption Granularity for Scheduler Fairness",
+      "accept": [
+        "ops-core/verify.sh sched-wakeup-preempt-granularity exits 0"
+      ],
+      "depends_on": [
+        "rbos-9230"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9232",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rss-hash-config",
+      "title": "VirtIO-Net RSS Hash and Queue Steering Configuration",
+      "goal": "VirtIO-Net RSS Hash and Queue Steering Configuration",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rss-hash-config exits 0"
+      ],
+      "depends_on": [
+        "rbos-9231"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9233",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-rename-exchange-fallback",
+      "title": "VFS RENAME_EXCHANGE and RENAME_NOREPLACE Semantics",
+      "goal": "VFS RENAME_EXCHANGE and RENAME_NOREPLACE Semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-rename-exchange-fallback exits 0"
+      ],
+      "depends_on": [
+        "rbos-9232"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9234",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-inode-block-reservation",
+      "title": "Ext2 Inode and Block Allocation Reservation Windows",
+      "goal": "Ext2 Inode and Block Allocation Reservation Windows",
+      "accept": [
+        "ops-core/verify.sh ext2-inode-block-reservation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9233"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9235",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-io-uring-fixed-file-registration",
+      "title": "io_uring Fixed File and Buffer Registration Lifecycle",
+      "goal": "io_uring Fixed File and Buffer Registration Lifecycle",
+      "accept": [
+        "ops-core/verify.sh userland-io-uring-fixed-file-registration exits 0"
+      ],
+      "depends_on": [
+        "rbos-9234"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9236",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-uefi-shell-smoke-harness",
+      "title": "Headless QEMU UEFI Shell Boot and Serial Smoke Harness",
+      "goal": "Headless QEMU UEFI Shell Boot and Serial Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-uefi-shell-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9235"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9237",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-kpti-user-pagetable-isolation",
+      "title": "KPTI User/Kernel Page-Table Isolation",
+      "goal": "KPTI User/Kernel Page-Table Isolation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kpti-user-pagetable-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9236"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9238",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-snapshot-ramfb-replay-harness",
+      "title": "QEMU Snapshot Boot and RAMFB Replay Harness",
+      "goal": "QEMU Snapshot Boot and RAMFB Replay Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-snapshot-ramfb-replay-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9237"
       ],
       "status": "pending",
       "timeout_min": 120
