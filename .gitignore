@@ -1,0 +1,16 @@
+target/
+
+# Generated build outputs. The build/ tree is recreated by `make`; it must
+# never be tracked, or a stale object from one toolchain becomes part of the
+# tree that the next build trusts. See tools/build_hygiene_test.sh.
+/build/
+*.o
+*.d
+*.elf
+*.so
+*.img
+*.bin
+*.iso
+*.lock
+*.log
+*.rbc
