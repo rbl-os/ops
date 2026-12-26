@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9646,
+  "pending": 9663,
   "completed": 30,
   "phases": [
     {
@@ -154989,6 +154989,278 @@
       ],
       "depends_on": [
         "rbos-9679"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9681",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-page-table-split-merge",
+      "title": "x86 Kernel Page Table Split and Merge Coalescing",
+      "goal": "x86 Kernel Page Table Split and Merge Coalescing",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-page-table-split-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-9680"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9682",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-writeback-dirty-ratelimit",
+      "title": "VFS Dirty Page Writeback Throttling",
+      "goal": "VFS Dirty Page Writeback Throttling",
+      "accept": [
+        "ops-core/verify.sh vfs-writeback-dirty-ratelimit exits 0"
+      ],
+      "depends_on": [
+        "rbos-9681"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9683",
+      "tier": 1,
+      "layer": 5,
+      "component": "driver-nvme-admin-identify",
+      "title": "NVMe Controller Identify and Namespace Enumeration",
+      "goal": "NVMe Controller Identify and Namespace Enumeration",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-identify exits 0"
+      ],
+      "depends_on": [
+        "rbos-9682"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9684",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-init-reaper-reaping",
+      "title": "Userland Init Reaper and Orphan Process Adoption",
+      "goal": "Userland Init Reaper and Orphan Process Adoption",
+      "accept": [
+        "ops-core/verify.sh userland-init-reaper-reaping exits 0"
+      ],
+      "depends_on": [
+        "rbos-9683"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9685",
+      "tier": 2,
+      "layer": 1,
+      "component": "qemu-boot-smp-numa-topology",
+      "title": "QEMU SMP and NUMA Topology Test Harness",
+      "goal": "QEMU SMP and NUMA Topology Test Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-smp-numa-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-9684"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9686",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-slab-cgroup-accounting",
+      "title": "Kernel Slab Allocator Per-Cache Memory Accounting",
+      "goal": "Kernel Slab Allocator Per-Cache Memory Accounting",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-cgroup-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-9685"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9687",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-sysret-canonical-rcx-guard",
+      "title": "x86-64 SYSRET Canonical Return Validation with IRET Fallback",
+      "goal": "x86-64 SYSRET Canonical Return Validation with IRET Fallback",
+      "accept": [
+        "ops-core/verify.sh x86-sysret-canonical-rcx-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-9686"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9688",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-pagemap-soft-dirty-tracking",
+      "title": "Pagemap Soft-Dirty Bit and Write-Protection Tracking",
+      "goal": "Pagemap Soft-Dirty Bit and Write-Protection Tracking",
+      "accept": [
+        "ops-core/verify.sh mm-pagemap-soft-dirty-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-9687"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9689",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-rt-throttle-bandwidth-window",
+      "title": "Real-Time Runqueue Bandwidth Throttling Window",
+      "goal": "Real-Time Runqueue Bandwidth Throttling Window",
+      "accept": [
+        "ops-core/verify.sh sched-rt-throttle-bandwidth-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-9688"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9690",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-rng-chacha-entropy",
+      "title": "VirtIO RNG Device Driver with ChaCha Entropy Pool and Blocking Semantics",
+      "goal": "VirtIO RNG Device Driver with ChaCha Entropy Pool and Blocking Semantics",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-rng-chacha-entropy exits 0"
+      ],
+      "depends_on": [
+        "rbos-9689"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9691",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-request-timeout-retry",
+      "title": "VirtIO Block Request Timeout, Retry, and Abort Path",
+      "goal": "VirtIO Block Request Timeout, Retry, and Abort Path",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-request-timeout-retry exits 0"
+      ],
+      "depends_on": [
+        "rbos-9690"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9692",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-directory-htree-read",
+      "title": "ext2 HTree Indexed Directory Lookup with Linear Fallback",
+      "goal": "ext2 HTree Indexed Directory Lookup with Linear Fallback",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-directory-htree-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-9691"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9693",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-posix-file-lock-fcntl",
+      "title": "POSIX Advisory Byte-Range File Locks via fcntl",
+      "goal": "POSIX Advisory Byte-Range File Locks via fcntl",
+      "accept": [
+        "ops-core/verify.sh vfs-posix-file-lock-fcntl exits 0"
+      ],
+      "depends_on": [
+        "rbos-9692"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9694",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-malloc-arena-free-list",
+      "title": "Userland libc malloc with Segregated Free Lists and Arena Growth",
+      "goal": "Userland libc malloc with Segregated Free Lists and Arena Growth",
+      "accept": [
+        "ops-core/verify.sh userland-libc-malloc-arena-free-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-9693"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9695",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-tcg-icount-boot-determinism",
+      "title": "QEMU TCG icount Deterministic Boot and Timer Trace Harness",
+      "goal": "QEMU TCG icount Deterministic Boot and Timer Trace Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-tcg-icount-boot-determinism exits 0"
+      ],
+      "depends_on": [
+        "rbos-9694"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9696",
+      "tier": 1,
+      "layer": 1,
+      "component": "qemu-virt-pci-mmio-window-map",
+      "title": "QEMU virt PCIe ECAM and MMIO window discovery",
+      "goal": "QEMU virt PCIe ECAM and MMIO window discovery",
+      "accept": [
+        "ops-core/verify.sh qemu-virt-pci-mmio-window-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-9695"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9697",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-rename-atomic-replace",
+      "title": "Atomic VFS rename with replace semantics and cross-directory validation",
+      "goal": "Atomic VFS rename with replace semantics and cross-directory validation",
+      "accept": [
+        "ops-core/verify.sh vfs-rename-atomic-replace exits 0"
+      ],
+      "depends_on": [
+        "rbos-9696"
       ],
       "status": "pending",
       "timeout_min": 120
