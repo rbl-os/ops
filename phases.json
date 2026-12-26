@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8755,
+  "pending": 8775,
   "completed": 30,
   "phases": [
     {
@@ -140733,6 +140733,326 @@
       ],
       "depends_on": [
         "rbos-8788"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8790",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-tss-ist-double-fault-stack",
+      "title": "x86: Configure TSS IST Stacks for Double Fault and NMI",
+      "goal": "x86: Configure TSS IST Stacks for Double Fault and NMI",
+      "accept": [
+        "ops-core/verify.sh x86-tss-ist-double-fault-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-8789"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8791",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-slab-percpu-freelist",
+      "title": "Kernel: Per-CPU Slab Freelist with Magazine Caching",
+      "goal": "Kernel: Per-CPU Slab Freelist with Magazine Caching",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-percpu-freelist exits 0"
+      ],
+      "depends_on": [
+        "rbos-8790"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8792",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-lazy-tlb-free",
+      "title": "MM: Lazy TLB Gather for Page Table Frees",
+      "goal": "MM: Lazy TLB Gather for Page Table Frees",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-lazy-tlb-free exits 0"
+      ],
+      "depends_on": [
+        "rbos-8791"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8793",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-cr2-pcid-switch",
+      "title": "x86: PCID-Tagged Address Spaces and CR3 Switch",
+      "goal": "x86: PCID-Tagged Address Spaces and CR3 Switch",
+      "accept": [
+        "ops-core/verify.sh arch-x86-cr2-pcid-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-8792"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8794",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-io-queue-doorbell",
+      "title": "Driver: NVMe I/O Submission Queue Doorbell and Completion Polling",
+      "goal": "Driver: NVMe I/O Submission Queue Doorbell and Completion Polling",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-io-queue-doorbell exits 0"
+      ],
+      "depends_on": [
+        "rbos-8793"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8795",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-multicore-smp-scheduler-smoke",
+      "title": "QEMU: SMP Boot and Cross-CPU Scheduler Smoke Test",
+      "goal": "QEMU: SMP Boot and Cross-CPU Scheduler Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-multicore-smp-scheduler-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8794"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8796",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-fsgsbase-user-segment-swap",
+      "title": "x86 FSGSBASE per-thread user segment base switching",
+      "goal": "x86 FSGSBASE per-thread user segment base switching",
+      "accept": [
+        "ops-core/verify.sh x86-fsgsbase-user-segment-swap exits 0"
+      ],
+      "depends_on": [
+        "rbos-8795"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8797",
+      "tier": 2,
+      "layer": 2,
+      "component": "acpi-srat-numa-distance-table",
+      "title": "ACPI SRAT and SLIT NUMA topology parsing",
+      "goal": "ACPI SRAT and SLIT NUMA topology parsing",
+      "accept": [
+        "ops-core/verify.sh acpi-srat-numa-distance-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-8796"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8798",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vma-merge-adjacent-anon",
+      "title": "Merge compatible adjacent anonymous VMAs",
+      "goal": "Merge compatible adjacent anonymous VMAs",
+      "accept": [
+        "ops-core/verify.sh mm-vma-merge-adjacent-anon exits 0"
+      ],
+      "depends_on": [
+        "rbos-8797"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8799",
+      "tier": 2,
+      "layer": 3,
+      "component": "irq-threaded-handler-deferred",
+      "title": "Deferred threaded IRQ handler infrastructure",
+      "goal": "Deferred threaded IRQ handler infrastructure",
+      "accept": [
+        "ops-core/verify.sh irq-threaded-handler-deferred exits 0"
+      ],
+      "depends_on": [
+        "rbos-8798"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8800",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-eevdf-lag-slice",
+      "title": "EEVDF eligible lag clamping and slice selection",
+      "goal": "EEVDF eligible lag clamping and slice selection",
+      "accept": [
+        "ops-core/verify.sh sched-eevdf-lag-slice exits 0"
+      ],
+      "depends_on": [
+        "rbos-8799"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8801",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-iommu-dmar-context-table",
+      "title": "Intel VT-d DMA remapping context tables",
+      "goal": "Intel VT-d DMA remapping context tables",
+      "accept": [
+        "ops-core/verify.sh driver-iommu-dmar-context-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-8800"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8802",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rx-descriptor-recycle",
+      "title": "Virtio-net RX descriptor threshold recycling",
+      "goal": "Virtio-net RX descriptor threshold recycling",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-descriptor-recycle exits 0"
+      ],
+      "depends_on": [
+        "rbos-8801"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8803",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-tmpfile-unlinked-inode",
+      "title": "Unlinked O_TMPFILE inode lifecycle and linkat",
+      "goal": "Unlinked O_TMPFILE inode lifecycle and linkat",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfile-unlinked-inode exits 0"
+      ],
+      "depends_on": [
+        "rbos-8802"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8804",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-shrinker-scan",
+      "title": "VFS dentry cache shrinker reclaim scan",
+      "goal": "VFS dentry cache shrinker reclaim scan",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-shrinker-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-8803"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8805",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-epoll-et-oneshot-wakeup",
+      "title": "Userland epoll edge-triggered and one-shot wakeups",
+      "goal": "Userland epoll edge-triggered and one-shot wakeups",
+      "accept": [
+        "ops-core/verify.sh userland-epoll-et-oneshot-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-8804"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8806",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pmu-pebs-precise-event-sampling",
+      "title": "x86 PMU: PEBS precise event sampling and debug store drain",
+      "goal": "x86 PMU: PEBS precise event sampling and debug store drain",
+      "accept": [
+        "ops-core/verify.sh x86-pmu-pebs-precise-event-sampling exits 0"
+      ],
+      "depends_on": [
+        "rbos-8805"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8807",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pcie-ptm-precision-time-sync",
+      "title": "PCIe PTM capability discovery and hierarchical time synchronization",
+      "goal": "PCIe PTM capability discovery and hierarchical time synchronization",
+      "accept": [
+        "ops-core/verify.sh driver-pcie-ptm-precision-time-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-8806"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8808",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mqueuefs-mount-filesystem",
+      "title": "VFS POSIX mqueue filesystem mount and inode operations",
+      "goal": "VFS POSIX mqueue filesystem mount and inode operations",
+      "accept": [
+        "ops-core/verify.sh vfs-mqueuefs-mount-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-8807"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8809",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-epoll-pwait2-timeout",
+      "title": "libc epoll_pwait2 nanosecond deadline wait with atomic signal mask",
+      "goal": "libc epoll_pwait2 nanosecond deadline wait with atomic signal mask",
+      "accept": [
+        "ops-core/verify.sh userland-libc-epoll-pwait2-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-8808"
       ],
       "status": "pending",
       "timeout_min": 120
