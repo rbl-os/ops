@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8594,
+  "pending": 8611,
   "completed": 30,
   "phases": [
     {
@@ -138157,6 +138157,278 @@
       ],
       "depends_on": [
         "rbos-8627"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8629",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-paging-address-space-map",
+      "title": "Create per-process 4-level page tables and map kernel higher half",
+      "goal": "Create per-process 4-level page tables and map kernel higher half",
+      "accept": [
+        "ops-core/verify.sh x86-paging-address-space-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-8628"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8630",
+      "tier": 2,
+      "layer": 2,
+      "component": "virtio-blk-virtqueue-submit",
+      "title": "Submit virtio-blk read requests over a split virtqueue",
+      "goal": "Submit virtio-blk read requests over a split virtqueue",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-virtqueue-submit exits 0"
+      ],
+      "depends_on": [
+        "rbos-8629"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8631",
+      "tier": 2,
+      "layer": 3,
+      "component": "ext2-inode-block-read",
+      "title": "Read ext2 regular files through direct and indirect block maps",
+      "goal": "Read ext2 regular files through direct and indirect block maps",
+      "accept": [
+        "ops-core/verify.sh ext2-inode-block-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-8630"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8632",
+      "tier": 1,
+      "layer": 4,
+      "component": "elf64-user-process-launch",
+      "title": "Load an ELF64 user executable and enter ring 3",
+      "goal": "Load an ELF64 user executable and enter ring 3",
+      "accept": [
+        "ops-core/verify.sh elf64-user-process-launch exits 0"
+      ],
+      "depends_on": [
+        "rbos-8631"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8633",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-init-syscall-bridge",
+      "title": "Expose a minimal syscall bridge for init and console I/O",
+      "goal": "Expose a minimal syscall bridge for init and console I/O",
+      "accept": [
+        "ops-core/verify.sh userland-init-syscall-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-8632"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8634",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-integration-check",
+      "title": "Add a scripted QEMU boot smoke test for kernel and init",
+      "goal": "Add a scripted QEMU boot smoke test for kernel and init",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-integration-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-8633"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8635",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-context-switch-scheduler",
+      "title": "Preemptive Kernel Context Switch",
+      "goal": "Preemptive Kernel Context Switch",
+      "accept": [
+        "ops-core/verify.sh x86-context-switch-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-8634"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8636",
+      "tier": 1,
+      "layer": 2,
+      "component": "pit-timer-preemption",
+      "title": "PIT IRQ0 Tick and Preemption Hook",
+      "goal": "PIT IRQ0 Tick and Preemption Hook",
+      "accept": [
+        "ops-core/verify.sh pit-timer-preemption exits 0"
+      ],
+      "depends_on": [
+        "rbos-8635"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8637",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-msi-vector-allocation",
+      "title": "PCI MSI Vector Allocation",
+      "goal": "PCI MSI Vector Allocation",
+      "accept": [
+        "ops-core/verify.sh pci-msi-vector-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8636"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8638",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-blk-interrupt-completion",
+      "title": "Virtio Block Interrupt Completion",
+      "goal": "Virtio Block Interrupt Completion",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-interrupt-completion exits 0"
+      ],
+      "depends_on": [
+        "rbos-8637"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8639",
+      "tier": 1,
+      "layer": 4,
+      "component": "ext2-directory-entry-lookup",
+      "title": "Ext2 Directory Entry Lookup",
+      "goal": "Ext2 Directory Entry Lookup",
+      "accept": [
+        "ops-core/verify.sh ext2-directory-entry-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-8638"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8640",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-fd-console-echo",
+      "title": "Userland FD Console Echo",
+      "goal": "Userland FD Console Echo",
+      "accept": [
+        "ops-core/verify.sh userland-fd-console-echo exits 0"
+      ],
+      "depends_on": [
+        "rbos-8639"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8641",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-blk-smoke-test",
+      "title": "QEMU Virtio Block Boot Smoke Test",
+      "goal": "QEMU Virtio Block Boot Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-blk-smoke-test exits 0"
+      ],
+      "depends_on": [
+        "rbos-8640"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8642",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-msi-x-table-programming",
+      "title": "Program PCI MSI-X tables and mask/unmask vectors",
+      "goal": "Program PCI MSI-X tables and mask/unmask vectors",
+      "accept": [
+        "ops-core/verify.sh x86-msi-x-table-programming exits 0"
+      ],
+      "depends_on": [
+        "rbos-8641"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8643",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-open-file-description-close",
+      "title": "Reference-counted open file descriptions and close semantics",
+      "goal": "Reference-counted open file descriptions and close semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-open-file-description-close exits 0"
+      ],
+      "depends_on": [
+        "rbos-8642"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8644",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-writeback-inode-commit",
+      "title": "Dirty inode and indirect-block writeback for ext2",
+      "goal": "Dirty inode and indirect-block writeback for ext2",
+      "accept": [
+        "ops-core/verify.sh ext2-writeback-inode-commit exits 0"
+      ],
+      "depends_on": [
+        "rbos-8643"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8645",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-serial-console-selftest",
+      "title": "QEMU serial-console self-test for boot and driver progress",
+      "goal": "QEMU serial-console self-test for boot and driver progress",
+      "accept": [
+        "ops-core/verify.sh qemu-serial-console-selftest exits 0"
+      ],
+      "depends_on": [
+        "rbos-8644"
       ],
       "status": "pending",
       "timeout_min": 120
