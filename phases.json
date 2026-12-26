@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8797,
+  "pending": 8817,
   "completed": 30,
   "phases": [
     {
@@ -141405,6 +141405,326 @@
       ],
       "depends_on": [
         "rbos-8830"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8832",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-kpti-user-cr3-switch",
+      "title": "x86 KPTI user CR3 switch",
+      "goal": "x86 KPTI user CR3 switch",
+      "accept": [
+        "ops-core/verify.sh x86-arch-kpti-user-cr3-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-8831"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8833",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-fault-anon-zero-fill",
+      "title": "MM anonymous zero-fill fault",
+      "goal": "MM anonymous zero-fill fault",
+      "accept": [
+        "ops-core/verify.sh mm-page-fault-anon-zero-fill exits 0"
+      ],
+      "depends_on": [
+        "rbos-8832"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8834",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-futex-requeue-pi-chain",
+      "title": "Kernel futex PI requeue chain",
+      "goal": "Kernel futex PI requeue chain",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-requeue-pi-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-8833"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8835",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-blk-write-flush",
+      "title": "Virtio-blk write and flush path",
+      "goal": "Virtio-blk write and flush path",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-write-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-8834"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8836",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-msix-percpu-affinity",
+      "title": "PCI MSI-X per-CPU affinity",
+      "goal": "PCI MSI-X per-CPU affinity",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msix-percpu-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-8835"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8837",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-journal-recovery-replay",
+      "title": "ext2 journal recovery replay",
+      "goal": "ext2 journal recovery replay",
+      "accept": [
+        "ops-core/verify.sh ext2-journal-recovery-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-8836"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8838",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-malloc-bin-arena",
+      "title": "libc malloc bin arena allocator",
+      "goal": "libc malloc bin arena allocator",
+      "accept": [
+        "ops-core/verify.sh userland-libc-malloc-bin-arena exits 0"
+      ],
+      "depends_on": [
+        "rbos-8837"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8839",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-pthread-mutex-priority-inherit",
+      "title": "pthread mutex priority inheritance",
+      "goal": "pthread mutex priority inheritance",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-mutex-priority-inherit exits 0"
+      ],
+      "depends_on": [
+        "rbos-8838"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8840",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-blk-flush-smoke",
+      "title": "QEMU virtio-blk flush smoke",
+      "goal": "QEMU virtio-blk flush smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-blk-flush-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8839"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8841",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-lapic-ipi-reschedule-vector",
+      "title": "Local APIC IPI reschedule delivery",
+      "goal": "Local APIC IPI reschedule delivery",
+      "accept": [
+        "ops-core/verify.sh x86-lapic-ipi-reschedule-vector exits 0"
+      ],
+      "depends_on": [
+        "rbos-8840"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8842",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vmalloc-guard-page-accounting",
+      "title": "vmalloc guard-page and VA accounting",
+      "goal": "vmalloc guard-page and VA accounting",
+      "accept": [
+        "ops-core/verify.sh mm-vmalloc-guard-page-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-8841"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8843",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-pci-msi-vector-mask-unmask",
+      "title": "PCI MSI vector masking and masking helpers",
+      "goal": "PCI MSI vector masking and masking helpers",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msi-vector-mask-unmask exits 0"
+      ],
+      "depends_on": [
+        "rbos-8842"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8844",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dcache-negative-lookup-prune",
+      "title": "VFS negative dentry retention and pruning",
+      "goal": "VFS negative dentry retention and pruning",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-negative-lookup-prune exits 0"
+      ],
+      "depends_on": [
+        "rbos-8843"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8845",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext2-htree-directory-lookup",
+      "title": "Ext2 htree directory lookup",
+      "goal": "Ext2 htree directory lookup",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-htree-directory-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-8844"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8846",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-tls-errno",
+      "title": "Userland TLS-backed errno support",
+      "goal": "Userland TLS-backed errno support",
+      "accept": [
+        "ops-core/verify.sh userland-libc-tls-errno exits 0"
+      ],
+      "depends_on": [
+        "rbos-8845"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8847",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-net-ping-smoke",
+      "title": "QEMU virtio-net ping smoke test",
+      "goal": "QEMU virtio-net ping smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-net-ping-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8846"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8848",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pcid-tlb-context-switch",
+      "title": "x86-64 PCID-tagged CR3 switching and selective TLB invalidation",
+      "goal": "x86-64 PCID-tagged CR3 switching and selective TLB invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-pcid-tlb-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-8847"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8849",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-anon-rmap-reclaim",
+      "title": "Anonymous reverse-mapping chains and reclaim unmapping",
+      "goal": "Anonymous reverse-mapping chains and reclaim unmapping",
+      "accept": [
+        "ops-core/verify.sh mm-anon-rmap-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8848"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8850",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-cq-phase-poll",
+      "title": "NVMe I/O queue pair phase-bit polling and PRP transfer",
+      "goal": "NVMe I/O queue pair phase-bit polling and PRP transfer",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-cq-phase-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-8849"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8851",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-rename-exchange-journal",
+      "title": "Atomic VFS rename exchange with journaled rollback",
+      "goal": "Atomic VFS rename exchange with journaled rollback",
+      "accept": [
+        "ops-core/verify.sh vfs-rename-exchange-journal exits 0"
+      ],
+      "depends_on": [
+        "rbos-8850"
       ],
       "status": "pending",
       "timeout_min": 120
