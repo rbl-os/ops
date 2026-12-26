@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9823,
+  "pending": 9844,
   "completed": 30,
   "phases": [
     {
@@ -157821,6 +157821,342 @@
       ],
       "depends_on": [
         "rbos-9856"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9858",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-tmpfs-write-truncate",
+      "title": "Implement tmpfs file writes, truncate, and sparse holes",
+      "goal": "Implement tmpfs file writes, truncate, and sparse holes",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-write-truncate exits 0"
+      ],
+      "depends_on": [
+        "rbos-9857"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9859",
+      "tier": 1,
+      "layer": 5,
+      "component": "kernel-fd-table-close-dup",
+      "title": "Add per-process file descriptor table close and dup semantics",
+      "goal": "Add per-process file descriptor table close and dup semantics",
+      "accept": [
+        "ops-core/verify.sh kernel-fd-table-close-dup exits 0"
+      ],
+      "depends_on": [
+        "rbos-9858"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9860",
+      "tier": 1,
+      "layer": 5,
+      "component": "syscall-lseek-fstat-dispatch",
+      "title": "Dispatch lseek, fstat, and file-position syscalls",
+      "goal": "Dispatch lseek, fstat, and file-position syscalls",
+      "accept": [
+        "ops-core/verify.sh syscall-lseek-fstat-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9859"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9861",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-page-cache-basic",
+      "title": "Introduce a basic VFS page cache for regular file reads",
+      "goal": "Introduce a basic VFS page cache for regular file reads",
+      "accept": [
+        "ops-core/verify.sh vfs-page-cache-basic exits 0"
+      ],
+      "depends_on": [
+        "rbos-9860"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9862",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-anonymous-mmap-brk",
+      "title": "Support anonymous mmap and brk heap growth",
+      "goal": "Support anonymous mmap and brk heap growth",
+      "accept": [
+        "ops-core/verify.sh mm-anonymous-mmap-brk exits 0"
+      ],
+      "depends_on": [
+        "rbos-9861"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9863",
+      "tier": 1,
+      "layer": 5,
+      "component": "kernel-elf-segment-loader",
+      "title": "Load PT_LOAD ELF segments with permissions and BSS zeroing",
+      "goal": "Load PT_LOAD ELF segments with permissions and BSS zeroing",
+      "accept": [
+        "ops-core/verify.sh kernel-elf-segment-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-9862"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9864",
+      "tier": 2,
+      "layer": 5,
+      "component": "kernel-execve-argv-stack-build",
+      "title": "Build initial user stack for execve argv and envp",
+      "goal": "Build initial user stack for execve argv and envp",
+      "accept": [
+        "ops-core/verify.sh kernel-execve-argv-stack-build exits 0"
+      ],
+      "depends_on": [
+        "rbos-9863"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9865",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-crt0-argv-envp-startup",
+      "title": "Add userland CRT startup with argv, envp, and exit handling",
+      "goal": "Add userland CRT startup with argv, envp, and exit handling",
+      "accept": [
+        "ops-core/verify.sh userland-crt0-argv-envp-startup exits 0"
+      ],
+      "depends_on": [
+        "rbos-9864"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9866",
+      "tier": 1,
+      "layer": 5,
+      "component": "syscall-wait-exit-status",
+      "title": "Implement process exit notification and wait status collection",
+      "goal": "Implement process exit notification and wait status collection",
+      "accept": [
+        "ops-core/verify.sh syscall-wait-exit-status exits 0"
+      ],
+      "depends_on": [
+        "rbos-9865"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9867",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-userland-echo-redirect-smoke",
+      "title": "Run a userland shell echo and redirect smoke test in QEMU",
+      "goal": "Run a userland shell echo and redirect smoke test in QEMU",
+      "accept": [
+        "ops-core/verify.sh qemu-userland-echo-redirect-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9866"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9868",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-context-switch-asm",
+      "title": "Kernel task context switch preserving callee-saved state",
+      "goal": "Kernel task context switch preserving callee-saved state",
+      "accept": [
+        "ops-core/verify.sh kernel-context-switch-asm exits 0"
+      ],
+      "depends_on": [
+        "rbos-9867"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9869",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-round-robin-scheduler",
+      "title": "Preemptive round-robin scheduler with timed quantum expiry",
+      "goal": "Preemptive round-robin scheduler with timed quantum expiry",
+      "accept": [
+        "ops-core/verify.sh kernel-round-robin-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-9868"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9870",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-fork-address-space-clone",
+      "title": "fork syscall creating a child with cloned user address space",
+      "goal": "fork syscall creating a child with cloned user address space",
+      "accept": [
+        "ops-core/verify.sh kernel-fork-address-space-clone exits 0"
+      ],
+      "depends_on": [
+        "rbos-9869"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9871",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-pipe-ipc-ring",
+      "title": "Anonymous pipe with bounded ring buffer and blocking endpoints",
+      "goal": "Anonymous pipe with bounded ring buffer and blocking endpoints",
+      "accept": [
+        "ops-core/verify.sh vfs-pipe-ipc-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-9870"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9872",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-devfs-node-registration",
+      "title": "Dynamic devfs registration for character and block devices",
+      "goal": "Dynamic devfs registration for character and block devices",
+      "accept": [
+        "ops-core/verify.sh vfs-devfs-node-registration exits 0"
+      ],
+      "depends_on": [
+        "rbos-9871"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9873",
+      "tier": 1,
+      "layer": 5,
+      "component": "driver-uart16550-irq-rx",
+      "title": "16550 UART interrupt-driven receive path",
+      "goal": "16550 UART interrupt-driven receive path",
+      "accept": [
+        "ops-core/verify.sh driver-uart16550-irq-rx exits 0"
+      ],
+      "depends_on": [
+        "rbos-9872"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9874",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-userland-fork-pipe-smoke",
+      "title": "QEMU smoke test for fork, pipe, exec, wait, and shell pipeline",
+      "goal": "QEMU smoke test for fork, pipe, exec, wait, and shell pipeline",
+      "accept": [
+        "ops-core/verify.sh qemu-userland-fork-pipe-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9873"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9875",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-usb-msc-block-bridge",
+      "title": "Bridge xHCI USB mass-storage SCSI I/O to the block layer",
+      "goal": "Bridge xHCI USB mass-storage SCSI I/O to the block layer",
+      "accept": [
+        "ops-core/verify.sh driver-usb-msc-block-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-9874"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9876",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-usb-block-ext2-mount",
+      "title": "Mount an ext2 filesystem from a USB block device",
+      "goal": "Mount an ext2 filesystem from a USB block device",
+      "accept": [
+        "ops-core/verify.sh vfs-usb-block-ext2-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-9875"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9877",
+      "tier": 1,
+      "layer": 5,
+      "component": "syscall-mount-umount-statfs-dispatch",
+      "title": "Dispatch mount, umount, and statfs syscalls to the VFS",
+      "goal": "Dispatch mount, umount, and statfs syscalls to the VFS",
+      "accept": [
+        "ops-core/verify.sh syscall-mount-umount-statfs-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9876"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9878",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-userland-usb-ext2-mount-smoke",
+      "title": "Boot QEMU with USB storage and mount ext2 from userland",
+      "goal": "Boot QEMU with USB storage and mount ext2 from userland",
+      "accept": [
+        "ops-core/verify.sh qemu-userland-usb-ext2-mount-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9877"
       ],
       "status": "pending",
       "timeout_min": 120
