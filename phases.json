@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9451,
+  "pending": 9462,
   "completed": 30,
   "phases": [
     {
@@ -151869,6 +151869,182 @@
       ],
       "depends_on": [
         "rbos-9484"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9486",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-smp-ipi-shootdown",
+      "title": "x86 SMP IPI and TLB shootdown",
+      "goal": "x86 SMP IPI and TLB shootdown",
+      "accept": [
+        "ops-core/verify.sh x86-smp-ipi-shootdown exits 0"
+      ],
+      "depends_on": [
+        "rbos-9485"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9487",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-zero-demand-paging",
+      "title": "Anonymous demand-zero paging",
+      "goal": "Anonymous demand-zero paging",
+      "accept": [
+        "ops-core/verify.sh mm-zero-demand-paging exits 0"
+      ],
+      "depends_on": [
+        "rbos-9486"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9488",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dcache-refcount",
+      "title": "VFS dentry cache and refcounting",
+      "goal": "VFS dentry cache and refcounting",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-refcount exits 0"
+      ],
+      "depends_on": [
+        "rbos-9487"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9489",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-cpuid-feature-probe",
+      "title": "CPUID feature probing and CPU capability table",
+      "goal": "CPUID feature probing and CPU capability table",
+      "accept": [
+        "ops-core/verify.sh x86-cpuid-feature-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-9488"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9490",
+      "tier": 1,
+      "layer": 1,
+      "component": "uart-16550-early-console",
+      "title": "16550 UART early serial console",
+      "goal": "16550 UART early serial console",
+      "accept": [
+        "ops-core/verify.sh uart-16550-early-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-9489"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9491",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-gdt-idt-exception-frame",
+      "title": "GDT, IDT, and exception entry frame",
+      "goal": "GDT, IDT, and exception entry frame",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-idt-exception-frame exits 0"
+      ],
+      "depends_on": [
+        "rbos-9490"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9492",
+      "tier": 2,
+      "layer": 2,
+      "component": "acpi-rsdp-table-parse",
+      "title": "ACPI RSDP and static table discovery",
+      "goal": "ACPI RSDP and static table discovery",
+      "accept": [
+        "ops-core/verify.sh acpi-rsdp-table-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-9491"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9493",
+      "tier": 1,
+      "layer": 4,
+      "component": "virtio-pci-block-queue",
+      "title": "Virtio PCI block queue and request path",
+      "goal": "Virtio PCI block queue and request path",
+      "accept": [
+        "ops-core/verify.sh virtio-pci-block-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-9492"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9494",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-superblock-inode-cache",
+      "title": "VFS superblock, inode, and dentry cache core",
+      "goal": "VFS superblock, inode, and dentry cache core",
+      "accept": [
+        "ops-core/verify.sh vfs-superblock-inode-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-9493"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9495",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-syscall-dispatch",
+      "title": "Ring 3 syscall ABI and user process bootstrap",
+      "goal": "Ring 3 syscall ABI and user process bootstrap",
+      "accept": [
+        "ops-core/verify.sh userland-syscall-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9494"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9496",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-legacy-pic-remap",
+      "title": "Remap 8259 PIC IRQs and mask all lines",
+      "goal": "Remap 8259 PIC IRQs and mask all lines",
+      "accept": [
+        "ops-core/verify.sh x86-legacy-pic-remap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9495"
       ],
       "status": "pending",
       "timeout_min": 120
