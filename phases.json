@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9571,
+  "pending": 9592,
   "completed": 30,
   "phases": [
     {
@@ -153789,6 +153789,342 @@
       ],
       "depends_on": [
         "rbos-9604"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9606",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-tsc-deadline-timer-preempt",
+      "title": "x86-64 TSC Deadline Timer Preemption",
+      "goal": "x86-64 TSC Deadline Timer Preemption",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-tsc-deadline-timer-preempt exits 0"
+      ],
+      "depends_on": [
+        "rbos-9605"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9607",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-cow-anon-refcount-batch-writefault",
+      "title": "Anonymous COW Refcount Batch Write Fault",
+      "goal": "Anonymous COW Refcount Batch Write Fault",
+      "accept": [
+        "ops-core/verify.sh mm-cow-anon-refcount-batch-writefault exits 0"
+      ],
+      "depends_on": [
+        "rbos-9606"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9608",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-eevdf-lag-deadline-clamp",
+      "title": "EEVDF Lag Deadline Clamp Scheduler Fairness",
+      "goal": "EEVDF Lag Deadline Clamp Scheduler Fairness",
+      "accept": [
+        "ops-core/verify.sh sched-eevdf-lag-deadline-clamp exits 0"
+      ],
+      "depends_on": [
+        "rbos-9607"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9609",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-prp-sgl-chunk-merge",
+      "title": "NVMe PRP/SGL Descriptor Chunk Merge",
+      "goal": "NVMe PRP/SGL Descriptor Chunk Merge",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-prp-sgl-chunk-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-9608"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9610",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext4-jbd2-fast-commit-fsync-epoch",
+      "title": "ext4 JBD2 Fast-Commit Fsync Epoch",
+      "goal": "ext4 JBD2 Fast-Commit Fsync Epoch",
+      "accept": [
+        "ops-core/verify.sh ext4-jbd2-fast-commit-fsync-epoch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9609"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9611",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inotify-fanotify-move-self-event",
+      "title": "VFS Inotify/Fanotify Move-Self Event",
+      "goal": "VFS Inotify/Fanotify Move-Self Event",
+      "accept": [
+        "ops-core/verify.sh vfs-inotify-fanotify-move-self-event exits 0"
+      ],
+      "depends_on": [
+        "rbos-9610"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9612",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-shrinker-memcg-reclaim",
+      "title": "VFS Dcache Shrinker Memcg Reclaim",
+      "goal": "VFS Dcache Shrinker Memcg Reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-shrinker-memcg-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9611"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9613",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-elf-tls-dtv-lazy-allocate",
+      "title": "Userland ELF TLS DTV Lazy Allocation",
+      "goal": "Userland ELF TLS DTV Lazy Allocation",
+      "accept": [
+        "ops-core/verify.sh userland-elf-tls-dtv-lazy-allocate exits 0"
+      ],
+      "depends_on": [
+        "rbos-9612"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9614",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-fsgsbase-swapgs-enable",
+      "title": "Enable FSGSBASE/GSBASE instructions and context switching",
+      "goal": "Enable FSGSBASE/GSBASE instructions and context switching",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-fsgsbase-swapgs-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-9613"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9615",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-migration-numa-auto-balance",
+      "title": "NUMA auto-balancing page migration with rate limiting",
+      "goal": "NUMA auto-balancing page migration with rate limiting",
+      "accept": [
+        "ops-core/verify.sh mm-page-migration-numa-auto-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-9614"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9616",
+      "tier": 1,
+      "layer": 2,
+      "component": "sched-rt-throttle-bandwidth-replenish",
+      "title": "RT bandwidth throttling with per-period replenishment",
+      "goal": "RT bandwidth throttling with per-period replenishment",
+      "accept": [
+        "ops-core/verify.sh sched-rt-throttle-bandwidth-replenish exits 0"
+      ],
+      "depends_on": [
+        "rbos-9615"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9617",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-ebpf-ringbuf-wakeup-threshold",
+      "title": "BPF ring buffer with busy/adaptive wakeup threshold",
+      "goal": "BPF ring buffer with busy/adaptive wakeup threshold",
+      "accept": [
+        "ops-core/verify.sh kernel-ebpf-ringbuf-wakeup-threshold exits 0"
+      ],
+      "depends_on": [
+        "rbos-9616"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9618",
+      "tier": 2,
+      "layer": 3,
+      "component": "net-tcp-bbrv3-rate-sample-feedback",
+      "title": "TCP BBRv3 delivery-rate and inflight feedback loop",
+      "goal": "TCP BBRv3 delivery-rate and inflight feedback loop",
+      "accept": [
+        "ops-core/verify.sh net-tcp-bbrv3-rate-sample-feedback exits 0"
+      ],
+      "depends_on": [
+        "rbos-9617"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9619",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-f2fs-atomic-write-ioctl",
+      "title": "F2FS atomic write file ioctl and rollback recovery",
+      "goal": "F2FS atomic write file ioctl and rollback recovery",
+      "accept": [
+        "ops-core/verify.sh fs-f2fs-atomic-write-ioctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-9618"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9620",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-openat2-beneath-escape-guard",
+      "title": "openat2 RESOLVE_BENEATH escape containment",
+      "goal": "openat2 RESOLVE_BENEATH escape containment",
+      "accept": [
+        "ops-core/verify.sh vfs-openat2-beneath-escape-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-9619"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9621",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-polkit-agent-session-broker",
+      "title": "Polkit authentication agent and session broker",
+      "goal": "Polkit authentication agent and session broker",
+      "accept": [
+        "ops-core/verify.sh userland-polkit-agent-session-broker exits 0"
+      ],
+      "depends_on": [
+        "rbos-9620"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9622",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtiofs-dax-window-hotplug",
+      "title": "QEMU virtiofs DAX window and hotplug test harness",
+      "goal": "QEMU virtiofs DAX window and hotplug test harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtiofs-dax-window-hotplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-9621"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9623",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-clockeventtimer-hrtimer-migration",
+      "title": "Migrate queued hrtimers and clockevent deadlines across CPU hotplug",
+      "goal": "Migrate queued hrtimers and clockevent deadlines across CPU hotplug",
+      "accept": [
+        "ops-core/verify.sh kernel-clockeventtimer-hrtimer-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-9622"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9624",
+      "tier": 1,
+      "layer": 2,
+      "component": "arch-x86-64-lbr-perf-callchain-save",
+      "title": "Save and restore x86-64 LBR state in perf callchain sampling",
+      "goal": "Save and restore x86-64 LBR state in perf callchain sampling",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-lbr-perf-callchain-save exits 0"
+      ],
+      "depends_on": [
+        "rbos-9623"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9625",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dentry-negative-cache-invalidation",
+      "title": "Invalidate negative dentries on revalidate and filesystem change notifications",
+      "goal": "Invalidate negative dentries on revalidate and filesystem change notifications",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-negative-cache-invalidation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9624"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9626",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-resolvconf-dbus-link-flush",
+      "title": "Flush resolver configuration on interface link and D-Bus network changes",
+      "goal": "Flush resolver configuration on interface link and D-Bus network changes",
+      "accept": [
+        "ops-core/verify.sh userland-resolvconf-dbus-link-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-9625"
       ],
       "status": "pending",
       "timeout_min": 120
