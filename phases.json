@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9168,
+  "pending": 9187,
   "completed": 30,
   "phases": [
     {
@@ -147341,6 +147341,310 @@
       ],
       "depends_on": [
         "rbos-9201"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9203",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-rwsem-optimistic-spin",
+      "title": "Kernel: Optimistic-Spinning Reader-Writer Semaphore",
+      "goal": "Kernel: Optimistic-Spinning Reader-Writer Semaphore",
+      "accept": [
+        "ops-core/verify.sh kernel-rwsem-optimistic-spin exits 0"
+      ],
+      "depends_on": [
+        "rbos-9202"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9204",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-zswap-compressed-swap-cache",
+      "title": "MM: Compressed Zswap Per-CPU Front Swap Cache",
+      "goal": "MM: Compressed Zswap Per-CPU Front Swap Cache",
+      "accept": [
+        "ops-core/verify.sh mm-zswap-compressed-swap-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-9203"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9205",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-hugetlb-surplus-pool",
+      "title": "MM: Hugetlb Surplus Page Pool and Reservoir",
+      "goal": "MM: Hugetlb Surplus Page Pool and Reservoir",
+      "accept": [
+        "ops-core/verify.sh mm-hugetlb-surplus-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-9204"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9206",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-percpu-refcount-batch-free",
+      "title": "Kernel: Per-CPU Batched Refcount Free Lists",
+      "goal": "Kernel: Per-CPU Batched Refcount Free Lists",
+      "accept": [
+        "ops-core/verify.sh kernel-percpu-refcount-batch-free exits 0"
+      ],
+      "depends_on": [
+        "rbos-9205"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9207",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fscache-netfs-backing",
+      "title": "VFS: FS-Cache Backing for Network Filesystems",
+      "goal": "VFS: FS-Cache Backing for Network Filesystems",
+      "accept": [
+        "ops-core/verify.sh vfs-fscache-netfs-backing exits 0"
+      ],
+      "depends_on": [
+        "rbos-9206"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9208",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fanotify-event-fanout",
+      "title": "VFS: Fanotify Event Fanout and Permission Events",
+      "goal": "VFS: Fanotify Event Fanout and Permission Events",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-event-fanout exits 0"
+      ],
+      "depends_on": [
+        "rbos-9207"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9209",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-zns-append-zone-write",
+      "title": "Driver: NVMe ZNS Zone Append and Write Pointer Tracking",
+      "goal": "Driver: NVMe ZNS Zone Append and Write Pointer Tracking",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-zns-append-zone-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-9208"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9210",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-fs-dax-shared-window",
+      "title": "Driver: Virtio-FS DAX Shared Memory Window Mapping",
+      "goal": "Driver: Virtio-FS DAX Shared Memory Window Mapping",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-fs-dax-shared-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-9209"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9211",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-io-uring-sqpoll-wakeup",
+      "title": "Userland: io_uring SQPOLL Idle Wakeup and Affinity",
+      "goal": "Userland: io_uring SQPOLL Idle Wakeup and Affinity",
+      "accept": [
+        "ops-core/verify.sh userland-io-uring-sqpoll-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-9210"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9212",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-fs-dax-harness",
+      "title": "QEMU: Virtio-FS DAX Window Boot Smoke Harness",
+      "goal": "QEMU: Virtio-FS DAX Window Boot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-fs-dax-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9211"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9213",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-fsgsbase-swapgs-percpu",
+      "title": "Enable FSGSBASE and per-CPU SWAPGS context switching",
+      "goal": "Enable FSGSBASE and per-CPU SWAPGS context switching",
+      "accept": [
+        "ops-core/verify.sh x86-fsgsbase-swapgs-percpu exits 0"
+      ],
+      "depends_on": [
+        "rbos-9212"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9214",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-mglru-folio-reclaim-feedback",
+      "title": "Add MGLRU folio reclaim tiers and refault feedback",
+      "goal": "Add MGLRU folio reclaim tiers and refault feedback",
+      "accept": [
+        "ops-core/verify.sh mm-mglru-folio-reclaim-feedback exits 0"
+      ],
+      "depends_on": [
+        "rbos-9213"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9215",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-khugepaged-collapse-madvise",
+      "title": "Implement synchronous MADV_COLLAPSE and khugepaged anon collapse",
+      "goal": "Implement synchronous MADV_COLLAPSE and khugepaged anon collapse",
+      "accept": [
+        "ops-core/verify.sh mm-khugepaged-collapse-madvise exits 0"
+      ],
+      "depends_on": [
+        "rbos-9214"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9216",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-eevdf-slice-lag",
+      "title": "Implement EEVDF lag tracking and eligible slice selection",
+      "goal": "Implement EEVDF lag tracking and eligible slice selection",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-eevdf-slice-lag exits 0"
+      ],
+      "depends_on": [
+        "rbos-9215"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9217",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-blk-mq-poll-completion",
+      "title": "Add virtio-blk multiqueue IRQ and polled completion paths",
+      "goal": "Add virtio-blk multiqueue IRQ and polled completion paths",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-mq-poll-completion exits 0"
+      ],
+      "depends_on": [
+        "rbos-9216"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9218",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-idmapped-mount-capability-check",
+      "title": "Add idmapped mounts with userns capability validation and kuid/kgid translation",
+      "goal": "Add idmapped mounts with userns capability validation and kuid/kgid translation",
+      "accept": [
+        "ops-core/verify.sh vfs-idmapped-mount-capability-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-9217"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9219",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-io-uring-multishot-accept-cancel",
+      "title": "Implement multishot io_uring accept with cancellation and close races",
+      "goal": "Implement multishot io_uring accept with cancellation and close races",
+      "accept": [
+        "ops-core/verify.sh userland-io-uring-multishot-accept-cancel exits 0"
+      ],
+      "depends_on": [
+        "rbos-9218"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9220",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-shared-zero-page-rmap",
+      "title": "MM Shared Zero-Page Read-Only Mapping and Rmap Accounting",
+      "goal": "MM Shared Zero-Page Read-Only Mapping and Rmap Accounting",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-shared-zero-page-rmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9219"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9221",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-sriov-vf-enable",
+      "title": "NVMe SR-IOV Virtual Function Enablement and Queue Assignment",
+      "goal": "NVMe SR-IOV Virtual Function Enablement and Queue Assignment",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-sriov-vf-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-9220"
       ],
       "status": "pending",
       "timeout_min": 120
