@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9844,
+  "pending": 9861,
   "completed": 30,
   "phases": [
     {
@@ -158157,6 +158157,278 @@
       ],
       "depends_on": [
         "rbos-9877"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9879",
+      "tier": 1,
+      "layer": 2,
+      "component": "pci-msi-x-table-parser",
+      "title": "Parse PCI MSI-X capability and vector table entries",
+      "goal": "Parse PCI MSI-X capability and vector table entries",
+      "accept": [
+        "ops-core/verify.sh pci-msi-x-table-parser exits 0"
+      ],
+      "depends_on": [
+        "rbos-9878"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9880",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-msi-routing",
+      "title": "Route PCI MSI/MSI-X messages to local APIC vectors",
+      "goal": "Route PCI MSI/MSI-X messages to local APIC vectors",
+      "accept": [
+        "ops-core/verify.sh x86-msi-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-9879"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9881",
+      "tier": 1,
+      "layer": 3,
+      "component": "syscall-userspace-copy",
+      "title": "Validate and copy user pointers in syscall paths",
+      "goal": "Validate and copy user pointers in syscall paths",
+      "accept": [
+        "ops-core/verify.sh syscall-userspace-copy exits 0"
+      ],
+      "depends_on": [
+        "rbos-9880"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9882",
+      "tier": 1,
+      "layer": 5,
+      "component": "elf-loader-auxv-stack",
+      "title": "Build ELF user stack with argv, envp, and auxiliary vector",
+      "goal": "Build ELF user stack with argv, envp, and auxiliary vector",
+      "accept": [
+        "ops-core/verify.sh elf-loader-auxv-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-9881"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9883",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-priority-inheritance",
+      "title": "Add priority inheritance for contended kernel mutexes",
+      "goal": "Add priority inheritance for contended kernel mutexes",
+      "accept": [
+        "ops-core/verify.sh sched-priority-inheritance exits 0"
+      ],
+      "depends_on": [
+        "rbos-9882"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9884",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-demand-zero-page-fault",
+      "title": "Handle anonymous demand-zero page faults",
+      "goal": "Handle anonymous demand-zero page faults",
+      "accept": [
+        "ops-core/verify.sh x86-demand-zero-page-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-9883"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9885",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smbios-memory-map",
+      "title": "Expose QEMU SMBIOS memory-device map to the kernel",
+      "goal": "Expose QEMU SMBIOS memory-device map to the kernel",
+      "accept": [
+        "ops-core/verify.sh qemu-smbios-memory-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-9884"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9886",
+      "tier": 1,
+      "layer": 3,
+      "component": "block-bio-request-merge",
+      "title": "Block Layer Bio Request Merge and Split",
+      "goal": "Block Layer Bio Request Merge and Split",
+      "accept": [
+        "ops-core/verify.sh block-bio-request-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-9885"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9887",
+      "tier": 1,
+      "layer": 4,
+      "component": "ext2-write-block-allocation",
+      "title": "ext2 Block Bitmap and Data Block Allocation",
+      "goal": "ext2 Block Bitmap and Data Block Allocation",
+      "accept": [
+        "ops-core/verify.sh ext2-write-block-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9886"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9888",
+      "tier": 1,
+      "layer": 4,
+      "component": "ext2-inode-write-sync",
+      "title": "ext2 Inode Writeback and Sync",
+      "goal": "ext2 Inode Writeback and Sync",
+      "accept": [
+        "ops-core/verify.sh ext2-inode-write-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-9887"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9889",
+      "tier": 1,
+      "layer": 5,
+      "component": "syscall-write-fsync-ftruncate-dispatch",
+      "title": "Write, ftruncate, and fsync Syscall Dispatch",
+      "goal": "Write, ftruncate, and fsync Syscall Dispatch",
+      "accept": [
+        "ops-core/verify.sh syscall-write-fsync-ftruncate-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9888"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9890",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-file-write-redirect-smoke",
+      "title": "Userland File Write and Redirect Smoke Program",
+      "goal": "Userland File Write and Redirect Smoke Program",
+      "accept": [
+        "ops-core/verify.sh userland-file-write-redirect-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9889"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9891",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-usb-msc-write-bridge",
+      "title": "USB MSC SCSI WRITE(10) Block Bridge",
+      "goal": "USB MSC SCSI WRITE(10) Block Bridge",
+      "accept": [
+        "ops-core/verify.sh driver-usb-msc-write-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-9890"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9892",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-usb-ext2-write-persist-smoke",
+      "title": "QEMU USB ext2 Write and Persistence Smoke Test",
+      "goal": "QEMU USB ext2 Write and Persistence Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-usb-ext2-write-persist-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9891"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9893",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-tlb-shootdown-ipc-ack",
+      "title": "x86 TLB Shootdown IPI Completion Acknowledgment",
+      "goal": "x86 TLB Shootdown IPI Completion Acknowledgment",
+      "accept": [
+        "ops-core/verify.sh x86-tlb-shootdown-ipc-ack exits 0"
+      ],
+      "depends_on": [
+        "rbos-9892"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9894",
+      "tier": 1,
+      "layer": 4,
+      "component": "net-arp-ipv4-icmp",
+      "title": "ARP resolution and IPv4/ICMP echo protocol path",
+      "goal": "ARP resolution and IPv4/ICMP echo protocol path",
+      "accept": [
+        "ops-core/verify.sh net-arp-ipv4-icmp exits 0"
+      ],
+      "depends_on": [
+        "rbos-9893"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9895",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-userland-cat-read-smoke",
+      "title": "QEMU userland file read smoke test for ext2 and VFS",
+      "goal": "QEMU userland file read smoke test for ext2 and VFS",
+      "accept": [
+        "ops-core/verify.sh qemu-userland-cat-read-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9894"
       ],
       "status": "pending",
       "timeout_min": 120
