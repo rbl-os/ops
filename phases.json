@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9117,
+  "pending": 9133,
   "completed": 30,
   "phases": [
     {
@@ -146525,6 +146525,262 @@
       ],
       "depends_on": [
         "rbos-9150"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9152",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-invpcid-tlb-flush",
+      "title": "x86 INVPCID Targeted TLB Flush",
+      "goal": "x86 INVPCID Targeted TLB Flush",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-invpcid-tlb-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-9151"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9153",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-poison-memory-failure",
+      "title": "Memory Failure Poison Isolation and Recovery",
+      "goal": "Memory Failure Poison Isolation and Recovery",
+      "accept": [
+        "ops-core/verify.sh mm-page-poison-memory-failure exits 0"
+      ],
+      "depends_on": [
+        "rbos-9152"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9154",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-nohz-full-tick-stop",
+      "title": "Full NOHZ Tick Stop for Idle CPUs",
+      "goal": "Full NOHZ Tick Stop for Idle CPUs",
+      "accept": [
+        "ops-core/verify.sh kernel-nohz-full-tick-stop exits 0"
+      ],
+      "depends_on": [
+        "rbos-9153"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9155",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-scsi-multiqueue-recovery",
+      "title": "VirtIO-SCSI Multiqueue Request Recovery",
+      "goal": "VirtIO-SCSI Multiqueue Request Recovery",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-scsi-multiqueue-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-9154"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9156",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-console-multiport-hotplug",
+      "title": "VirtIO Console Multiport Hotplug",
+      "goal": "VirtIO Console Multiport Hotplug",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-console-multiport-hotplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-9155"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9157",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dlinker-dlopen-scope-close",
+      "title": "Dynamic Linker dlopen Scope and dlclose Reclamation",
+      "goal": "Dynamic Linker dlopen Scope and dlclose Reclamation",
+      "accept": [
+        "ops-core/verify.sh userland-dlinker-dlopen-scope-close exits 0"
+      ],
+      "depends_on": [
+        "rbos-9156"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9158",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-invpcid-smp-harness",
+      "title": "QEMU RBOS INVPCID SMP Shootdown Harness",
+      "goal": "QEMU RBOS INVPCID SMP Shootdown Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-invpcid-smp-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9157"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9159",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-scsi-hotplug-harness",
+      "title": "QEMU RBOS VirtIO-SCSI Hotplug Harness",
+      "goal": "QEMU RBOS VirtIO-SCSI Hotplug Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-scsi-hotplug-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9158"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9160",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-memfd-seal-shmem",
+      "title": "Implement memfd shmem with sealing",
+      "goal": "Implement memfd shmem with sealing",
+      "accept": [
+        "ops-core/verify.sh mm-memfd-seal-shmem exits 0"
+      ],
+      "depends_on": [
+        "rbos-9159"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9161",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-nvme-admin-io-queue-pair",
+      "title": "Implement NVMe admin and I/O queue pairs",
+      "goal": "Implement NVMe admin and I/O queue pairs",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-io-queue-pair exits 0"
+      ],
+      "depends_on": [
+        "rbos-9160"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9162",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-udev-device-manager",
+      "title": "Build rbos-udev device manager",
+      "goal": "Build rbos-udev device manager",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-udev-device-manager exits 0"
+      ],
+      "depends_on": [
+        "rbos-9161"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9163",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-journald-persistent-log",
+      "title": "Implement rbos-journald persistent logging",
+      "goal": "Implement rbos-journald persistent logging",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-journald-persistent-log exits 0"
+      ],
+      "depends_on": [
+        "rbos-9162"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9164",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-paravirt-tlb-flush-hypercall",
+      "title": "x86 KVM Paravirt TLB Flush Hypercall and IPI Fallback",
+      "goal": "x86 KVM Paravirt TLB Flush Hypercall and IPI Fallback",
+      "accept": [
+        "ops-core/verify.sh x86-paravirt-tlb-flush-hypercall exits 0"
+      ],
+      "depends_on": [
+        "rbos-9163"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9165",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-uso-offload",
+      "title": "VirtIO-Net UDP Segmentation Offload (USO) for IPv4 and IPv6",
+      "goal": "VirtIO-Net UDP Segmentation Offload (USO) for IPv4 and IPv6",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-uso-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-9164"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9166",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-remount-readonly-transition",
+      "title": "VFS Remount Read-Only Drain and Write-Hold Transition",
+      "goal": "VFS Remount Read-Only Drain and Write-Hold Transition",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-remount-readonly-transition exits 0"
+      ],
+      "depends_on": [
+        "rbos-9165"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9167",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-net-uso-smoke",
+      "title": "Headless QEMU VirtIO-Net USO Segmentation and Fallback Smoke Harness",
+      "goal": "Headless QEMU VirtIO-Net USO Segmentation and Fallback Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-net-uso-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9166"
       ],
       "status": "pending",
       "timeout_min": 120
