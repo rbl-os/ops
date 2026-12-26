@@ -1,0 +1,6 @@
+[package]
+name = "rbos"
+version = "0.1.0"
+description = "Redblue Sovereign OS Simulator and 6-Layer Bare-Metal Kernel"
+license = "MIT"
+repository = "https://github.com/authorss81/rbos"
