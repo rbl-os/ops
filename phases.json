@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9963,
+  "pending": 9987,
   "completed": 30,
   "phases": [
     {
@@ -160061,6 +160061,390 @@
       ],
       "depends_on": [
         "rbos-9996"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9998",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-buddy-percpu-pageset-drain",
+      "title": "Per-CPU Page-Set Buddy Drain and Batch Reclaim",
+      "goal": "Per-CPU Page-Set Buddy Drain and Batch Reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-percpu-pageset-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-9997"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9999",
+      "tier": 2,
+      "layer": 2,
+      "component": "vmm-nx-wp-user-page-permissions",
+      "title": "Kernel Page-Table NX, Write-Protect and User Permission Enforcement",
+      "goal": "Kernel Page-Table NX, Write-Protect and User Permission Enforcement",
+      "accept": [
+        "ops-core/verify.sh vmm-nx-wp-user-page-permissions exits 0"
+      ],
+      "depends_on": [
+        "rbos-9998"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10000",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-eevdf-vruntime-rbtree",
+      "title": "EEVDF Fair Scheduler with RB-Tree Virtual Runtime Queues",
+      "goal": "EEVDF Fair Scheduler with RB-Tree Virtual Runtime Queues",
+      "accept": [
+        "ops-core/verify.sh sched-eevdf-vruntime-rbtree exits 0"
+      ],
+      "depends_on": [
+        "rbos-9999"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10001",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-unix-stream-socketpair-backlog",
+      "title": "AF_UNIX Stream Socketpair with Bounded Backlog and Blocking I/O",
+      "goal": "AF_UNIX Stream Socketpair with Bounded Backlog and Blocking I/O",
+      "accept": [
+        "ops-core/verify.sh ipc-unix-stream-socketpair-backlog exits 0"
+      ],
+      "depends_on": [
+        "rbos-10000"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10002",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-msix-table-vector-alloc",
+      "title": "PCI MSI-X Capability Enumeration and Vector Table Programming",
+      "goal": "PCI MSI-X Capability Enumeration and Vector Table Programming",
+      "accept": [
+        "ops-core/verify.sh pci-msix-table-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-10001"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10003",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-tx-checksum-offload",
+      "title": "VirtIO-Net TX Checksum Offload and Scatter-Gather Descriptor Chains",
+      "goal": "VirtIO-Net TX Checksum Offload and Scatter-Gather Descriptor Chains",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-tx-checksum-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-10002"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10004",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-page-cache-dirty-writeback-throttle",
+      "title": "Page-Cache Dirty Writeback Throttling and Background Flusher",
+      "goal": "Page-Cache Dirty Writeback Throttling and Background Flusher",
+      "accept": [
+        "ops-core/verify.sh vfs-page-cache-dirty-writeback-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-10003"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10005",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext4-jbd2-checkpoint-recovery",
+      "title": "Ext4 JBD2 Journal Replay and Checkpoint Recovery",
+      "goal": "Ext4 JBD2 Journal Replay and Checkpoint Recovery",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-jbd2-checkpoint-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-10004"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10006",
+      "tier": 2,
+      "layer": 5,
+      "component": "syscall-mmap-vma-split-merge",
+      "title": "mmap/munmap/mprotect Dispatch with VMA Split-Merge and Fault Handling",
+      "goal": "mmap/munmap/mprotect Dispatch with VMA Split-Merge and Fault Handling",
+      "accept": [
+        "ops-core/verify.sh syscall-mmap-vma-split-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-10005"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10007",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-net-rx-checksum-smoke",
+      "title": "QEMU VirtIO-Net RX Checksum and Large-Frame Boot Smoke",
+      "goal": "QEMU VirtIO-Net RX Checksum and Large-Frame Boot Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-net-rx-checksum-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10006"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10008",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-idt-dpl-pagefault-diagnostics",
+      "title": "IDT Descriptor Privilege Level and Page-Fault Diagnostics",
+      "goal": "IDT Descriptor Privilege Level and Page-Fault Diagnostics",
+      "accept": [
+        "ops-core/verify.sh x86-idt-dpl-pagefault-diagnostics exits 0"
+      ],
+      "depends_on": [
+        "rbos-10007"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10009",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-table-cow-fork-wp",
+      "title": "Copy-on-Write Fork Page Protection and Fault Resolution",
+      "goal": "Copy-on-Write Fork Page Protection and Fault Resolution",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-cow-fork-wp exits 0"
+      ],
+      "depends_on": [
+        "rbos-10008"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10010",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-timer-wheel-slot-migration",
+      "title": "Hierarchical Timer Wheel Slot Migration and Re-arm",
+      "goal": "Hierarchical Timer Wheel Slot Migration and Re-arm",
+      "accept": [
+        "ops-core/verify.sh kernel-timer-wheel-slot-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-10009"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10011",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-smp-affinity-load-balance",
+      "title": "SMP CPU Affinity and Runqueue Load Balancing",
+      "goal": "SMP CPU Affinity and Runqueue Load Balancing",
+      "accept": [
+        "ops-core/verify.sh sched-smp-affinity-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-10010"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10012",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-aer-correctable-error-capture",
+      "title": "PCIe AER Correctable Error Capture and Logging",
+      "goal": "PCIe AER Correctable Error Capture and Logging",
+      "accept": [
+        "ops-core/verify.sh pci-aer-correctable-error-capture exits 0"
+      ],
+      "depends_on": [
+        "rbos-10011"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10013",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-blk-multiqueue-vring",
+      "title": "Virtio Block Multiqueue Virtqueue Setup and I/O Submission",
+      "goal": "Virtio Block Multiqueue Virtqueue Setup and I/O Submission",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-multiqueue-vring exits 0"
+      ],
+      "depends_on": [
+        "rbos-10012"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10014",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dcache-negative-lookup-invalidate",
+      "title": "VFS Dentry Cache Negative Lookup Invalidation",
+      "goal": "VFS Dentry Cache Negative Lookup Invalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-negative-lookup-invalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-10013"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10015",
+      "tier": 2,
+      "layer": 5,
+      "component": "fat32-long-filename-vfat-directory",
+      "title": "FAT32 VFAT Long Filename Directory Entries",
+      "goal": "FAT32 VFAT Long Filename Directory Entries",
+      "accept": [
+        "ops-core/verify.sh fat32-long-filename-vfat-directory exits 0"
+      ],
+      "depends_on": [
+        "rbos-10014"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10016",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-dynamic-linker-relocation-smoke",
+      "title": "Userland Dynamic Linker Relocation Smoke Test",
+      "goal": "Userland Dynamic Linker Relocation Smoke Test",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-linker-relocation-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10015"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10017",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-nvme-boot-rootfs-smoke",
+      "title": "QEMU NVMe Boot and Root Filesystem Smoke Test",
+      "goal": "QEMU NVMe Boot and Root Filesystem Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-nvme-boot-rootfs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10016"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10018",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-ioapic-redirection-mask",
+      "title": "IOAPIC Redirection Entry Programs and Mask/Unmask Control",
+      "goal": "IOAPIC Redirection Entry Programs and Mask/Unmask Control",
+      "accept": [
+        "ops-core/verify.sh x86-ioapic-redirection-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-10017"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10019",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-fault-uaccess-fixup",
+      "title": "Fault-Tolerant User Memory Copy with Extable Fixup",
+      "goal": "Fault-Tolerant User Memory Copy with Extable Fixup",
+      "accept": [
+        "ops-core/verify.sh mm-page-fault-uaccess-fixup exits 0"
+      ],
+      "depends_on": [
+        "rbos-10018"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10020",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-idle-steal-migration",
+      "title": "SMP Idle-Pull Load Balancing and Task Migration",
+      "goal": "SMP Idle-Pull Load Balancing and Task Migration",
+      "accept": [
+        "ops-core/verify.sh sched-idle-steal-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-10019"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10021",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-journal-abort-recovery",
+      "title": "Ext2 Write Error Rollback and Filesystem Abort Recovery",
+      "goal": "Ext2 Write Error Rollback and Filesystem Abort Recovery",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-journal-abort-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-10020"
       ],
       "status": "pending",
       "timeout_min": 120
