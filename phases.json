@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9039,
+  "pending": 9058,
   "completed": 30,
   "phases": [
     {
@@ -145277,6 +145277,310 @@
       ],
       "depends_on": [
         "rbos-9072"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9074",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-file-backed-mmap-pagecache",
+      "title": "File-Backed mmap with Page Cache, Read Faults & Dirty Writeback",
+      "goal": "File-Backed mmap with Page Cache, Read Faults & Dirty Writeback",
+      "accept": [
+        "ops-core/verify.sh mm-file-backed-mmap-pagecache exits 0"
+      ],
+      "depends_on": [
+        "rbos-9073"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9075",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-process-fork-wait",
+      "title": "Kernel Process Table, COW Fork, Exec Address-Space Replacement & Wait Reaping",
+      "goal": "Kernel Process Table, COW Fork, Exec Address-Space Replacement & Wait Reaping",
+      "accept": [
+        "ops-core/verify.sh kernel-process-fork-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-9074"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9076",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-msix-io-queues",
+      "title": "NVMe MSI-X Interrupt-Driven I/O Completion Queues",
+      "goal": "NVMe MSI-X Interrupt-Driven I/O Completion Queues",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-msix-io-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-9075"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9077",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-flush-discard",
+      "title": "VirtIO-Block FLUSH, DISCARD & WRITE_ZEROES Request Support",
+      "goal": "VirtIO-Block FLUSH, DISCARD & WRITE_ZEROES Request Support",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-flush-discard exits 0"
+      ],
+      "depends_on": [
+        "rbos-9076"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9078",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-rename-link-symlink",
+      "title": "VFS Atomic Rename, Hard/Symbolic Links & Symlink Path Resolution",
+      "goal": "VFS Atomic Rename, Hard/Symbolic Links & Symlink Path Resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-rename-link-symlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-9077"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9079",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-writable-allocator",
+      "title": "Writable Ext2 Allocation, Directory Mutation, Truncate & Fsync",
+      "goal": "Writable Ext2 Allocation, Directory Mutation, Truncate & Fsync",
+      "accept": [
+        "ops-core/verify.sh ext2-writable-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-9078"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9080",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-fork-exec-wait-shell",
+      "title": "Userland Process Runtime: fork/execve/waitpid, Shell Spawning & External ELF Commands",
+      "goal": "Userland Process Runtime: fork/execve/waitpid, Shell Spawning & External ELF Commands",
+      "accept": [
+        "ops-core/verify.sh userland-fork-exec-wait-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-9079"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9081",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-rw-reboot-harness",
+      "title": "Headless QEMU Writable Ext2 Persistence & Reboot Harness",
+      "goal": "Headless QEMU Writable Ext2 Persistence & Reboot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-rw-reboot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9080"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9082",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-tss-iomap-bitmap-deny",
+      "title": "x86-64: TSS I/O Map Base Deny-All for Ring 3",
+      "goal": "x86-64: TSS I/O Map Base Deny-All for Ring 3",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-tss-iomap-bitmap-deny exits 0"
+      ],
+      "depends_on": [
+        "rbos-9081"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9083",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vma-split-merge-guard-gap",
+      "title": "MM: VMA Split/Merge with Guard Gaps on Partial Unmap and mprotect",
+      "goal": "MM: VMA Split/Merge with Guard Gaps on Partial Unmap and mprotect",
+      "accept": [
+        "ops-core/verify.sh mm-vma-split-merge-guard-gap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9082"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9084",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-cow-fault-smp-refcount-barrier",
+      "title": "MM: SMP-Safe COW Fault Pinning and Refcount Rollback",
+      "goal": "MM: SMP-Safe COW Fault Pinning and Refcount Rollback",
+      "accept": [
+        "ops-core/verify.sh mm-cow-fault-smp-refcount-barrier exits 0"
+      ],
+      "depends_on": [
+        "rbos-9083"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9085",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-smp-runqueue-load-balance",
+      "title": "Scheduler: SMP Idle-Pull and Periodic Runqueue Balance",
+      "goal": "Scheduler: SMP Idle-Pull and Periodic Runqueue Balance",
+      "accept": [
+        "ops-core/verify.sh sched-smp-runqueue-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-9084"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9086",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-input-evdev-bridge",
+      "title": "VirtIO-Input: Event Queue to DevFS evdev Node Bridge",
+      "goal": "VirtIO-Input: Event Queue to DevFS evdev Node Bridge",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-input-evdev-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-9085"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9087",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-orphan-inode-recovery-scan",
+      "title": "Ext2: Orphan Inode Chain Recovery and Unlinked-Open Inode Reclaim",
+      "goal": "Ext2: Orphan Inode Chain Recovery and Unlinked-Open Inode Reclaim",
+      "accept": [
+        "ops-core/verify.sh ext2-orphan-inode-recovery-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-9086"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9088",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-rename-revalidate",
+      "title": "VFS: Dentry Revalidation Across Rename, Unlink, and Mount Crossing",
+      "goal": "VFS: Dentry Revalidation Across Rename, Unlink, and Mount Crossing",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-rename-revalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-9087"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9089",
+      "tier": 2,
+      "layer": 5,
+      "component": "ipc-unix-path-scm-rights",
+      "title": "IPC: AF_UNIX Pathname Sockets with SCM_RIGHTS FD Passing",
+      "goal": "IPC: AF_UNIX Pathname Sockets with SCM_RIGHTS FD Passing",
+      "accept": [
+        "ops-core/verify.sh ipc-unix-path-scm-rights exits 0"
+      ],
+      "depends_on": [
+        "rbos-9088"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9090",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dlinker-gnu-hash-versioning",
+      "title": "Userland Dynamic Linker: GNU Hash and Symbol Version Resolution",
+      "goal": "Userland Dynamic Linker: GNU Hash and Symbol Version Resolution",
+      "accept": [
+        "ops-core/verify.sh userland-dlinker-gnu-hash-versioning exits 0"
+      ],
+      "depends_on": [
+        "rbos-9089"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9091",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-posix-lifecycle-harness",
+      "title": "QEMU: SMP POSIX Process Lifecycle and IPC Stress Harness",
+      "goal": "QEMU: SMP POSIX Process Lifecycle and IPC Stress Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-posix-lifecycle-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9090"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9092",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-softirq-deferred-work",
+      "title": "Kernel deferred softirq work queue and bounds",
+      "goal": "Kernel deferred softirq work queue and bounds",
+      "accept": [
+        "ops-core/verify.sh kernel-softirq-deferred-work exits 0"
+      ],
+      "depends_on": [
+        "rbos-9091"
       ],
       "status": "pending",
       "timeout_min": 120
