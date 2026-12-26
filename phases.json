@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9099,
+  "pending": 9117,
   "completed": 30,
   "phases": [
     {
@@ -146237,6 +146237,294 @@
       ],
       "depends_on": [
         "rbos-9132"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9134",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-early-serial-console-lockless-write",
+      "title": "Early 16550A Serial Console: Lockless Polled Writes and TX Drain",
+      "goal": "Early 16550A Serial Console: Lockless Polled Writes and TX Drain",
+      "accept": [
+        "ops-core/verify.sh x86-early-serial-console-lockless-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-9133"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9135",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-buddy-percpu-page-list-drain",
+      "title": "Buddy Allocator: Per-CPU Page List Drain and Watermark Replenishment",
+      "goal": "Buddy Allocator: Per-CPU Page List Drain and Watermark Replenishment",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-percpu-page-list-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-9134"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9136",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-hrtimer-clockevent-programming",
+      "title": "High-Resolution Timers: Clockevent Programming and Expiry Requeue",
+      "goal": "High-Resolution Timers: Clockevent Programming and Expiry Requeue",
+      "accept": [
+        "ops-core/verify.sh kernel-hrtimer-clockevent-programming exits 0"
+      ],
+      "depends_on": [
+        "rbos-9135"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9137",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-acpi-ec-operation-region-polling",
+      "title": "ACPI Embedded Controller: Operation Region Byte/Word Access with Status Polling",
+      "goal": "ACPI Embedded Controller: Operation Region Byte/Word Access with Status Polling",
+      "accept": [
+        "ops-core/verify.sh driver-acpi-ec-operation-region-polling exits 0"
+      ],
+      "depends_on": [
+        "rbos-9136"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9138",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-port-command-issue-slot",
+      "title": "AHCI: Command List Slot Allocation and Port Command Issue",
+      "goal": "AHCI: Command List Slot Allocation and Port Command Issue",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-port-command-issue-slot exits 0"
+      ],
+      "depends_on": [
+        "rbos-9137"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9139",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-path-walk-symlink-budget-v2",
+      "title": "VFS Path Walk: Per-Walk Symlink Budget and Global Recursion Guard",
+      "goal": "VFS Path Walk: Per-Walk Symlink Budget and Global Recursion Guard",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk-symlink-budget-v2 exits 0"
+      ],
+      "depends_on": [
+        "rbos-9138"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9140",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-block-bitmap-cache-writeback",
+      "title": "Ext2 Block Bitmap: Cached Allocation and Deferred Writeback",
+      "goal": "Ext2 Block Bitmap: Cached Allocation and Deferred Writeback",
+      "accept": [
+        "ops-core/verify.sh ext2-block-bitmap-cache-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-9139"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9141",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-spawn-file-action",
+      "title": "POSIX Spawn: File-Action Descriptor Duplication and Close Semantics",
+      "goal": "POSIX Spawn: File-Action Descriptor Duplication and Close Semantics",
+      "accept": [
+        "ops-core/verify.sh userland-posix-spawn-file-action exits 0"
+      ],
+      "depends_on": [
+        "rbos-9140"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9142",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-pkg-elf-note-abi-check",
+      "title": "Package Tooling: ELF ABI Note Validation and Dependency Compatibility Check",
+      "goal": "Package Tooling: ELF ABI Note Validation and Dependency Compatibility Check",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-pkg-elf-note-abi-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-9141"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9143",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-acpi-s3-resume-harness",
+      "title": "QEMU Harness: ACPI S3 Suspend/Resume State and Device Restore Smoke Test",
+      "goal": "QEMU Harness: ACPI S3 Suspend/Resume State and Device Restore Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-acpi-s3-resume-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9142"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9144",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-virtual-address-map-vma-lookup",
+      "title": "VMA tracking, page-fault resolution, and protection checks",
+      "goal": "VMA tracking, page-fault resolution, and protection checks",
+      "accept": [
+        "ops-core/verify.sh mm-virtual-address-map-vma-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-9143"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9145",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-pci-queue-setup",
+      "title": "VirtIO PCI modern queue initialization and notification",
+      "goal": "VirtIO PCI modern queue initialization and notification",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-pci-queue-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-9144"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9146",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dentry-inode-cache-lookup",
+      "title": "VFS dentry and inode caches with mount-aware path walking",
+      "goal": "VFS dentry and inode caches with mount-aware path walking",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-inode-cache-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-9145"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9147",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf64-dynamic-loader-relocation",
+      "title": "ELF64 dynamic loader with relocation and symbol resolution",
+      "goal": "ELF64 dynamic loader with relocation and symbol resolution",
+      "accept": [
+        "ops-core/verify.sh userland-elf64-dynamic-loader-relocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9146"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9148",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-boot-serial-harness",
+      "title": "QEMU SMP boot, serial transcript, and panic harness",
+      "goal": "QEMU SMP boot, serial transcript, and panic harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-boot-serial-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9147"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9149",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-ahci-dma-prdt-programming",
+      "title": "AHCI DMA PRDT and command-table setup",
+      "goal": "AHCI DMA PRDT and command-table setup",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-dma-prdt-programming exits 0"
+      ],
+      "depends_on": [
+        "rbos-9148"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9150",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-signal-delivery-frame",
+      "title": "POSIX signal delivery and sigreturn frame",
+      "goal": "POSIX signal delivery and sigreturn frame",
+      "accept": [
+        "ops-core/verify.sh userland-posix-signal-delivery-frame exits 0"
+      ],
+      "depends_on": [
+        "rbos-9149"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9151",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-blk-rootfs-harness",
+      "title": "QEMU virtio-blk rootfs boot harness",
+      "goal": "QEMU virtio-blk rootfs boot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-blk-rootfs-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9150"
       ],
       "status": "pending",
       "timeout_min": 120
