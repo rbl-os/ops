@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9514,
+  "pending": 9533,
   "completed": 30,
   "phases": [
     {
@@ -152877,6 +152877,310 @@
       ],
       "depends_on": [
         "rbos-9547"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9549",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-stacktrace",
+      "title": "x86-64 kernel frame-pointer unwinder and symbol-backed panic backtraces",
+      "goal": "x86-64 kernel frame-pointer unwinder and symbol-backed panic backtraces",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-stacktrace exits 0"
+      ],
+      "depends_on": [
+        "rbos-9548"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9550",
+      "tier": 2,
+      "layer": 2,
+      "component": "pmm-contiguous-dma-pool",
+      "title": "Contiguous low-memory DMA pool with 32-bit bounce buffers",
+      "goal": "Contiguous low-memory DMA pool with 32-bit bounce buffers",
+      "accept": [
+        "ops-core/verify.sh pmm-contiguous-dma-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-9549"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9551",
+      "tier": 2,
+      "layer": 2,
+      "component": "vmm-page-reclaim-swap",
+      "title": "Anonymous page reclaim and block-backed swap",
+      "goal": "Anonymous page reclaim and block-backed swap",
+      "accept": [
+        "ops-core/verify.sh vmm-page-reclaim-swap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9550"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9552",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-posix-cpu-affinity",
+      "title": "POSIX CPU affinity masks and per-CPU runqueue migration",
+      "goal": "POSIX CPU affinity masks and per-CPU runqueue migration",
+      "accept": [
+        "ops-core/verify.sh sched-posix-cpu-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-9551"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9553",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-priority-inheritance-rtmutex",
+      "title": "Priority-inheritance rtmutex for kernel and futex waiters",
+      "goal": "Priority-inheritance rtmutex for kernel and futex waiters",
+      "accept": [
+        "ops-core/verify.sh sched-priority-inheritance-rtmutex exits 0"
+      ],
+      "depends_on": [
+        "rbos-9552"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9554",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-unix-domain-socket",
+      "title": "AF_UNIX stream and datagram sockets with socketpair",
+      "goal": "AF_UNIX stream and datagram sockets with socketpair",
+      "accept": [
+        "ops-core/verify.sh ipc-unix-domain-socket exits 0"
+      ],
+      "depends_on": [
+        "rbos-9553"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9555",
+      "tier": 2,
+      "layer": 4,
+      "component": "ps2-mouse-aux-irq",
+      "title": "i8042 auxiliary-port PS/2 mouse IRQ driver",
+      "goal": "i8042 auxiliary-port PS/2 mouse IRQ driver",
+      "accept": [
+        "ops-core/verify.sh ps2-mouse-aux-irq exits 0"
+      ],
+      "depends_on": [
+        "rbos-9554"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9556",
+      "tier": 2,
+      "layer": 4,
+      "component": "pcie-ecam-config-window",
+      "title": "PCIe ECAM memory-mapped configuration access from ACPI MCFG",
+      "goal": "PCIe ECAM memory-mapped configuration access from ACPI MCFG",
+      "accept": [
+        "ops-core/verify.sh pcie-ecam-config-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-9555"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9557",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-writable-fs",
+      "title": "Writable ext2 filesystem with block and inode allocation",
+      "goal": "Writable ext2 filesystem with block and inode allocation",
+      "accept": [
+        "ops-core/verify.sh ext2-writable-fs exits 0"
+      ],
+      "depends_on": [
+        "rbos-9556"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9558",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-socket-fd-bridge",
+      "title": "Userland socket syscall bridge and minimal socket API",
+      "goal": "Userland socket syscall bridge and minimal socket API",
+      "accept": [
+        "ops-core/verify.sh userland-socket-fd-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-9557"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9559",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ovmf-uefi-boot-harness",
+      "title": "OVMF UEFI boot, ExitBootServices, and GOP handoff QEMU harness",
+      "goal": "OVMF UEFI boot, ExitBootServices, and GOP handoff QEMU harness",
+      "accept": [
+        "ops-core/verify.sh qemu-ovmf-uefi-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9558"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9560",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-idt-exception-irq-dispatch",
+      "title": "x86-64 IDT exception and IRQ dispatch table",
+      "goal": "x86-64 IDT exception and IRQ dispatch table",
+      "accept": [
+        "ops-core/verify.sh x86-idt-exception-irq-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9559"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9561",
+      "tier": 2,
+      "layer": 2,
+      "component": "vmm-cow-demand-page-fault",
+      "title": "VMM demand paging and copy-on-write fault handling",
+      "goal": "VMM demand paging and copy-on-write fault handling",
+      "accept": [
+        "ops-core/verify.sh vmm-cow-demand-page-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-9560"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9562",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-preemptive-context-switch",
+      "title": "Round-robin preemptive scheduler with context switch",
+      "goal": "Round-robin preemptive scheduler with context switch",
+      "accept": [
+        "ops-core/verify.sh sched-preemptive-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9561"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9563",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dentry-inode-pathwalk",
+      "title": "VFS mount table, dentry cache, and path walk",
+      "goal": "VFS mount table, dentry cache, and path walk",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-inode-pathwalk exits 0"
+      ],
+      "depends_on": [
+        "rbos-9562"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9564",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-elf-init-exec",
+      "title": "ELF64 init loader and argv/envp stack construction",
+      "goal": "ELF64 init loader and argv/envp stack construction",
+      "accept": [
+        "ops-core/verify.sh userland-elf-init-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-9563"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9565",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-headless-boot-smoke",
+      "title": "QEMU headless boot smoke-test runner",
+      "goal": "QEMU headless boot smoke-test runner",
+      "accept": [
+        "ops-core/verify.sh qemu-headless-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9564"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9566",
+      "tier": 1,
+      "layer": 3,
+      "component": "pcie-msi-msix-irq-routing",
+      "title": "PCIe MSI/MSI-X capability discovery and per-vector IRQ routing",
+      "goal": "PCIe MSI/MSI-X capability discovery and per-vector IRQ routing",
+      "accept": [
+        "ops-core/verify.sh pcie-msi-msix-irq-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-9565"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9567",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-fork-exec-wait-process-api",
+      "title": "fork/exec/wait process lifecycle syscalls for userland",
+      "goal": "fork/exec/wait process lifecycle syscalls for userland",
+      "accept": [
+        "ops-core/verify.sh userland-fork-exec-wait-process-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-9566"
       ],
       "status": "pending",
       "timeout_min": 120
