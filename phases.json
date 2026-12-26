@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10278,
+  "pending": 10298,
   "completed": 30,
   "phases": [
     {
@@ -165101,6 +165101,326 @@
       ],
       "depends_on": [
         "rbos-10311"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10313",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-idt-interrupt-gate-setup",
+      "title": "x86-64 IDT Interrupt and Exception Gate Setup",
+      "goal": "x86-64 IDT Interrupt and Exception Gate Setup",
+      "accept": [
+        "ops-core/verify.sh x86-idt-interrupt-gate-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-10312"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10314",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-legacy-pic-remap-eoi",
+      "title": "Dual 8259 PIC Remap, Mask Management & EOI",
+      "goal": "Dual 8259 PIC Remap, Mask Management & EOI",
+      "accept": [
+        "ops-core/verify.sh x86-legacy-pic-remap-eoi exits 0"
+      ],
+      "depends_on": [
+        "rbos-10313"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10315",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pit-periodic-tick",
+      "title": "8253/8254 PIT Periodic Timer Tick Source",
+      "goal": "8253/8254 PIT Periodic Timer Tick Source",
+      "accept": [
+        "ops-core/verify.sh x86-pit-periodic-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-10314"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10316",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-physical-frame-bitmap-allocator",
+      "title": "Physical Frame Bitmap Allocator with Zone Reservations",
+      "goal": "Physical Frame Bitmap Allocator with Zone Reservations",
+      "accept": [
+        "ops-core/verify.sh mm-physical-frame-bitmap-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-10315"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10317",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-slab-allocator-bootstrap",
+      "title": "Kernel Slab and Small-Object Cache Allocator",
+      "goal": "Kernel Slab and Small-Object Cache Allocator",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-allocator-bootstrap exits 0"
+      ],
+      "depends_on": [
+        "rbos-10316"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10318",
+      "tier": 2,
+      "layer": 4,
+      "component": "drivers-pci-config-enumeration",
+      "title": "PCI Configuration Space Enumeration and BAR Decoding",
+      "goal": "PCI Configuration Space Enumeration and BAR Decoding",
+      "accept": [
+        "ops-core/verify.sh drivers-pci-config-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-10317"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10319",
+      "tier": 2,
+      "layer": 4,
+      "component": "drivers-uart-16550-irq-rx",
+      "title": "16550 UART Interrupt-Driven RX/TX Ring Buffers",
+      "goal": "16550 UART Interrupt-Driven RX/TX Ring Buffers",
+      "accept": [
+        "ops-core/verify.sh drivers-uart-16550-irq-rx exits 0"
+      ],
+      "depends_on": [
+        "rbos-10318"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10320",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dentry-path-resolution",
+      "title": "VFS Dentry Cache and Component Path Resolution",
+      "goal": "VFS Dentry Cache and Component Path Resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-path-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-10319"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10321",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf64-argv-stack-load",
+      "title": "ELF64 Userland Image Loader with argv/env Stack Setup",
+      "goal": "ELF64 Userland Image Loader with argv/env Stack Setup",
+      "accept": [
+        "ops-core/verify.sh userland-elf64-argv-stack-load exits 0"
+      ],
+      "depends_on": [
+        "rbos-10320"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10322",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-early-serial-boot-smoke",
+      "title": "QEMU Bare-Metal Early Serial Boot Smoke",
+      "goal": "QEMU Bare-Metal Early Serial Boot Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-early-serial-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10321"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10323",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-buddy-order-coalesce",
+      "title": "Buddy Physical Page Allocator with Order Coalescing",
+      "goal": "Buddy Physical Page Allocator with Order Coalescing",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-order-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-10322"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10324",
+      "tier": 2,
+      "layer": 4,
+      "component": "drivers-pci-intx-msi-routing",
+      "title": "PCI INTx and MSI Interrupt Routing to IOAPIC/LAPIC",
+      "goal": "PCI INTx and MSI Interrupt Routing to IOAPIC/LAPIC",
+      "accept": [
+        "ops-core/verify.sh drivers-pci-intx-msi-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-10323"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10325",
+      "tier": 2,
+      "layer": 4,
+      "component": "drivers-virtio-net-rx-tx-queue",
+      "title": "Virtio-Net RX/TX Virtqueue Driver with Packet Buffers",
+      "goal": "Virtio-Net RX/TX Virtqueue Driver with Packet Buffers",
+      "accept": [
+        "ops-core/verify.sh drivers-virtio-net-rx-tx-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-10324"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10326",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dentry-inode-refcount-lifecycle",
+      "title": "VFS Dentry and Inode Refcount Lifecycle Across Unlink/Rename",
+      "goal": "VFS Dentry and Inode Refcount Lifecycle Across Unlink/Rename",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-inode-refcount-lifecycle exits 0"
+      ],
+      "depends_on": [
+        "rbos-10325"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10327",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-eventfd-timerfd-core",
+      "title": "eventfd and timerfd Kernel Objects with poll Readiness",
+      "goal": "eventfd and timerfd Kernel Objects with poll Readiness",
+      "accept": [
+        "ops-core/verify.sh ipc-eventfd-timerfd-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-10326"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10328",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf64-auxv-tls-init",
+      "title": "ELF64 Auxiliary Vector, TLS Setup & Static-PIE Entry",
+      "goal": "ELF64 Auxiliary Vector, TLS Setup & Static-PIE Entry",
+      "accept": [
+        "ops-core/verify.sh userland-elf64-auxv-tls-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-10327"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10329",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-userland-init-shell-smoke",
+      "title": "QEMU Boot-to-Userland init/Shell Serial Smoke Test",
+      "goal": "QEMU Boot-to-Userland init/Shell Serial Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-userland-init-shell-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10328"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10330",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vma-reclaim-mlock",
+      "title": "VMA mlock Accounting & Reclaim Eligibility",
+      "goal": "VMA mlock Accounting & Reclaim Eligibility",
+      "accept": [
+        "ops-core/verify.sh mm-vma-reclaim-mlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-10329"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10331",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-signal-wake-preempt",
+      "title": "Signal Delivery Wakeup & Preemption Point",
+      "goal": "Signal Delivery Wakeup & Preemption Point",
+      "accept": [
+        "ops-core/verify.sh sched-signal-wake-preempt exits 0"
+      ],
+      "depends_on": [
+        "rbos-10330"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10332",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-posix-timer-sigev",
+      "title": "POSIX Per-Process Timers & SIGEV Notification",
+      "goal": "POSIX Per-Process Timers & SIGEV Notification",
+      "accept": [
+        "ops-core/verify.sh userland-posix-timer-sigev exits 0"
+      ],
+      "depends_on": [
+        "rbos-10331"
       ],
       "status": "pending",
       "timeout_min": 120
