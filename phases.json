@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8924,
+  "pending": 8939,
   "completed": 30,
   "phases": [
     {
@@ -143437,6 +143437,246 @@
       ],
       "depends_on": [
         "rbos-8957"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8959",
+      "tier": 1,
+      "layer": 2,
+      "component": "acpi-madt-ioapic-enumeration",
+      "title": "Enumerate ACPI MADT IOAPIC and ISA overrides",
+      "goal": "Enumerate ACPI MADT IOAPIC and ISA overrides",
+      "accept": [
+        "ops-core/verify.sh acpi-madt-ioapic-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-8958"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8960",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-apic-ipi-reschedule",
+      "title": "Send reschedule IPIs via local APIC ICR",
+      "goal": "Send reschedule IPIs via local APIC ICR",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ipi-reschedule exits 0"
+      ],
+      "depends_on": [
+        "rbos-8959"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8961",
+      "tier": 1,
+      "layer": 5,
+      "component": "elf64-auxv-stack-setup",
+      "title": "Build ELF64 initial process stack with auxv",
+      "goal": "Build ELF64 initial process stack with auxv",
+      "accept": [
+        "ops-core/verify.sh elf64-auxv-stack-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-8960"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8962",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-mini-init-fork-exec",
+      "title": "Spawn child processes via fork and exec",
+      "goal": "Spawn child processes via fork and exec",
+      "accept": [
+        "ops-core/verify.sh userland-mini-init-fork-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-8961"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8963",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-fwcfg-smbios-probe",
+      "title": "Probe QEMU fw_cfg and SMBIOS metadata",
+      "goal": "Probe QEMU fw_cfg and SMBIOS metadata",
+      "accept": [
+        "ops-core/verify.sh qemu-fwcfg-smbios-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-8962"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8964",
+      "tier": 1,
+      "layer": 2,
+      "component": "phys-frame-buddy-allocator",
+      "title": "Buddy physical frame allocator",
+      "goal": "Buddy physical frame allocator",
+      "accept": [
+        "ops-core/verify.sh phys-frame-buddy-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-8963"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8965",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-vmalloc-slab-heap",
+      "title": "Kernel virtual heap and slab allocator",
+      "goal": "Kernel virtual heap and slab allocator",
+      "accept": [
+        "ops-core/verify.sh kernel-vmalloc-slab-heap exits 0"
+      ],
+      "depends_on": [
+        "rbos-8964"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8966",
+      "tier": 1,
+      "layer": 4,
+      "component": "serial-16550-console-driver",
+      "title": "16550 UART serial console driver",
+      "goal": "16550 UART serial console driver",
+      "accept": [
+        "ops-core/verify.sh serial-16550-console-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-8965"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8967",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-rootfs",
+      "title": "VFS mount table and root filesystem",
+      "goal": "VFS mount table and root filesystem",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-rootfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-8966"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8968",
+      "tier": 2,
+      "layer": 5,
+      "component": "devfs-character-node-registration",
+      "title": "devfs character device nodes",
+      "goal": "devfs character device nodes",
+      "accept": [
+        "ops-core/verify.sh devfs-character-node-registration exits 0"
+      ],
+      "depends_on": [
+        "rbos-8967"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8969",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-init-elf-loader",
+      "title": "Userland ELF loader and init process",
+      "goal": "Userland ELF loader and init process",
+      "accept": [
+        "ops-core/verify.sh userland-init-elf-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-8968"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8970",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-anon-vma-merge",
+      "title": "MM: Merge Adjacent Anonymous VMAs on Unmap and Mprotect",
+      "goal": "MM: Merge Adjacent Anonymous VMAs on Unmap and Mprotect",
+      "accept": [
+        "ops-core/verify.sh mm-anon-vma-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-8969"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8971",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pcid-asid-recycle",
+      "title": "x86: PCID/ASID Recycling and Generation Rollover for CR3 Switching",
+      "goal": "x86: PCID/ASID Recycling and Generation Rollover for CR3 Switching",
+      "accept": [
+        "ops-core/verify.sh x86-pcid-asid-recycle exits 0"
+      ],
+      "depends_on": [
+        "rbos-8970"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8972",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-reset-recovery",
+      "title": "NVMe: Controller Reset, Timeout Recovery, and Queue Reinitialization",
+      "goal": "NVMe: Controller Reset, Timeout Recovery, and Queue Reinitialization",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-reset-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-8971"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8973",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-io-uring-statx",
+      "title": "VFS: io_uring STATX Async Path and Path Resolution Caching",
+      "goal": "VFS: io_uring STATX Async Path and Path Resolution Caching",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-statx exits 0"
+      ],
+      "depends_on": [
+        "rbos-8972"
       ],
       "status": "pending",
       "timeout_min": 120
