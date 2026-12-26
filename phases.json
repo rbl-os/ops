@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10298,
+  "pending": 10314,
   "completed": 30,
   "phases": [
     {
@@ -165421,6 +165421,262 @@
       ],
       "depends_on": [
         "rbos-10331"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10333",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-avx2-fpu-context",
+      "title": "x86-64 AVX2/FPU/XSAVE context switching and lazy state restore",
+      "goal": "x86-64 AVX2/FPU/XSAVE context switching and lazy state restore",
+      "accept": [
+        "ops-core/verify.sh x86-avx2-fpu-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-10332"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10334",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-coherent-dma-arena",
+      "title": "Contiguous coherent DMA arena for device rings and buffers",
+      "goal": "Contiguous coherent DMA arena for device rings and buffers",
+      "accept": [
+        "ops-core/verify.sh mm-coherent-dma-arena exits 0"
+      ],
+      "depends_on": [
+        "rbos-10333"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10335",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-deadline-timer-queue",
+      "title": "Per-CPU hierarchical timer queue with deadline callbacks",
+      "goal": "Per-CPU hierarchical timer queue with deadline callbacks",
+      "accept": [
+        "ops-core/verify.sh sched-deadline-timer-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-10334"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10336",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ps2-mouse-wheel",
+      "title": "PS/2 AUX mouse driver with wheel and IRQ12 event queue",
+      "goal": "PS/2 AUX mouse driver with wheel and IRQ12 event queue",
+      "accept": [
+        "ops-core/verify.sh driver-ps2-mouse-wheel exits 0"
+      ],
+      "depends_on": [
+        "rbos-10335"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10337",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-console-port",
+      "title": "VirtIO console multiport driver with RX/TX virtqueues",
+      "goal": "VirtIO console multiport driver with RX/TX virtqueues",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-console-port exits 0"
+      ],
+      "depends_on": [
+        "rbos-10336"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10338",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-write-support",
+      "title": "Writable Ext2 filesystem with block/inode allocation and directory mutation",
+      "goal": "Writable Ext2 filesystem with block/inode allocation and directory mutation",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-write-support exits 0"
+      ],
+      "depends_on": [
+        "rbos-10337"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10339",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-overlayfs-union-mount",
+      "title": "OverlayFS union mount with copy-up and whiteouts",
+      "goal": "OverlayFS union mount with copy-up and whiteouts",
+      "accept": [
+        "ops-core/verify.sh vfs-overlayfs-union-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-10338"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10340",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-pty-job-control",
+      "title": "POSIX PTY pair and foreground job-control shell support",
+      "goal": "POSIX PTY pair and foreground job-control shell support",
+      "accept": [
+        "ops-core/verify.sh userland-pty-job-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-10339"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10341",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-session-login-shell",
+      "title": "Userland getty/login session manager and authenticated shell startup",
+      "goal": "Userland getty/login session manager and authenticated shell startup",
+      "accept": [
+        "ops-core/verify.sh userland-session-login-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-10340"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10342",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-nvme-fault-injection-harness",
+      "title": "Deterministic QEMU NVMe I/O error and timeout fault-injection harness",
+      "goal": "Deterministic QEMU NVMe I/O error and timeout fault-injection harness",
+      "accept": [
+        "ops-core/verify.sh qemu-nvme-fault-injection-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-10341"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10343",
+      "tier": 1,
+      "layer": 3,
+      "component": "xhci-erst-segment-table",
+      "title": "Allocate and initialize xHCI Event Ring Segment Table",
+      "goal": "Allocate and initialize xHCI Event Ring Segment Table",
+      "accept": [
+        "ops-core/verify.sh xhci-erst-segment-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-10342"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10344",
+      "tier": 1,
+      "layer": 3,
+      "component": "xhci-endpoint-context-init",
+      "title": "Populate xHCI input and endpoint contexts for a device slot",
+      "goal": "Populate xHCI input and endpoint contexts for a device slot",
+      "accept": [
+        "ops-core/verify.sh xhci-endpoint-context-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-10343"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10345",
+      "tier": 2,
+      "layer": 2,
+      "component": "acpi-hpet-mmio-timer",
+      "title": "Initialize the ACPI HPET as a monotonic MMIO timer",
+      "goal": "Initialize the ACPI HPET as a monotonic MMIO timer",
+      "accept": [
+        "ops-core/verify.sh acpi-hpet-mmio-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-10344"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10346",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ramfs-truncate-hole-punch",
+      "title": "Support truncate and hole punching in ramfs",
+      "goal": "Support truncate and hole punching in ramfs",
+      "accept": [
+        "ops-core/verify.sh vfs-ramfs-truncate-hole-punch exits 0"
+      ],
+      "depends_on": [
+        "rbos-10345"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10347",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-virtio-blk-writeback",
+      "title": "Implement virtio-blk writeback and request completion",
+      "goal": "Implement virtio-blk writeback and request completion",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-10346"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10348",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smm-firmware-handoff",
+      "title": "Exercise SMM to normal-world handoff under QEMU",
+      "goal": "Exercise SMM to normal-world handoff under QEMU",
+      "accept": [
+        "ops-core/verify.sh qemu-smm-firmware-handoff exits 0"
+      ],
+      "depends_on": [
+        "rbos-10347"
       ],
       "status": "pending",
       "timeout_min": 120
