@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10127,
+  "pending": 10149,
   "completed": 30,
   "phases": [
     {
@@ -162685,6 +162685,358 @@
       ],
       "depends_on": [
         "rbos-10160"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10162",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-tsc-deadline-lapic-timer",
+      "title": "TSC-deadline LAPIC timer for per-CPU preemption and sleep deadlines",
+      "goal": "TSC-deadline LAPIC timer for per-CPU preemption and sleep deadlines",
+      "accept": [
+        "ops-core/verify.sh x86-tsc-deadline-lapic-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-10161"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10163",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-fault-stack-growth-accounting",
+      "title": "Guarded user stack-growth faults with VMA accounting",
+      "goal": "Guarded user stack-growth faults with VMA accounting",
+      "accept": [
+        "ops-core/verify.sh mm-page-fault-stack-growth-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-10162"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10164",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-wakeup-latency-preempt-ipi",
+      "title": "Remote wakeup preemption with reschedule IPI",
+      "goal": "Remote wakeup preemption with reschedule IPI",
+      "accept": [
+        "ops-core/verify.sh sched-wakeup-latency-preempt-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-10163"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10165",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ps2-keyboard-irq-scancode",
+      "title": "PS/2 keyboard IRQ driver with scancode translation",
+      "goal": "PS/2 keyboard IRQ driver with scancode translation",
+      "accept": [
+        "ops-core/verify.sh driver-ps2-keyboard-irq-scancode exits 0"
+      ],
+      "depends_on": [
+        "rbos-10164"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10166",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-cmos-rtc-wallclock-read",
+      "title": "CMOS RTC wall-clock and monotonic epoch source",
+      "goal": "CMOS RTC wall-clock and monotonic epoch source",
+      "accept": [
+        "ops-core/verify.sh driver-cmos-rtc-wallclock-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-10165"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10167",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-sata-port-init",
+      "title": "AHCI SATA controller discovery and port initialization",
+      "goal": "AHCI SATA controller discovery and port initialization",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-sata-port-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-10166"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10168",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-readwrite-bitmap-alloc",
+      "title": "Writable Ext2 block and inode allocation with bitmap updates",
+      "goal": "Writable Ext2 block and inode allocation with bitmap updates",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-readwrite-bitmap-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-10167"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10169",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fat32-lfn-cluster-chain",
+      "title": "FAT32 long filename and cluster chain read/write",
+      "goal": "FAT32 long filename and cluster chain read/write",
+      "accept": [
+        "ops-core/verify.sh vfs-fat32-lfn-cluster-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-10168"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10170",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-job-control-shell",
+      "title": "POSIX job-control shell with process groups and job table",
+      "goal": "POSIX job-control shell with process groups and job table",
+      "accept": [
+        "ops-core/verify.sh userland-posix-job-control-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-10169"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10171",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ahci-ext2-write-smoke",
+      "title": "QEMU AHCI plus writable Ext2 end-to-end smoke harness",
+      "goal": "QEMU AHCI plus writable Ext2 end-to-end smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-ahci-ext2-write-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10170"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10172",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-hpet-legacy-replacement-timer",
+      "title": "x86 HPET Legacy Replacement Timer",
+      "goal": "x86 HPET Legacy Replacement Timer",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-legacy-replacement-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-10171"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10173",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-rmap-anon-fork-cow",
+      "title": "Anonymous Reverse Mapping and Fork COW",
+      "goal": "Anonymous Reverse Mapping and Fork COW",
+      "accept": [
+        "ops-core/verify.sh mm-rmap-anon-fork-cow exits 0"
+      ],
+      "depends_on": [
+        "rbos-10172"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10174",
+      "tier": 2,
+      "layer": 3,
+      "component": "irq-ioapic-msi-remap-entry",
+      "title": "IOAPIC MSI Remap Entry Programming",
+      "goal": "IOAPIC MSI Remap Entry Programming",
+      "accept": [
+        "ops-core/verify.sh irq-ioapic-msi-remap-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-10173"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10175",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-io-completion-batch",
+      "title": "NVMe I/O Queue Completion Batch Drain",
+      "goal": "NVMe I/O Queue Completion Batch Drain",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-io-completion-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-10174"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10176",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-htree-dx-lookup",
+      "title": "ext2 Hash-Tree Directory Lookup",
+      "goal": "ext2 Hash-Tree Directory Lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-htree-dx-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-10175"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10177",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-coreutils-cat-write-loop",
+      "title": "Userland cat Partial-Write and EOF Handling",
+      "goal": "Userland cat Partial-Write and EOF Handling",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-cat-write-loop exits 0"
+      ],
+      "depends_on": [
+        "rbos-10176"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10178",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-ext2-htree-lookup-smoke",
+      "title": "QEMU ext2 Hash-Tree Lookup Smoke Test",
+      "goal": "QEMU ext2 Hash-Tree Lookup Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-htree-lookup-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10177"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10179",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-page-fault-error-code-decode",
+      "title": "x86 Page Fault Error Code Decode and Dispatch",
+      "goal": "x86 Page Fault Error Code Decode and Dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-page-fault-error-code-decode exits 0"
+      ],
+      "depends_on": [
+        "rbos-10178"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10180",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-load-balance-migration-steal",
+      "title": "Scheduler Idle CPU Task Migration and Steal",
+      "goal": "Scheduler Idle CPU Task Migration and Steal",
+      "accept": [
+        "ops-core/verify.sh sched-load-balance-migration-steal exits 0"
+      ],
+      "depends_on": [
+        "rbos-10179"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10181",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-syscall-abi-entry",
+      "title": "Wire x86-64 SYSCALL entry and dispatch table",
+      "goal": "Wire x86-64 SYSCALL entry and dispatch table",
+      "accept": [
+        "ops-core/verify.sh kernel-syscall-abi-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-10180"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10182",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-uart-rx-interrupt-ring",
+      "title": "Interrupt-driven UART receive ring for console input",
+      "goal": "Interrupt-driven UART receive ring for console input",
+      "accept": [
+        "ops-core/verify.sh driver-uart-rx-interrupt-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-10181"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10183",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-shell-command-smoke",
+      "title": "Interactive shell command smoke test under QEMU",
+      "goal": "Interactive shell command smoke test under QEMU",
+      "accept": [
+        "ops-core/verify.sh qemu-shell-command-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10182"
       ],
       "status": "pending",
       "timeout_min": 120
