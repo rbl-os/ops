@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10237,
+  "pending": 10259,
   "completed": 30,
   "phases": [
     {
@@ -164445,6 +164445,358 @@
       ],
       "depends_on": [
         "rbos-10270"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10272",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-gdt-tss-kernel-stack-switch",
+      "title": "x86-64 GDT/TSS Kernel Stack Switching",
+      "goal": "x86-64 GDT/TSS Kernel Stack Switching",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-tss-kernel-stack-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-10271"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10273",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-syscall-msr-swapgs-entry",
+      "title": "x86-64 SYSCALL/SYSRET Entry with SWAPGS",
+      "goal": "x86-64 SYSCALL/SYSRET Entry with SWAPGS",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-msr-swapgs-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-10272"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10274",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-preempt-count-schedule-point",
+      "title": "Preempt Count and Deferred Schedule Points",
+      "goal": "Preempt Count and Deferred Schedule Points",
+      "accept": [
+        "ops-core/verify.sh kernel-preempt-count-schedule-point exits 0"
+      ],
+      "depends_on": [
+        "rbos-10273"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10275",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-waitqueue-timeout-wakeup",
+      "title": "Wait Queues with Exclusive Wakeup and Timeout",
+      "goal": "Wait Queues with Exclusive Wakeup and Timeout",
+      "accept": [
+        "ops-core/verify.sh kernel-waitqueue-timeout-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-10274"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10276",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vma-merge-split-tree",
+      "title": "VMA Tree Split and Merge Operations",
+      "goal": "VMA Tree Split and Merge Operations",
+      "accept": [
+        "ops-core/verify.sh mm-vma-merge-split-tree exits 0"
+      ],
+      "depends_on": [
+        "rbos-10275"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10277",
+      "tier": 2,
+      "layer": 4,
+      "component": "drivers-pci-msix-vector-alloc",
+      "title": "PCI MSI-X Table Programming and Vector Allocation",
+      "goal": "PCI MSI-X Table Programming and Vector Allocation",
+      "accept": [
+        "ops-core/verify.sh drivers-pci-msix-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-10276"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10278",
+      "tier": 2,
+      "layer": 4,
+      "component": "drivers-virtio-blk-queue-timeout",
+      "title": "VirtIO Block Request Timeout and Recovery",
+      "goal": "VirtIO Block Request Timeout and Recovery",
+      "accept": [
+        "ops-core/verify.sh drivers-virtio-blk-queue-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-10277"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10279",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inode-truncate-page-invalidate",
+      "title": "VFS Inode Truncate and Page-Cache Invalidation",
+      "goal": "VFS Inode Truncate and Page-Cache Invalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-truncate-page-invalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-10278"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10280",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-signal-frame-return",
+      "title": "POSIX Userland Signal Frame Setup and sigreturn",
+      "goal": "POSIX Userland Signal Frame Setup and sigreturn",
+      "accept": [
+        "ops-core/verify.sh userland-posix-signal-frame-return exits 0"
+      ],
+      "depends_on": [
+        "rbos-10279"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10281",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-ap-boot-smoke",
+      "title": "QEMU SMP Application Processor Boot Smoke",
+      "goal": "QEMU SMP Application Processor Boot Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-ap-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10280"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10282",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-tlb-shootdown-page-reclaim",
+      "title": "Cross-CPU TLB Shootdown & Page-Table Teardown",
+      "goal": "Cross-CPU TLB Shootdown & Page-Table Teardown",
+      "accept": [
+        "ops-core/verify.sh mm-tlb-shootdown-page-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-10281"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10283",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kernel-slab-reclaim",
+      "title": "Reclaimable Kernel Slab & Per-CPU Magazine Allocator",
+      "goal": "Reclaimable Kernel Slab & Per-CPU Magazine Allocator",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-slab-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-10282"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10284",
+      "tier": 2,
+      "layer": 4,
+      "component": "drivers-ahci-sata-port",
+      "title": "AHCI SATA Controller & Port Command Driver",
+      "goal": "AHCI SATA Controller & Port Command Driver",
+      "accept": [
+        "ops-core/verify.sh drivers-ahci-sata-port exits 0"
+      ],
+      "depends_on": [
+        "rbos-10283"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10285",
+      "tier": 2,
+      "layer": 4,
+      "component": "drivers-virtio-blk-flush-fua",
+      "title": "VirtIO-Block Flush, FUA & Request Merging",
+      "goal": "VirtIO-Block Flush, FUA & Request Merging",
+      "accept": [
+        "ops-core/verify.sh drivers-virtio-blk-flush-fua exits 0"
+      ],
+      "depends_on": [
+        "rbos-10284"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10286",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-atomic-rename-dir-fsync",
+      "title": "Atomic VFS Rename, Link/Unlink & Directory Sync",
+      "goal": "Atomic VFS Rename, Link/Unlink & Directory Sync",
+      "accept": [
+        "ops-core/verify.sh vfs-atomic-rename-dir-fsync exits 0"
+      ],
+      "depends_on": [
+        "rbos-10285"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10287",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-epoll-ready-list",
+      "title": "epoll Edge/Level Triggered Wait Queues",
+      "goal": "epoll Edge/Level Triggered Wait Queues",
+      "accept": [
+        "ops-core/verify.sh vfs-epoll-ready-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-10286"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10288",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-ldso-shared-libs",
+      "title": "Userland ELF64 Dynamic Linker & Shared Libraries",
+      "goal": "Userland ELF64 Dynamic Linker & Shared Libraries",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-shared-libs exits 0"
+      ],
+      "depends_on": [
+        "rbos-10287"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10289",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp4-userland-regression-smoke",
+      "title": "QEMU -smp 4 Full Userland Regression Smoke",
+      "goal": "QEMU -smp 4 Full Userland Regression Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-smp4-userland-regression-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10288"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10290",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-vm-map-fixed-replace",
+      "title": "Fixed-address VM mapping with atomic replacement and unmap flush",
+      "goal": "Fixed-address VM mapping with atomic replacement and unmap flush",
+      "accept": [
+        "ops-core/verify.sh kernel-vm-map-fixed-replace exits 0"
+      ],
+      "depends_on": [
+        "rbos-10289"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10291",
+      "tier": 2,
+      "layer": 3,
+      "component": "drivers-virtio-console-rx-ring",
+      "title": "Virtio console receive virtqueue with interrupt-driven input buffering",
+      "goal": "Virtio console receive virtqueue with interrupt-driven input buffering",
+      "accept": [
+        "ops-core/verify.sh drivers-virtio-console-rx-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-10290"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10292",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext2-journal-replay-recovery",
+      "title": "Ext2 journal replay and read-write recovery for unclean unmounts",
+      "goal": "Ext2 journal replay and read-write recovery for unclean unmounts",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-journal-replay-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-10291"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10293",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-console-userland-smoke",
+      "title": "QEMU boot smoke for virtio-console input, tty, and shell execution",
+      "goal": "QEMU boot smoke for virtio-console input, tty, and shell execution",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-console-userland-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10292"
       ],
       "status": "pending",
       "timeout_min": 120
