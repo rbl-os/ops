@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9921,
+  "pending": 9944,
   "completed": 30,
   "phases": [
     {
@@ -159389,6 +159389,374 @@
       ],
       "depends_on": [
         "rbos-9954"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9956",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-process-rlimit-fsize",
+      "title": "Per-process RLIMIT_FSIZE soft and hard limit storage",
+      "goal": "Per-process RLIMIT_FSIZE soft and hard limit storage",
+      "accept": [
+        "ops-core/verify.sh kernel-process-rlimit-fsize exits 0"
+      ],
+      "depends_on": [
+        "rbos-9955"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9957",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-signal-sigxfsz-delivery",
+      "title": "Synchronous SIGXFSZ generation and pending-signal delivery",
+      "goal": "Synchronous SIGXFSZ generation and pending-signal delivery",
+      "accept": [
+        "ops-core/verify.sh kernel-signal-sigxfsz-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-9956"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9958",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-write-rlimit-fsize-enforce",
+      "title": "VFS write-path enforcement of RLIMIT_FSIZE",
+      "goal": "VFS write-path enforcement of RLIMIT_FSIZE",
+      "accept": [
+        "ops-core/verify.sh vfs-write-rlimit-fsize-enforce exits 0"
+      ],
+      "depends_on": [
+        "rbos-9957"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9959",
+      "tier": 1,
+      "layer": 5,
+      "component": "syscall-prlimit64-fsize-dispatch",
+      "title": "getrlimit, setrlimit, and prlimit64 dispatch for RLIMIT_FSIZE",
+      "goal": "getrlimit, setrlimit, and prlimit64 dispatch for RLIMIT_FSIZE",
+      "accept": [
+        "ops-core/verify.sh syscall-prlimit64-fsize-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9958"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9960",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-rlimit-fsize-efbig-smoke",
+      "title": "Userland RLIMIT_FSIZE, SIGXFSZ, and EFBIG smoke test",
+      "goal": "Userland RLIMIT_FSIZE, SIGXFSZ, and EFBIG smoke test",
+      "accept": [
+        "ops-core/verify.sh userland-rlimit-fsize-efbig-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9959"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9961",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-rlimit-fsize-efbig-smoke",
+      "title": "QEMU ext2 RLIMIT_FSIZE enforcement and persistence smoke test",
+      "goal": "QEMU ext2 RLIMIT_FSIZE enforcement and persistence smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-rlimit-fsize-efbig-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9960"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9962",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-ext2-directory-htree-lookup",
+      "title": "ext2 htree directory lookup and hash traversal",
+      "goal": "ext2 htree directory lookup and hash traversal",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-directory-htree-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-9961"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9963",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-ext2-directory-htree-insert-split",
+      "title": "ext2 htree leaf insertion, leaf split, and internal split",
+      "goal": "ext2 htree leaf insertion, leaf split, and internal split",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-directory-htree-insert-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-9962"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9964",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-ext2-htree-large-dir-smoke",
+      "title": "Userland large indexed-directory create, lookup, and unlink smoke test",
+      "goal": "Userland large indexed-directory create, lookup, and unlink smoke test",
+      "accept": [
+        "ops-core/verify.sh userland-ext2-htree-large-dir-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9963"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9965",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-htree-large-dir-smoke",
+      "title": "QEMU ext2 htree large-directory persistence smoke test",
+      "goal": "QEMU ext2 htree large-directory persistence smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-htree-large-dir-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9964"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9966",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-ext2-directory-htree-remove-merge",
+      "title": "ext2 htree removal and block merge",
+      "goal": "ext2 htree removal and block merge",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-directory-htree-remove-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-9965"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9967",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-process-rlimit-nofile",
+      "title": "Kernel per-process RLIMIT_NOFILE accounting",
+      "goal": "Kernel per-process RLIMIT_NOFILE accounting",
+      "accept": [
+        "ops-core/verify.sh kernel-process-rlimit-nofile exits 0"
+      ],
+      "depends_on": [
+        "rbos-9966"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9968",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-signal-sigchld-reaping",
+      "title": "SIGCHLD delivery and child reaping",
+      "goal": "SIGCHLD delivery and child reaping",
+      "accept": [
+        "ops-core/verify.sh kernel-signal-sigchld-reaping exits 0"
+      ],
+      "depends_on": [
+        "rbos-9967"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9969",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-pipe-ring-buffer-blocking",
+      "title": "Blocking VFS pipe ring buffer with wakeups",
+      "goal": "Blocking VFS pipe ring buffer with wakeups",
+      "accept": [
+        "ops-core/verify.sh vfs-pipe-ring-buffer-blocking exits 0"
+      ],
+      "depends_on": [
+        "rbos-9968"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9970",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-tmpfs-inode-link-unlink",
+      "title": "tmpfs inode link, unlink and rename semantics",
+      "goal": "tmpfs inode link, unlink and rename semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-inode-link-unlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-9969"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9971",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-epoll-edge-triggered-wakeup",
+      "title": "epoll edge-triggered readiness and wakeup queues",
+      "goal": "epoll edge-triggered readiness and wakeup queues",
+      "accept": [
+        "ops-core/verify.sh kernel-epoll-edge-triggered-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-9970"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9972",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-coreutils-ls-htree-smoke",
+      "title": "Userland coreutils ls smoke on large ext2 directories",
+      "goal": "Userland coreutils ls smoke on large ext2 directories",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-ls-htree-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9971"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9973",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-htree-remove-smoke",
+      "title": "QEMU ext2 htree removal smoke test",
+      "goal": "QEMU ext2 htree removal smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-htree-remove-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9972"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9974",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-ext2-block-allocation-bitmap",
+      "title": "ext2 block and inode bitmap allocation",
+      "goal": "ext2 block and inode bitmap allocation",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-block-allocation-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9973"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9975",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-inode-mode-chmod-update",
+      "title": "VFS inode mode and ownership update primitives",
+      "goal": "VFS inode mode and ownership update primitives",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-mode-chmod-update exits 0"
+      ],
+      "depends_on": [
+        "rbos-9974"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9976",
+      "tier": 1,
+      "layer": 5,
+      "component": "syscall-chmod-fchmod-fchown-dispatch",
+      "title": "chmod, fchmod, chown, fchown, lchown, and fchmodat syscall dispatch",
+      "goal": "chmod, fchmod, chown, fchown, lchown, and fchmodat syscall dispatch",
+      "accept": [
+        "ops-core/verify.sh syscall-chmod-fchmod-fchown-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9975"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9977",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-chmod-ownership-smoke",
+      "title": "Userland chmod and ownership permission smoke program",
+      "goal": "Userland chmod and ownership permission smoke program",
+      "accept": [
+        "ops-core/verify.sh userland-chmod-ownership-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9976"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9978",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-chmod-persist-smoke",
+      "title": "QEMU ext2 chmod and ownership persistence smoke test",
+      "goal": "QEMU ext2 chmod and ownership persistence smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-chmod-persist-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9977"
       ],
       "status": "pending",
       "timeout_min": 120
