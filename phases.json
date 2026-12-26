@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8572,
+  "pending": 8594,
   "completed": 30,
   "phases": [
     {
@@ -137805,6 +137805,358 @@
       ],
       "depends_on": [
         "rbos-8605"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8607",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-sysret-noncanonical-rcx-fallback",
+      "title": "x86-64 SYSRET Non-Canonical RCX Detection and IRET Fallback",
+      "goal": "x86-64 SYSRET Non-Canonical RCX Detection and IRET Fallback",
+      "accept": [
+        "ops-core/verify.sh x86-sysret-noncanonical-rcx-fallback exits 0"
+      ],
+      "depends_on": [
+        "rbos-8606"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8608",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vmalloc-ioremap-unmap-reclaim",
+      "title": "Kernel vmalloc/ioremap Unmap and Virtual Range Reclamation",
+      "goal": "Kernel vmalloc/ioremap Unmap and Virtual Range Reclamation",
+      "accept": [
+        "ops-core/verify.sh mm-vmalloc-ioremap-unmap-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8607"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8609",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-wakeup-preemption-resched-ipi",
+      "title": "Wakeup Preemption Checks with Cross-CPU Reschedule IPI",
+      "goal": "Wakeup Preemption Checks with Cross-CPU Reschedule IPI",
+      "accept": [
+        "ops-core/verify.sh sched-wakeup-preemption-resched-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-8608"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8610",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-input-keymap-leds",
+      "title": "VirtIO-Input Keyboard Keymap Translation and LED Feedback",
+      "goal": "VirtIO-Input Keyboard Keymap Translation and LED Feedback",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-input-keymap-leds exits 0"
+      ],
+      "depends_on": [
+        "rbos-8609"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8611",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-readahead-window-adaptive",
+      "title": "Adaptive VFS Page-Cache Readahead Window",
+      "goal": "Adaptive VFS Page-Cache Readahead Window",
+      "accept": [
+        "ops-core/verify.sh vfs-readahead-window-adaptive exits 0"
+      ],
+      "depends_on": [
+        "rbos-8610"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8612",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-tar-cpio-archive-cli",
+      "title": "Userland tar and cpio Archive Extraction/Listing CLI",
+      "goal": "Userland tar and cpio Archive Extraction/Listing CLI",
+      "accept": [
+        "ops-core/verify.sh userland-tar-cpio-archive-cli exits 0"
+      ],
+      "depends_on": [
+        "rbos-8611"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8613",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-here-doc-redirection-restore",
+      "title": "Shell Here-Document Expansion and FD Redirection Restoration",
+      "goal": "Shell Here-Document Expansion and FD Redirection Restoration",
+      "accept": [
+        "ops-core/verify.sh userland-here-doc-redirection-restore exits 0"
+      ],
+      "depends_on": [
+        "rbos-8612"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8614",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-input-smoke",
+      "title": "QEMU Smoke Harness for VirtIO-Input Keyboard and LED Events",
+      "goal": "QEMU Smoke Harness for VirtIO-Input Keyboard and LED Events",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-input-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8613"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8615",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-invlpg-global-tlb-range",
+      "title": "Range-Based Global TLB Invalidation with PGE",
+      "goal": "Range-Based Global TLB Invalidation with PGE",
+      "accept": [
+        "ops-core/verify.sh x86-invlpg-global-tlb-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-8614"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8616",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-folio-rmap-batched-tlb-flush",
+      "title": "Batched TLB Flush During Folio Rmap Walks",
+      "goal": "Batched TLB Flush During Folio Rmap Walks",
+      "accept": [
+        "ops-core/verify.sh mm-folio-rmap-batched-tlb-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-8615"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8617",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-shmem-fork-write-protect-cow",
+      "title": "Copy-on-Write for Private Forked Shmem Mappings",
+      "goal": "Copy-on-Write for Private Forked Shmem Mappings",
+      "accept": [
+        "ops-core/verify.sh mm-shmem-fork-write-protect-cow exits 0"
+      ],
+      "depends_on": [
+        "rbos-8616"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8618",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-smt-asymmetric-capacity-packing",
+      "title": "SMT Sibling and Asymmetric Capacity Aware Wakeup Placement",
+      "goal": "SMT Sibling and Asymmetric Capacity Aware Wakeup Placement",
+      "accept": [
+        "ops-core/verify.sh sched-smt-asymmetric-capacity-packing exits 0"
+      ],
+      "depends_on": [
+        "rbos-8617"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8619",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-read-only-guard",
+      "title": "Enforce Virtio-Block Read-Only Feature Negotiation",
+      "goal": "Enforce Virtio-Block Read-Only Feature Negotiation",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-read-only-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-8618"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8620",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-console-port-resize-event",
+      "title": "Virtio Console Port Resize Event to TTY SIGWINCH",
+      "goal": "Virtio Console Port Resize Event to TTY SIGWINCH",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-console-port-resize-event exits 0"
+      ],
+      "depends_on": [
+        "rbos-8619"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8621",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-copy-file-range-overlap-guard",
+      "title": "Overlapping Same-File copy_file_range Guard",
+      "goal": "Overlapping Same-File copy_file_range Guard",
+      "accept": [
+        "ops-core/verify.sh vfs-copy-file-range-overlap-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-8620"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8622",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-statx-birthtime-encode",
+      "title": "Expose Inode Birth Time Through statx",
+      "goal": "Expose Inode Birth Time Through statx",
+      "accept": [
+        "ops-core/verify.sh vfs-statx-birthtime-encode exits 0"
+      ],
+      "depends_on": [
+        "rbos-8621"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8623",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-shell-parameter-expansion",
+      "title": "POSIX Shell Parameter Expansion and Quoting",
+      "goal": "POSIX Shell Parameter Expansion and Quoting",
+      "accept": [
+        "ops-core/verify.sh userland-shell-parameter-expansion exits 0"
+      ],
+      "depends_on": [
+        "rbos-8622"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8624",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-blk-ro-copy-range-smoke",
+      "title": "QEMU Smoke for Read-Only Virtio-Block and Copy-Range Guards",
+      "goal": "QEMU Smoke for Read-Only Virtio-Block and Copy-Range Guards",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-blk-ro-copy-range-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8623"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8625",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-cpuhp-stop-machine",
+      "title": "Kernel CPU Hotplug: Stop-Machine Quiesce and Online/Offline Transitions",
+      "goal": "Kernel CPU Hotplug: Stop-Machine Quiesce and Online/Offline Transitions",
+      "accept": [
+        "ops-core/verify.sh kernel-cpuhp-stop-machine exits 0"
+      ],
+      "depends_on": [
+        "rbos-8624"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8626",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-flush-cache",
+      "title": "VirtIO-Blk Write-Cache Flush and Barrier Ordering",
+      "goal": "VirtIO-Blk Write-Cache Flush and Barrier Ordering",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-flush-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-8625"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8627",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-openat2-noxdev-resolve",
+      "title": "VFS openat2 RESOLVE_NO_XDEV Mount-Boundary Confinement",
+      "goal": "VFS openat2 RESOLVE_NO_XDEV Mount-Boundary Confinement",
+      "accept": [
+        "ops-core/verify.sh vfs-openat2-noxdev-resolve exits 0"
+      ],
+      "depends_on": [
+        "rbos-8626"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8628",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-openat2-noxdev-smoke",
+      "title": "QEMU Smoke: openat2 NO_XDEV, CPU Hotplug and VirtIO-Blk Flush",
+      "goal": "QEMU Smoke: openat2 NO_XDEV, CPU Hotplug and VirtIO-Blk Flush",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-openat2-noxdev-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8627"
       ],
       "status": "pending",
       "timeout_min": 120
