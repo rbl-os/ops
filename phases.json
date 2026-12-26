@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10101,
+  "pending": 10120,
   "completed": 30,
   "phases": [
     {
@@ -162269,6 +162269,310 @@
       ],
       "depends_on": [
         "rbos-10134"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10136",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-msr-syscall-enter-exit",
+      "title": "x86-64 SYSCALL/SYSRET MSR Setup and Entry Stub",
+      "goal": "x86-64 SYSCALL/SYSRET MSR Setup and Entry Stub",
+      "accept": [
+        "ops-core/verify.sh x86-msr-syscall-enter-exit exits 0"
+      ],
+      "depends_on": [
+        "rbos-10135"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10137",
+      "tier": 2,
+      "layer": 2,
+      "component": "acpi-madt-local-apic-enum",
+      "title": "ACPI MADT Parsing and Local APIC Topology Discovery",
+      "goal": "ACPI MADT Parsing and Local APIC Topology Discovery",
+      "accept": [
+        "ops-core/verify.sh acpi-madt-local-apic-enum exits 0"
+      ],
+      "depends_on": [
+        "rbos-10136"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10138",
+      "tier": 2,
+      "layer": 3,
+      "component": "pci-config-ecam-enumeration",
+      "title": "PCIe ECAM Enumeration, BAR Sizing and Capability Walk",
+      "goal": "PCIe ECAM Enumeration, BAR Sizing and Capability Walk",
+      "accept": [
+        "ops-core/verify.sh pci-config-ecam-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-10137"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10139",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-pci-common-queue-init",
+      "title": "Virtio-PCI Modern Common Config and Virtqueue Setup",
+      "goal": "Virtio-PCI Modern Common Config and Virtqueue Setup",
+      "accept": [
+        "ops-core/verify.sh virtio-pci-common-queue-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-10138"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10140",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-blk-read-write-request",
+      "title": "Virtio-Blk Request Submission and Completion Polling",
+      "goal": "Virtio-Blk Request Submission and Completion Polling",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-read-write-request exits 0"
+      ],
+      "depends_on": [
+        "rbos-10139"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10141",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-direct-indirect-block-map",
+      "title": "Ext2 Block Mapping: Direct, Single/Double Indirect and Sparse Holes",
+      "goal": "Ext2 Block Mapping: Direct, Single/Double Indirect and Sparse Holes",
+      "accept": [
+        "ops-core/verify.sh ext2-direct-indirect-block-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-10140"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10142",
+      "tier": 2,
+      "layer": 6,
+      "component": "elf64-userspace-loader-argv",
+      "title": "ELF64 User Program Loader with Stack Auxv and argv/envp",
+      "goal": "ELF64 User Program Loader with Stack Auxv and argv/envp",
+      "accept": [
+        "ops-core/verify.sh elf64-userspace-loader-argv exits 0"
+      ],
+      "depends_on": [
+        "rbos-10141"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10143",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-runner-boot-smoke-test",
+      "title": "QEMU q35 Boot Runner and Serial Log Smoke Harness",
+      "goal": "QEMU q35 Boot Runner and Serial Log Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-runner-boot-smoke-test exits 0"
+      ],
+      "depends_on": [
+        "rbos-10142"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10144",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-smap-user-copy-guard",
+      "title": "x86-64 SMAP/SMEP Guarded User Copy Helpers",
+      "goal": "x86-64 SMAP/SMEP Guarded User Copy Helpers",
+      "accept": [
+        "ops-core/verify.sh x86-smap-user-copy-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-10143"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10145",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vmalloc-guard-page-unmap",
+      "title": "vmalloc Guard-Page Virtual Mapping Allocator",
+      "goal": "vmalloc Guard-Page Virtual Mapping Allocator",
+      "accept": [
+        "ops-core/verify.sh mm-vmalloc-guard-page-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-10144"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10146",
+      "tier": 1,
+      "layer": 2,
+      "component": "irq-msix-masked-entry-retry",
+      "title": "MSI-X Mask-Bit Vector Masking and Pending Retry",
+      "goal": "MSI-X Mask-Bit Vector Masking and Pending Retry",
+      "accept": [
+        "ops-core/verify.sh irq-msix-masked-entry-retry exits 0"
+      ],
+      "depends_on": [
+        "rbos-10145"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10147",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-nohz-idle-tick-stop",
+      "title": "NO_HZ Idle Tick Stop and Timer Reprogramming",
+      "goal": "NO_HZ Idle Tick Stop and Timer Reprogramming",
+      "accept": [
+        "ops-core/verify.sh sched-nohz-idle-tick-stop exits 0"
+      ],
+      "depends_on": [
+        "rbos-10146"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10148",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-tmpfs-hole-punch-splice",
+      "title": "tmpfs Hole Punch and Zero-Copy Pipe Splice",
+      "goal": "tmpfs Hole Punch and Zero-Copy Pipe Splice",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-hole-punch-splice exits 0"
+      ],
+      "depends_on": [
+        "rbos-10147"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10149",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-overlayfs-whiteout-opaque-dir",
+      "title": "OverlayFS Whiteouts, Opaque Directories, and Copy-Up",
+      "goal": "OverlayFS Whiteouts, Opaque Directories, and Copy-Up",
+      "accept": [
+        "ops-core/verify.sh vfs-overlayfs-whiteout-opaque-dir exits 0"
+      ],
+      "depends_on": [
+        "rbos-10148"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10150",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-posix-heredoc-redirection",
+      "title": "POSIX Shell Heredoc and Descriptor Redirection",
+      "goal": "POSIX Shell Heredoc and Descriptor Redirection",
+      "accept": [
+        "ops-core/verify.sh userland-posix-heredoc-redirection exits 0"
+      ],
+      "depends_on": [
+        "rbos-10149"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10151",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-input-hid-smoke",
+      "title": "QEMU VirtIO Input Keyboard Smoke Test",
+      "goal": "QEMU VirtIO Input Keyboard Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-input-hid-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10150"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10152",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-la57-pgd-fold",
+      "title": "x86-64 5-Level Paging PGD Fold and CR4.LA57 Enablement",
+      "goal": "x86-64 5-Level Paging PGD Fold and CR4.LA57 Enablement",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-la57-pgd-fold exits 0"
+      ],
+      "depends_on": [
+        "rbos-10151"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10153",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-mrg-rxbuf-refill",
+      "title": "VirtIO Net Mergeable RX Buffer Refill and Used-Desc Reclaim",
+      "goal": "VirtIO Net Mergeable RX Buffer Refill and Used-Desc Reclaim",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-mrg-rxbuf-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-10152"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10154",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-gdbstub-breakpoint-smoke",
+      "title": "QEMU GDB Stub Breakpoint and Register-Read Smoke Test",
+      "goal": "QEMU GDB Stub Breakpoint and Register-Read Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-gdbstub-breakpoint-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10153"
       ],
       "status": "pending",
       "timeout_min": 120
