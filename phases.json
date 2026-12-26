@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9861,
+  "pending": 9880,
   "completed": 30,
   "phases": [
     {
@@ -158429,6 +158429,310 @@
       ],
       "depends_on": [
         "rbos-9894"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9896",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-smp-call-function-ipi",
+      "title": "SMP Cross-CPU Call-Function IPI Queue and Completion Barrier",
+      "goal": "SMP Cross-CPU Call-Function IPI Queue and Completion Barrier",
+      "accept": [
+        "ops-core/verify.sh kernel-smp-call-function-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-9895"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9897",
+      "tier": 1,
+      "layer": 2,
+      "component": "pci-msi-vector-allocator",
+      "title": "PCI MSI/MSI-X Vector Allocator, Routing Table and Rollback",
+      "goal": "PCI MSI/MSI-X Vector Allocator, Routing Table and Rollback",
+      "accept": [
+        "ops-core/verify.sh pci-msi-vector-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-9896"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9898",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-ahci-port-dma-prdt",
+      "title": "AHCI Port DMA PRDT Scatter-Gather Read/Write Command Issue",
+      "goal": "AHCI Port DMA PRDT Scatter-Gather Read/Write Command Issue",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-port-dma-prdt exits 0"
+      ],
+      "depends_on": [
+        "rbos-9897"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9899",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-discard-zeroes",
+      "title": "VirtIO Block Discard and Write-Zeroes Request Support",
+      "goal": "VirtIO Block Discard and Write-Zeroes Request Support",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-discard-zeroes exits 0"
+      ],
+      "depends_on": [
+        "rbos-9898"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9900",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-udp-ipv4-socket",
+      "title": "IPv4 UDP Socket, Pseudo-Header Checksum and Port Binding",
+      "goal": "IPv4 UDP Socket, Pseudo-Header Checksum and Port Binding",
+      "accept": [
+        "ops-core/verify.sh net-udp-ipv4-socket exits 0"
+      ],
+      "depends_on": [
+        "rbos-9899"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9901",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext2-rename-replace-sync",
+      "title": "Ext2 Atomic Rename Replace, Directory Entry Sync and Rollback",
+      "goal": "Ext2 Atomic Rename Replace, Directory Entry Sync and Rollback",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-rename-replace-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-9900"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9902",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-unlink-inode-reclaim",
+      "title": "Ext2 Unlink Link-Count Decrement and Last-Close Block Reclaim",
+      "goal": "Ext2 Unlink Link-Count Decrement and Last-Close Block Reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-unlink-inode-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9901"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9903",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-fcntl-record-locks",
+      "title": "POSIX fcntl Advisory Byte-Range Record Locks and Blocking Wakeup",
+      "goal": "POSIX fcntl Advisory Byte-Range Record Locks and Blocking Wakeup",
+      "accept": [
+        "ops-core/verify.sh userland-posix-fcntl-record-locks exits 0"
+      ],
+      "depends_on": [
+        "rbos-9902"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9904",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-rename-persist-smoke",
+      "title": "QEMU Ext2 Rename Replace and Reboot Persistence Smoke Test",
+      "goal": "QEMU Ext2 Rename Replace and Reboot Persistence Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-rename-persist-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9903"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9905",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-net-udp-echo-smoke",
+      "title": "QEMU VirtIO-Net IPv4 UDP Echo End-to-End Smoke Test",
+      "goal": "QEMU VirtIO-Net IPv4 UDP Echo End-to-End Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-net-udp-echo-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9904"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9906",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-hpet-periodic-timer",
+      "title": "x86 HPET periodic timer and monotonic clock",
+      "goal": "x86 HPET periodic timer and monotonic clock",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-periodic-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-9905"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9907",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext2-truncate-inode",
+      "title": "ext2 inode truncate and block reclamation",
+      "goal": "ext2 inode truncate and block reclamation",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-truncate-inode exits 0"
+      ],
+      "depends_on": [
+        "rbos-9906"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9908",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext2-symlink-follow",
+      "title": "ext2 symlink resolution and loop detection",
+      "goal": "ext2 symlink resolution and loop detection",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-symlink-follow exits 0"
+      ],
+      "depends_on": [
+        "rbos-9907"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9909",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-poll-timeout",
+      "title": "POSIX poll and select timeout semantics",
+      "goal": "POSIX poll and select timeout semantics",
+      "accept": [
+        "ops-core/verify.sh userland-posix-poll-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-9908"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9910",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-truncate-fsync-smoke",
+      "title": "QEMU ext2 truncate and fsync persistence smoke",
+      "goal": "QEMU ext2 truncate and fsync persistence smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-truncate-fsync-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9909"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9911",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-ext2-mkdir-rmdir",
+      "title": "ext2 directory creation and removal",
+      "goal": "ext2 directory creation and removal",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-mkdir-rmdir exits 0"
+      ],
+      "depends_on": [
+        "rbos-9910"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9912",
+      "tier": 1,
+      "layer": 5,
+      "component": "syscall-mkdir-rmdir-getdents-dispatch",
+      "title": "mkdir, rmdir, and getdents syscall dispatch",
+      "goal": "mkdir, rmdir, and getdents syscall dispatch",
+      "accept": [
+        "ops-core/verify.sh syscall-mkdir-rmdir-getdents-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9911"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9913",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-ls-mkdir-rmdir-smoke",
+      "title": "Userland directory operation smoke program",
+      "goal": "Userland directory operation smoke program",
+      "accept": [
+        "ops-core/verify.sh userland-ls-mkdir-rmdir-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9912"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9914",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-directory-persist-smoke",
+      "title": "QEMU ext2 directory operations persistence smoke",
+      "goal": "QEMU ext2 directory operations persistence smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-directory-persist-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9913"
       ],
       "status": "pending",
       "timeout_min": 120
