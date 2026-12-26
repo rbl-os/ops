@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8633,
+  "pending": 8652,
   "completed": 30,
   "phases": [
     {
@@ -138781,6 +138781,310 @@
       ],
       "depends_on": [
         "rbos-8666"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8668",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-lapic-nmi-watchdog",
+      "title": "x86 LAPIC NMI watchdog and hard-lockup detector",
+      "goal": "x86 LAPIC NMI watchdog and hard-lockup detector",
+      "accept": [
+        "ops-core/verify.sh x86-lapic-nmi-watchdog exits 0"
+      ],
+      "depends_on": [
+        "rbos-8667"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8669",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-ist-nmi-stack-switch",
+      "title": "x86 IST NMI and double-fault stack switching",
+      "goal": "x86 IST NMI and double-fault stack switching",
+      "accept": [
+        "ops-core/verify.sh x86-ist-nmi-stack-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-8668"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8670",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-tss-rsp0-ring-transition",
+      "title": "x86 TSS RSP0 ring-transition stack reload",
+      "goal": "x86 TSS RSP0 ring-transition stack reload",
+      "accept": [
+        "ops-core/verify.sh x86-tss-rsp0-ring-transition exits 0"
+      ],
+      "depends_on": [
+        "rbos-8669"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8671",
+      "tier": 2,
+      "layer": 2,
+      "component": "pci-msix-vector-table-alloc",
+      "title": "PCI MSI-X vector table allocation and affinity routing",
+      "goal": "PCI MSI-X vector table allocation and affinity routing",
+      "accept": [
+        "ops-core/verify.sh pci-msix-vector-table-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-8670"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8672",
+      "tier": 2,
+      "layer": 2,
+      "component": "virtio-net-rx-interrupt-coalesce",
+      "title": "VirtIO-net RX interrupt coalescing and refill",
+      "goal": "VirtIO-net RX interrupt coalescing and refill",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-interrupt-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-8671"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8673",
+      "tier": 2,
+      "layer": 2,
+      "component": "nvme-io-timeout-reset-recovery",
+      "title": "NVMe I/O timeout detection and controller reset recovery",
+      "goal": "NVMe I/O timeout detection and controller reset recovery",
+      "accept": [
+        "ops-core/verify.sh nvme-io-timeout-reset-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-8672"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8674",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-orphan-inode-recovery",
+      "title": "Ext2 orphan inode detection and unlink recovery",
+      "goal": "Ext2 orphan inode detection and unlink recovery",
+      "accept": [
+        "ops-core/verify.sh ext2-orphan-inode-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-8673"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8675",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-writeback-dirty-inode-queue",
+      "title": "VFS dirty inode writeback queue and periodic flusher",
+      "goal": "VFS dirty inode writeback queue and periodic flusher",
+      "accept": [
+        "ops-core/verify.sh vfs-writeback-dirty-inode-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8674"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8676",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-pthread-robust-mutex",
+      "title": "Userland robust pthread mutex owner-death recovery",
+      "goal": "Userland robust pthread mutex owner-death recovery",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-robust-mutex exits 0"
+      ],
+      "depends_on": [
+        "rbos-8675"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8677",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-preempt-latency-harness",
+      "title": "QEMU SMP preemption latency measurement harness",
+      "goal": "QEMU SMP preemption latency measurement harness",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-preempt-latency-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-8676"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8678",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pcid-tlb-shootdown",
+      "title": "Tier 2 Layer 2: PCID-Tagged TLB Generations & Remote Shootdown",
+      "goal": "Tier 2 Layer 2: PCID-Tagged TLB Generations & Remote Shootdown",
+      "accept": [
+        "ops-core/verify.sh x86-pcid-tlb-shootdown exits 0"
+      ],
+      "depends_on": [
+        "rbos-8677"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8679",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-hpet-clock-calibration",
+      "title": "Tier 2 Layer 3: HPET Monotonic Clock & APIC Timer Calibration",
+      "goal": "Tier 2 Layer 3: HPET Monotonic Clock & APIC Timer Calibration",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-clock-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-8678"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8680",
+      "tier": 2,
+      "layer": 4,
+      "component": "nvme-admin-identify-queue",
+      "title": "Tier 2 Layer 4: NVMe Admin Identify & Controller Queue Initialization",
+      "goal": "Tier 2 Layer 4: NVMe Admin Identify & Controller Queue Initialization",
+      "accept": [
+        "ops-core/verify.sh nvme-admin-identify-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8679"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8681",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-net-tx-ring-reclaim",
+      "title": "Tier 2 Layer 4: VirtIO-Net TX Ring Reclaim & Completion Drain",
+      "goal": "Tier 2 Layer 4: VirtIO-Net TX Ring Reclaim & Completion Drain",
+      "accept": [
+        "ops-core/verify.sh virtio-net-tx-ring-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8680"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8682",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-directory-block-split",
+      "title": "Tier 2 Layer 5: Ext2 Directory Block Split & Linear Entry Insertion",
+      "goal": "Tier 2 Layer 5: Ext2 Directory Block Split & Linear Entry Insertion",
+      "accept": [
+        "ops-core/verify.sh ext2-directory-block-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-8681"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8683",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-pthread-futex-waitqueue",
+      "title": "Tier 2 Layer 6: Userland Futex Waitqueue & pthread Mutex Contention",
+      "goal": "Tier 2 Layer 6: Userland Futex Waitqueue & pthread Mutex Contention",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-futex-waitqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8682"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8684",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-tlb-shootdown-harness",
+      "title": "Tier 2 Layer 6: QEMU SMP TLB Shootdown & Memory Ordering Harness",
+      "goal": "Tier 2 Layer 6: QEMU SMP TLB Shootdown & Memory Ordering Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-tlb-shootdown-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-8683"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8685",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-posix-byte-range-locks",
+      "title": "Implement POSIX advisory byte-range file locking",
+      "goal": "Implement POSIX advisory byte-range file locking",
+      "accept": [
+        "ops-core/verify.sh vfs-posix-byte-range-locks exits 0"
+      ],
+      "depends_on": [
+        "rbos-8684"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8686",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-signal-trampoline",
+      "title": "Deliver POSIX signals using a restorer trampoline",
+      "goal": "Deliver POSIX signals using a restorer trampoline",
+      "accept": [
+        "ops-core/verify.sh userland-posix-signal-trampoline exits 0"
+      ],
+      "depends_on": [
+        "rbos-8685"
       ],
       "status": "pending",
       "timeout_min": 120
