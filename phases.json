@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9342,
+  "pending": 9357,
   "completed": 30,
   "phases": [
     {
@@ -150125,6 +150125,246 @@
       ],
       "depends_on": [
         "rbos-9375"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9377",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-apic-ipi-queue",
+      "title": "Per-CPU IPI request queue with ACK tracking",
+      "goal": "Per-CPU IPI request queue with ACK tracking",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ipi-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-9376"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9378",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-paging-kaslr-slide",
+      "title": "Kernel address-space layout randomization slide",
+      "goal": "Kernel address-space layout randomization slide",
+      "accept": [
+        "ops-core/verify.sh x86-paging-kaslr-slide exits 0"
+      ],
+      "depends_on": [
+        "rbos-9377"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9379",
+      "tier": 1,
+      "layer": 2,
+      "component": "ahci-command-list-submission",
+      "title": "AHCI command list and FIS submission engine",
+      "goal": "AHCI command list and FIS submission engine",
+      "accept": [
+        "ops-core/verify.sh ahci-command-list-submission exits 0"
+      ],
+      "depends_on": [
+        "rbos-9378"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9380",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-dentry-cache-eviction",
+      "title": "VFS dentry cache with LRU eviction and pinning",
+      "goal": "VFS dentry cache with LRU eviction and pinning",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-cache-eviction exits 0"
+      ],
+      "depends_on": [
+        "rbos-9379"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9381",
+      "tier": 1,
+      "layer": 4,
+      "component": "ext2-journal-replay-recovery",
+      "title": "Ext2 journal replay and crash recovery",
+      "goal": "Ext2 journal replay and crash recovery",
+      "accept": [
+        "ops-core/verify.sh ext2-journal-replay-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-9380"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9382",
+      "tier": 1,
+      "layer": 5,
+      "component": "elf-loader-auxv-relocation",
+      "title": "ELF userland loader with aux-vector and interpreter handoff",
+      "goal": "ELF userland loader with aux-vector and interpreter handoff",
+      "accept": [
+        "ops-core/verify.sh elf-loader-auxv-relocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9381"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9383",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-selftest-matrix",
+      "title": "QEMU boot self-test matrix and failure triage runner",
+      "goal": "QEMU boot self-test matrix and failure triage runner",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-selftest-matrix exits 0"
+      ],
+      "depends_on": [
+        "rbos-9382"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9384",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-paging-nx-role-split",
+      "title": "Page-table NX and kernel/user protection split",
+      "goal": "Page-table NX and kernel/user protection split",
+      "accept": [
+        "ops-core/verify.sh x86-paging-nx-role-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-9383"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9385",
+      "tier": 2,
+      "layer": 3,
+      "component": "ioapic-route-programming",
+      "title": "IOAPIC redirection table and IRQ routing",
+      "goal": "IOAPIC redirection table and IRQ routing",
+      "accept": [
+        "ops-core/verify.sh ioapic-route-programming exits 0"
+      ],
+      "depends_on": [
+        "rbos-9384"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9386",
+      "tier": 1,
+      "layer": 4,
+      "component": "uart-16550-interrupt-console",
+      "title": "Interrupt-driven 16550 UART console",
+      "goal": "Interrupt-driven 16550 UART console",
+      "accept": [
+        "ops-core/verify.sh uart-16550-interrupt-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-9385"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9387",
+      "tier": 2,
+      "layer": 6,
+      "component": "initramfs-cpio-unpack",
+      "title": "Initramfs CPIO unpack and init handoff",
+      "goal": "Initramfs CPIO unpack and init handoff",
+      "accept": [
+        "ops-core/verify.sh initramfs-cpio-unpack exits 0"
+      ],
+      "depends_on": [
+        "rbos-9386"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9388",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-paging-address-space-clone",
+      "title": "Clone user address spaces with COW page-table duplication",
+      "goal": "Clone user address spaces with COW page-table duplication",
+      "accept": [
+        "ops-core/verify.sh x86-paging-address-space-clone exits 0"
+      ],
+      "depends_on": [
+        "rbos-9387"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9389",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-queue-indirect-descriptors",
+      "title": "VirtIO split-queue indirect descriptor chain submission",
+      "goal": "VirtIO split-queue indirect descriptor chain submission",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-queue-indirect-descriptors exits 0"
+      ],
+      "depends_on": [
+        "rbos-9388"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9390",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-open-file-description-lifecycle",
+      "title": "Reference-counted open file descriptions with shared offsets",
+      "goal": "Reference-counted open file descriptions with shared offsets",
+      "accept": [
+        "ops-core/verify.sh vfs-open-file-description-lifecycle exits 0"
+      ],
+      "depends_on": [
+        "rbos-9389"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9391",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dynamic-linker-relocations",
+      "title": "ELF64 dynamic linker with relocation and lazy PLT binding",
+      "goal": "ELF64 dynamic linker with relocation and lazy PLT binding",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-linker-relocations exits 0"
+      ],
+      "depends_on": [
+        "rbos-9390"
       ],
       "status": "pending",
       "timeout_min": 120
