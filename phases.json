@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9987,
+  "pending": 10004,
   "completed": 30,
   "phases": [
     {
@@ -160445,6 +160445,278 @@
       ],
       "depends_on": [
         "rbos-10020"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10022",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-smp-ap-boot-trampoline",
+      "title": "SMP AP Bootstrap Trampoline and INIT-SIPI Sequencing",
+      "goal": "SMP AP Bootstrap Trampoline and INIT-SIPI Sequencing",
+      "accept": [
+        "ops-core/verify.sh x86-smp-ap-boot-trampoline exits 0"
+      ],
+      "depends_on": [
+        "rbos-10021"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10023",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-slab-percpu-reclaim-pages",
+      "title": "Per-CPU Slab Cache Reclaim and Page Return",
+      "goal": "Per-CPU Slab Cache Reclaim and Page Return",
+      "accept": [
+        "ops-core/verify.sh mm-slab-percpu-reclaim-pages exits 0"
+      ],
+      "depends_on": [
+        "rbos-10022"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10024",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-console-multiport-rx",
+      "title": "Virtio Console Multiport Receive and Control Queues",
+      "goal": "Virtio Console Multiport Receive and Control Queues",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-console-multiport-rx exits 0"
+      ],
+      "depends_on": [
+        "rbos-10023"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10025",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-elf-tls-thread-local-storage",
+      "title": "ELF Thread-Local Storage Initialization and Variant II ABI",
+      "goal": "ELF Thread-Local Storage Initialization and Variant II ABI",
+      "accept": [
+        "ops-core/verify.sh userland-elf-tls-thread-local-storage exits 0"
+      ],
+      "depends_on": [
+        "rbos-10024"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10026",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-hpet-comparator-timer-irq",
+      "title": "HPET Main Counter and Comparator Timer Interrupts",
+      "goal": "HPET Main Counter and Comparator Timer Interrupts",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-comparator-timer-irq exits 0"
+      ],
+      "depends_on": [
+        "rbos-10025"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10027",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-virtio-console-boot-smoke",
+      "title": "QEMU SMP Virtio-Console Interactive Boot Smoke Test",
+      "goal": "QEMU SMP Virtio-Console Interactive Boot Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-virtio-console-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10026"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10028",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-gdt-idt-tss-init",
+      "title": "x86 GDT, IDT, and TSS initialization",
+      "goal": "x86 GDT, IDT, and TSS initialization",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-idt-tss-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-10027"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10029",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-physical-frame-free-list",
+      "title": "Physical frame allocator free-list",
+      "goal": "Physical frame allocator free-list",
+      "accept": [
+        "ops-core/verify.sh mm-physical-frame-free-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-10028"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10030",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kernel-page-table-unmap",
+      "title": "Kernel page-table unmap and TLB shootdown",
+      "goal": "Kernel page-table unmap and TLB shootdown",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-page-table-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-10029"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10031",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-pci-msi-vector-allocation",
+      "title": "PCI MSI vector allocation",
+      "goal": "PCI MSI vector allocation",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msi-vector-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-10030"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10032",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-inode-eviction",
+      "title": "VFS dcache and inode eviction",
+      "goal": "VFS dcache and inode eviction",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-inode-eviction exits 0"
+      ],
+      "depends_on": [
+        "rbos-10031"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10033",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf-dynamic-linker-relocation",
+      "title": "ELF dynamic linker relocation support",
+      "goal": "ELF dynamic linker relocation support",
+      "accept": [
+        "ops-core/verify.sh userland-elf-dynamic-linker-relocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-10032"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10034",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virtio-blk-rootfs-boot-smoke",
+      "title": "QEMU virtio-blk rootfs boot smoke",
+      "goal": "QEMU virtio-blk rootfs boot smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-blk-rootfs-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10033"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10035",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-legacy-pic-mask-eoi",
+      "title": "Legacy 8259 PIC Masking, EOI, and Spurious IRQ Fallback",
+      "goal": "Legacy 8259 PIC Masking, EOI, and Spurious IRQ Fallback",
+      "accept": [
+        "ops-core/verify.sh x86-legacy-pic-mask-eoi exits 0"
+      ],
+      "depends_on": [
+        "rbos-10034"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10036",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-user-stack-vma-auto-grow",
+      "title": "User Stack VMA Demand Growth with Guard Gap and RLIMIT Enforcement",
+      "goal": "User Stack VMA Demand Growth with Guard Gap and RLIMIT Enforcement",
+      "accept": [
+        "ops-core/verify.sh mm-user-stack-vma-auto-grow exits 0"
+      ],
+      "depends_on": [
+        "rbos-10035"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10037",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-rt-mutex-priority-inheritance",
+      "title": "Priority-Inheritance Futex for RT Mutex Ownership and Boosting",
+      "goal": "Priority-Inheritance Futex for RT Mutex Ownership and Boosting",
+      "accept": [
+        "ops-core/verify.sh sched-rt-mutex-priority-inheritance exits 0"
+      ],
+      "depends_on": [
+        "rbos-10036"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10038",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rx-buffer-return",
+      "title": "Virtio-Net RX Buffer Replenishment and Used-Ring Return",
+      "goal": "Virtio-Net RX Buffer Replenishment and Used-Ring Return",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-buffer-return exits 0"
+      ],
+      "depends_on": [
+        "rbos-10037"
       ],
       "status": "pending",
       "timeout_min": 120
