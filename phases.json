@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9726,
+  "pending": 9741,
   "completed": 30,
   "phases": [
     {
@@ -156269,6 +156269,246 @@
       ],
       "depends_on": [
         "rbos-9759"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9761",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-64-pcid-invpcid-context-tag",
+      "title": "PCID and INVPCID Context-Tag TLB Management",
+      "goal": "PCID and INVPCID Context-Tag TLB Management",
+      "accept": [
+        "ops-core/verify.sh x86-64-pcid-invpcid-context-tag exits 0"
+      ],
+      "depends_on": [
+        "rbos-9760"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9762",
+      "tier": 1,
+      "layer": 4,
+      "component": "pci-msi-msix-capability-parse",
+      "title": "PCI MSI/MSI-X Capability Discovery and Masking",
+      "goal": "PCI MSI/MSI-X Capability Discovery and Masking",
+      "accept": [
+        "ops-core/verify.sh pci-msi-msix-capability-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-9761"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9763",
+      "tier": 1,
+      "layer": 4,
+      "component": "virtio-rng-entropy-device-seed",
+      "title": "VirtIO RNG Device Transport and Entropy Injection",
+      "goal": "VirtIO RNG Device Transport and Entropy Injection",
+      "accept": [
+        "ops-core/verify.sh virtio-rng-entropy-device-seed exits 0"
+      ],
+      "depends_on": [
+        "rbos-9762"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9764",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-coreutils-xargs-parallel-exec",
+      "title": "Coreutils xargs Parallel Execution and Argument Batching",
+      "goal": "Coreutils xargs Parallel Execution and Argument Batching",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-xargs-parallel-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-9763"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9765",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-rng-boot-entropy-smoke",
+      "title": "QEMU Boot Entropy Smoke Test via VirtIO RNG",
+      "goal": "QEMU Boot Entropy Smoke Test via VirtIO RNG",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-rng-boot-entropy-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9764"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9766",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-percpu-idle-task-switch",
+      "title": "Add per-CPU idle task switching and accounting",
+      "goal": "Add per-CPU idle task switching and accounting",
+      "accept": [
+        "ops-core/verify.sh kernel-percpu-idle-task-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9765"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9767",
+      "tier": 2,
+      "layer": 3,
+      "component": "pci-msix-table-vector-mask",
+      "title": "Mask and unmask individual MSI-X vectors",
+      "goal": "Mask and unmask individual MSI-X vectors",
+      "accept": [
+        "ops-core/verify.sh pci-msix-table-vector-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-9766"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9768",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-blk-modern-probe-queue-setup",
+      "title": "Probe virtio-blk modern device and configure queues",
+      "goal": "Probe virtio-blk modern device and configure queues",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-modern-probe-queue-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-9767"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9769",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dcache-revalidate-unlink-race",
+      "title": "Serialize dentry revalidation against unlink",
+      "goal": "Serialize dentry revalidation against unlink",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-revalidate-unlink-race exits 0"
+      ],
+      "depends_on": [
+        "rbos-9768"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9770",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext2-journal-replay-checkpoint",
+      "title": "Implement ext2/ext3 journal replay and checkpointing",
+      "goal": "Implement ext2/ext3 journal replay and checkpointing",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-journal-replay-checkpoint exits 0"
+      ],
+      "depends_on": [
+        "rbos-9769"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9771",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-dynamic-linker-rpath-resolution",
+      "title": "Resolve ELF RUNPATH and RPATH in the dynamic loader",
+      "goal": "Resolve ELF RUNPATH and RPATH in the dynamic loader",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-linker-rpath-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-9770"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9772",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-acpi-srat-numa-topology-smoke",
+      "title": "Smoke-test ACPI SRAT NUMA topology parsing",
+      "goal": "Smoke-test ACPI SRAT NUMA topology parsing",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-acpi-srat-numa-topology-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9771"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9773",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-scheduler-load-balance",
+      "title": "SMP scheduler load balancing and task migration",
+      "goal": "SMP scheduler load balancing and task migration",
+      "accept": [
+        "ops-core/verify.sh kernel-scheduler-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-9772"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9774",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-tmpfs-mmap-writeback",
+      "title": "tmpfs mmap shared writeback and msync",
+      "goal": "tmpfs mmap shared writeback and msync",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-mmap-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-9773"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9775",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-userland-syscall-ab-test-smoke",
+      "title": "QEMU userland syscall ABI smoke suite",
+      "goal": "QEMU userland syscall ABI smoke suite",
+      "accept": [
+        "ops-core/verify.sh qemu-userland-syscall-ab-test-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9774"
       ],
       "status": "pending",
       "timeout_min": 120
