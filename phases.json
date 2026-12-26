@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8939,
+  "pending": 8962,
   "completed": 30,
   "phases": [
     {
@@ -143677,6 +143677,374 @@
       ],
       "depends_on": [
         "rbos-8972"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8974",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmx-ept-ve-exception-bitmaps",
+      "title": "x86 VMX EPT #VE Exception Bitmap Delivery",
+      "goal": "x86 VMX EPT #VE Exception Bitmap Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-vmx-ept-ve-exception-bitmaps exits 0"
+      ],
+      "depends_on": [
+        "rbos-8973"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8975",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-folio-batch-pte-unmap",
+      "title": "MM: Batched Folio PTE Unmap and TLB Gather",
+      "goal": "MM: Batched Folio PTE Unmap and TLB Gather",
+      "accept": [
+        "ops-core/verify.sh mm-folio-batch-pte-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-8974"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8976",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-preempt-rt-pi-chain-walk",
+      "title": "PREEMPT_RT Priority-Inheritance Chain Walk and Deadlock Detection",
+      "goal": "PREEMPT_RT Priority-Inheritance Chain Walk and Deadlock Detection",
+      "accept": [
+        "ops-core/verify.sh kernel-preempt-rt-pi-chain-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-8975"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8977",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-blob-resource-map",
+      "title": "Virtio-GPU Blob Resource Create and Map",
+      "goal": "Virtio-GPU Blob Resource Create and Map",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-blob-resource-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-8976"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8978",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-xattr-security-namespace-handler",
+      "title": "VFS security.* Extended Attribute Namespace Dispatch",
+      "goal": "VFS security.* Extended Attribute Namespace Dispatch",
+      "accept": [
+        "ops-core/verify.sh vfs-xattr-security-namespace-handler exits 0"
+      ],
+      "depends_on": [
+        "rbos-8977"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8979",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fanotify-fid-directory-event",
+      "title": "fanotify FID Directory Event Reporting",
+      "goal": "fanotify FID Directory Event Reporting",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-fid-directory-event exits 0"
+      ],
+      "depends_on": [
+        "rbos-8978"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8980",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-rbos-findmnt-filter",
+      "title": "rbos-findmnt Mount Table Filter CLI",
+      "goal": "rbos-findmnt Mount Table Filter CLI",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-findmnt-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-8979"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8981",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-udev-hotplug-rule",
+      "title": "rbos-udev Hotplug Netlink and Rule Engine",
+      "goal": "rbos-udev Hotplug Netlink and Rule Engine",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-udev-hotplug-rule exits 0"
+      ],
+      "depends_on": [
+        "rbos-8980"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8982",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-gpu-blob-map-smoke",
+      "title": "Headless QEMU Virtio-GPU Blob Mapping Smoke Harness",
+      "goal": "Headless QEMU Virtio-GPU Blob Mapping Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-gpu-blob-map-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8981"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8983",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-preempt-rt-pi-harness",
+      "title": "Headless QEMU SMP PREEMPT_RT Priority Inheritance Harness",
+      "goal": "Headless QEMU SMP PREEMPT_RT Priority Inheritance Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-preempt-rt-pi-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-8982"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8984",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-ibt-indirect-branch-tracking",
+      "title": "x86 CET IBT Indirect Branch Tracking Enablement",
+      "goal": "x86 CET IBT Indirect Branch Tracking Enablement",
+      "accept": [
+        "ops-core/verify.sh x86-ibt-indirect-branch-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-8983"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8985",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-table-reclaim-upper-levels",
+      "title": "MM: Reclaim Empty Upper-Level Page Tables",
+      "goal": "MM: Reclaim Empty Upper-Level Page Tables",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-reclaim-upper-levels exits 0"
+      ],
+      "depends_on": [
+        "rbos-8984"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8986",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-numa-affinity-balance",
+      "title": "NUMA-Aware Scheduler Domains and Affinity-Preserving Balancing",
+      "goal": "NUMA-Aware Scheduler Domains and Affinity-Preserving Balancing",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-numa-affinity-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-8985"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8987",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-sgl-descriptor-parse",
+      "title": "NVMe Scatter-Gather List Descriptor Parsing",
+      "goal": "NVMe Scatter-Gather List Descriptor Parsing",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-sgl-descriptor-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-8986"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8988",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-iommu-fault-queue",
+      "title": "VirtIO-IOMMU Fault Queue Handling",
+      "goal": "VirtIO-IOMMU Fault Queue Handling",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-iommu-fault-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-8987"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8989",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-landlock-access-rules",
+      "title": "VFS Landlock-Style Unprivileged Access Rules",
+      "goal": "VFS Landlock-Style Unprivileged Access Rules",
+      "accept": [
+        "ops-core/verify.sh vfs-landlock-access-rules exits 0"
+      ],
+      "depends_on": [
+        "rbos-8988"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8990",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-atomic-write-tmpfile",
+      "title": "VFS O_TMPFILE and Atomic Link Publication",
+      "goal": "VFS O_TMPFILE and Atomic Link Publication",
+      "accept": [
+        "ops-core/verify.sh vfs-atomic-write-tmpfile exits 0"
+      ],
+      "depends_on": [
+        "rbos-8989"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8991",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-numa-policy",
+      "title": "rbos-numa-policy CLI Helper",
+      "goal": "rbos-numa-policy CLI Helper",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-numa-policy exits 0"
+      ],
+      "depends_on": [
+        "rbos-8990"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8992",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-meminfo-json",
+      "title": "rbos-meminfo-json Structured Memory Report",
+      "goal": "rbos-meminfo-json Structured Memory Report",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-meminfo-json exits 0"
+      ],
+      "depends_on": [
+        "rbos-8991"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8993",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-waitqueue-priority-timeout",
+      "title": "Kernel priority wait queues with interruptible timeouts and wake races",
+      "goal": "Kernel priority wait queues with interruptible timeouts and wake races",
+      "accept": [
+        "ops-core/verify.sh kernel-waitqueue-priority-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-8992"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8994",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-socket-fd-bridge",
+      "title": "VFS socket file-descriptor bridge with blocking and poll readiness",
+      "goal": "VFS socket file-descriptor bridge with blocking and poll readiness",
+      "accept": [
+        "ops-core/verify.sh vfs-socket-fd-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-8993"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8995",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-netcat-tcp",
+      "title": "rbos netcat TCP client and listener utility",
+      "goal": "rbos netcat TCP client and listener utility",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-netcat-tcp exits 0"
+      ],
+      "depends_on": [
+        "rbos-8994"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8996",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-userland-tcp-echo-smoke",
+      "title": "Headless QEMU smoke test for userland TCP echo over virtio-net",
+      "goal": "Headless QEMU smoke test for userland TCP echo over virtio-net",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-userland-tcp-echo-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8995"
       ],
       "status": "pending",
       "timeout_min": 120
