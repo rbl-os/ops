@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10333,
+  "pending": 10355,
   "completed": 30,
   "phases": [
     {
@@ -165981,6 +165981,358 @@
       ],
       "depends_on": [
         "rbos-10366"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10368",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-x2apic-ioapic-msix-vector-alloc",
+      "title": "x86 x2APIC, IOAPIC and MSI-X interrupt vector allocator",
+      "goal": "x86 x2APIC, IOAPIC and MSI-X interrupt vector allocator",
+      "accept": [
+        "ops-core/verify.sh x86-x2apic-ioapic-msix-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-10367"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10369",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-soft-dirty-wp-track",
+      "title": "Page-table soft-dirty and write-protect tracking",
+      "goal": "Page-table soft-dirty and write-protect tracking",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-soft-dirty-wp-track exits 0"
+      ],
+      "depends_on": [
+        "rbos-10368"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10370",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-slab-percpu-magazine-cache",
+      "title": "Per-CPU magazine caches for kernel slab allocator",
+      "goal": "Per-CPU magazine caches for kernel slab allocator",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-percpu-magazine-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-10369"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10371",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-smp-periodic-load-balance",
+      "title": "SMP periodic load balancing with affinity-aware migration",
+      "goal": "SMP periodic load balancing with affinity-aware migration",
+      "accept": [
+        "ops-core/verify.sh sched-smp-periodic-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-10370"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10372",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-snd-pcm-capture",
+      "title": "VirtIO-Sound PCM capture virtqueue and period buffering",
+      "goal": "VirtIO-Sound PCM capture virtqueue and period buffering",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-snd-pcm-capture exits 0"
+      ],
+      "depends_on": [
+        "rbos-10371"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10373",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-namespace-flush-write",
+      "title": "NVMe namespace write and flush command path",
+      "goal": "NVMe namespace write and flush command path",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-namespace-flush-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-10372"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10374",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-htree-directory-lookup",
+      "title": "Ext2 HTree indexed directory lookup and readdir compatibility",
+      "goal": "Ext2 HTree indexed directory lookup and readdir compatibility",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-htree-directory-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-10373"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10375",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fanotify-watch-mask",
+      "title": "VFS fanotify mount and inode watch masks",
+      "goal": "VFS fanotify mount and inode watch masks",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-watch-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-10374"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10376",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-spawn-fd-close-actions",
+      "title": "POSIX spawn file actions and closefrom descriptor setup",
+      "goal": "POSIX spawn file actions and closefrom descriptor setup",
+      "accept": [
+        "ops-core/verify.sh userland-posix-spawn-fd-close-actions exits 0"
+      ],
+      "depends_on": [
+        "rbos-10375"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10377",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-ioapic-msi-smoke",
+      "title": "QEMU SMP IOAPIC and MSI-X interrupt smoke harness",
+      "goal": "QEMU SMP IOAPIC and MSI-X interrupt smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-ioapic-msi-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10376"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10378",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-gds-verw-buffer-clear",
+      "title": "x86 GDS Mitigation with VERW Buffer Clearing",
+      "goal": "x86 GDS Mitigation with VERW Buffer Clearing",
+      "accept": [
+        "ops-core/verify.sh x86-arch-gds-verw-buffer-clear exits 0"
+      ],
+      "depends_on": [
+        "rbos-10377"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10379",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-debug-ctrl-freeze-breakpoint",
+      "title": "x86 Debug Control MSR, Freeze Bits, and Breakpoint Context Switch",
+      "goal": "x86 Debug Control MSR, Freeze Bits, and Breakpoint Context Switch",
+      "accept": [
+        "ops-core/verify.sh x86-arch-debug-ctrl-freeze-breakpoint exits 0"
+      ],
+      "depends_on": [
+        "rbos-10378"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10380",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-secretmem-direct-map-removal",
+      "title": "Secret Memory Pages with Direct-Map Removal and Seal Enforcement",
+      "goal": "Secret Memory Pages with Direct-Map Removal and Seal Enforcement",
+      "accept": [
+        "ops-core/verify.sh mm-secretmem-direct-map-removal exits 0"
+      ],
+      "depends_on": [
+        "rbos-10379"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10381",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-vtime-runtime-accounting",
+      "title": "Per-Task Virtual Runtime and Monotonic Scheduler Accounting",
+      "goal": "Per-Task Virtual Runtime and Monotonic Scheduler Accounting",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-vtime-runtime-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-10380"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10382",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ivshmem-msix-doorbell",
+      "title": "IVSHMEM Shared-Memory BAR with MSI-X Doorbell Interrupts",
+      "goal": "IVSHMEM Shared-Memory BAR with MSI-X Doorbell Interrupts",
+      "accept": [
+        "ops-core/verify.sh driver-ivshmem-msix-doorbell exits 0"
+      ],
+      "depends_on": [
+        "rbos-10381"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10383",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-vdpa-sim-net-mgmtdev",
+      "title": "Software VDPA Simulator Net Device with Management Device Interface",
+      "goal": "Software VDPA Simulator Net Device with Management Device Interface",
+      "accept": [
+        "ops-core/verify.sh driver-vdpa-sim-net-mgmtdev exits 0"
+      ],
+      "depends_on": [
+        "rbos-10382"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10384",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-fscontext-detached-superblock",
+      "title": "New Mount API fscontext File Descriptors and Detached Superblocks",
+      "goal": "New Mount API fscontext File Descriptors and Detached Superblocks",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-fscontext-detached-superblock exits 0"
+      ],
+      "depends_on": [
+        "rbos-10383"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10385",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-idmapped-posix-acl-translate",
+      "title": "ID-Mapped Mount POSIX ACL Translation and Enforcement",
+      "goal": "ID-Mapped Mount POSIX ACL Translation and Enforcement",
+      "accept": [
+        "ops-core/verify.sh vfs-idmapped-posix-acl-translate exits 0"
+      ],
+      "depends_on": [
+        "rbos-10384"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10386",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-secretmem-mlock-guard-helper",
+      "title": "Userland Secret-Memory Allocation and Guard-Page Helper",
+      "goal": "Userland Secret-Memory Allocation and Guard-Page Helper",
+      "accept": [
+        "ops-core/verify.sh userland-secretmem-mlock-guard-helper exits 0"
+      ],
+      "depends_on": [
+        "rbos-10385"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10387",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ivshmem-msix-doorbell-smoke",
+      "title": "QEMU IVSHMEM MSI-X Doorbell Round-Trip Smoke Harness",
+      "goal": "QEMU IVSHMEM MSI-X Doorbell Round-Trip Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-ivshmem-msix-doorbell-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10386"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10388",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-ibt-shstk-cet-enable",
+      "title": "x86 CET IBT and shadow-stack enablement",
+      "goal": "x86 CET IBT and shadow-stack enablement",
+      "accept": [
+        "ops-core/verify.sh x86-arch-ibt-shstk-cet-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-10387"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10389",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-cet-ibt-shstk-smoke",
+      "title": "QEMU CET IBT/shadow-stack boot and fault smoke test",
+      "goal": "QEMU CET IBT/shadow-stack boot and fault smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-cet-ibt-shstk-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-10388"
       ],
       "status": "pending",
       "timeout_min": 120
