@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9494,
+  "pending": 9514,
   "completed": 30,
   "phases": [
     {
@@ -152557,6 +152557,326 @@
       ],
       "depends_on": [
         "rbos-9527"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9529",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-tss-ist-privilege-stack",
+      "title": "x86-64 TSS, RSP0, and IST Privilege Stacks",
+      "goal": "x86-64 TSS, RSP0, and IST Privilege Stacks",
+      "accept": [
+        "ops-core/verify.sh x86-tss-ist-privilege-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-9528"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9530",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-syscall-msr-star-entry",
+      "title": "x86-64 SYSCALL/SYSRET MSR Entry Path",
+      "goal": "x86-64 SYSCALL/SYSRET MSR Entry Path",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-msr-star-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-9529"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9531",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-elf64-program-loader",
+      "title": "ELF64 Program Segment Loader with W^X Mapping",
+      "goal": "ELF64 Program Segment Loader with W^X Mapping",
+      "accept": [
+        "ops-core/verify.sh kernel-elf64-program-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-9530"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9532",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vma-anon-map-split",
+      "title": "Anonymous VMA Mapping, Splitting, and Merging",
+      "goal": "Anonymous VMA Mapping, Splitting, and Merging",
+      "accept": [
+        "ops-core/verify.sh mm-vma-anon-map-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-9531"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9533",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-waitqueue-timeout-sleep",
+      "title": "Timed Wait Queues with Deadlock-Safe Wakeup",
+      "goal": "Timed Wait Queues with Deadlock-Safe Wakeup",
+      "accept": [
+        "ops-core/verify.sh kernel-waitqueue-timeout-sleep exits 0"
+      ],
+      "depends_on": [
+        "rbos-9532"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9534",
+      "tier": 1,
+      "layer": 4,
+      "component": "irq-ioapic-redirection-mask",
+      "title": "IOAPIC Redirection Table Programming and Masking",
+      "goal": "IOAPIC Redirection Table Programming and Masking",
+      "accept": [
+        "ops-core/verify.sh irq-ioapic-redirection-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-9533"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9535",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-open-file-description-refcount",
+      "title": "Shared Open File Descriptions with Close-on-Exec",
+      "goal": "Shared Open File Descriptions with Close-on-Exec",
+      "accept": [
+        "ops-core/verify.sh vfs-open-file-description-refcount exits 0"
+      ],
+      "depends_on": [
+        "rbos-9534"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9536",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-ring3-fork-exec-wait",
+      "title": "Ring-3 fork, execve, and wait4 Lifecycle",
+      "goal": "Ring-3 fork, execve, and wait4 Lifecycle",
+      "accept": [
+        "ops-core/verify.sh userland-ring3-fork-exec-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-9535"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9537",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-initrd-shell-automated-boot",
+      "title": "QEMU Initramfs Shell Boot and Scripted Assertions",
+      "goal": "QEMU Initramfs Shell Boot and Scripted Assertions",
+      "accept": [
+        "ops-core/verify.sh qemu-initrd-shell-automated-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-9536"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9538",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-idt-page-fault-handler",
+      "title": "IDT page-fault handler with diagnostic register dump",
+      "goal": "IDT page-fault handler with diagnostic register dump",
+      "accept": [
+        "ops-core/verify.sh x86-idt-page-fault-handler exits 0"
+      ],
+      "depends_on": [
+        "rbos-9537"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9539",
+      "tier": 1,
+      "layer": 1,
+      "component": "pmm-buddy-allocator-free-list",
+      "title": "Physical memory manager with buddy free lists",
+      "goal": "Physical memory manager with buddy free lists",
+      "accept": [
+        "ops-core/verify.sh pmm-buddy-allocator-free-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-9538"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9540",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-apic-timer-eoi-tick",
+      "title": "Local APIC timer tick with EOI handling",
+      "goal": "Local APIC timer tick with EOI handling",
+      "accept": [
+        "ops-core/verify.sh x86-apic-timer-eoi-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-9539"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9541",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dentry-inode-lookup-cache",
+      "title": "VFS dentry and inode lookup cache",
+      "goal": "VFS dentry and inode lookup cache",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-inode-lookup-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-9540"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9542",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-path-walk-mount-points",
+      "title": "VFS path walker with mount-point traversal",
+      "goal": "VFS path walker with mount-point traversal",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk-mount-points exits 0"
+      ],
+      "depends_on": [
+        "rbos-9541"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9543",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-pipe-ring-buffer",
+      "title": "Userland pipe with bounded ring buffer and blocking I/O",
+      "goal": "Userland pipe with bounded ring buffer and blocking I/O",
+      "accept": [
+        "ops-core/verify.sh userland-pipe-ring-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-9542"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9544",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-serial-console-early-boot",
+      "title": "QEMU serial console for early boot diagnostics",
+      "goal": "QEMU serial console for early boot diagnostics",
+      "accept": [
+        "ops-core/verify.sh qemu-serial-console-early-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-9543"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9545",
+      "tier": 1,
+      "layer": 1,
+      "component": "mm-page-cow-refcount-fault",
+      "title": "Copy-on-write page fault handling with reference-counted physical pages",
+      "goal": "Copy-on-write page fault handling with reference-counted physical pages",
+      "accept": [
+        "ops-core/verify.sh mm-page-cow-refcount-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-9544"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9546",
+      "tier": 1,
+      "layer": 2,
+      "component": "virtio-net-rx-ring-drain",
+      "title": "Virtio-net RX virtqueue draining and buffer replenishment",
+      "goal": "Virtio-net RX virtqueue draining and buffer replenishment",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-ring-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-9545"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9547",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-advisory-file-lock-range",
+      "title": "Advisory byte-range file locks with conflict detection",
+      "goal": "Advisory byte-range file locks with conflict detection",
+      "accept": [
+        "ops-core/verify.sh vfs-advisory-file-lock-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-9546"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9548",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virtio-gpu-framebuffer-smoke",
+      "title": "QEMU virtio-gpu framebuffer initialization and smoke presentation",
+      "goal": "QEMU virtio-gpu framebuffer initialization and smoke presentation",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-gpu-framebuffer-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9547"
       ],
       "status": "pending",
       "timeout_min": 120
