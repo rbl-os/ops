@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9433,
+  "pending": 9451,
   "completed": 30,
   "phases": [
     {
@@ -151581,6 +151581,294 @@
       ],
       "depends_on": [
         "rbos-9466"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9468",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-address-space-isolation",
+      "title": "Split user and kernel virtual address spaces",
+      "goal": "Split user and kernel virtual address spaces",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-address-space-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9467"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9469",
+      "tier": 1,
+      "layer": 2,
+      "component": "buddy-physical-page-allocator",
+      "title": "Buddy allocator for physical frames",
+      "goal": "Buddy allocator for physical frames",
+      "accept": [
+        "ops-core/verify.sh buddy-physical-page-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-9468"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9470",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-slab-object-cache",
+      "title": "Slab allocator for kernel objects",
+      "goal": "Slab allocator for kernel objects",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-object-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-9469"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9471",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-smoke-selftest",
+      "title": "QEMU boot and self-test harness",
+      "goal": "QEMU boot and self-test harness",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-smoke-selftest exits 0"
+      ],
+      "depends_on": [
+        "rbos-9470"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9472",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kpti-user-kernel-page-table-split",
+      "title": "Split user and kernel page tables with KPTI trampoline switching",
+      "goal": "Split user and kernel page tables with KPTI trampoline switching",
+      "accept": [
+        "ops-core/verify.sh x86-kpti-user-kernel-page-table-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-9471"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9473",
+      "tier": 2,
+      "layer": 2,
+      "component": "vmm-cow-fork-page-refcount",
+      "title": "Copy-on-write fork with per-frame reference counts",
+      "goal": "Copy-on-write fork with per-frame reference counts",
+      "accept": [
+        "ops-core/verify.sh vmm-cow-fork-page-refcount exits 0"
+      ],
+      "depends_on": [
+        "rbos-9472"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9474",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-smp-runqueue-affinity-migration",
+      "title": "SMP per-CPU runqueues with affinity and task migration",
+      "goal": "SMP per-CPU runqueues with affinity and task migration",
+      "accept": [
+        "ops-core/verify.sh sched-smp-runqueue-affinity-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-9473"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9475",
+      "tier": 2,
+      "layer": 3,
+      "component": "irq-msix-vector-allocation",
+      "title": "Managed MSI-X vector allocation with affinity and EOI",
+      "goal": "Managed MSI-X vector allocation with affinity and EOI",
+      "accept": [
+        "ops-core/verify.sh irq-msix-vector-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9474"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9476",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-msi-x-table-entry-config",
+      "title": "PCI MSI-X capability parsing and table entry programming",
+      "goal": "PCI MSI-X capability parsing and table entry programming",
+      "accept": [
+        "ops-core/verify.sh pci-msi-x-table-entry-config exits 0"
+      ],
+      "depends_on": [
+        "rbos-9475"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9477",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-net-rx-tx-descriptor-ring",
+      "title": "Virtio-net RX/TX descriptor rings with buffer recycling",
+      "goal": "Virtio-net RX/TX descriptor rings with buffer recycling",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-tx-descriptor-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-9476"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9478",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-bind-unmount-propagation",
+      "title": "VFS bind mounts, mountpoint traversal, and busy unmount checks",
+      "goal": "VFS bind mounts, mountpoint traversal, and busy unmount checks",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-bind-unmount-propagation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9477"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9479",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-inode-bitmap-allocation",
+      "title": "Ext2 inode bitmap allocation and group descriptor accounting",
+      "goal": "Ext2 inode bitmap allocation and group descriptor accounting",
+      "accept": [
+        "ops-core/verify.sh ext2-inode-bitmap-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9478"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9480",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-waitpid-zombie-reaping",
+      "title": "Userland waitpid semantics with zombie reaping and reparenting",
+      "goal": "Userland waitpid semantics with zombie reaping and reparenting",
+      "accept": [
+        "ops-core/verify.sh userland-waitpid-zombie-reaping exits 0"
+      ],
+      "depends_on": [
+        "rbos-9479"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9481",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virtio-blk-rootfs-boot",
+      "title": "QEMU virtio-blk rootfs boot and userland init launch",
+      "goal": "QEMU virtio-blk rootfs boot and userland init launch",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-blk-rootfs-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-9480"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9482",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-page-fault-demand-zero",
+      "title": "x86 Page Fault Handler: Demand-Zero User Mapping",
+      "goal": "x86 Page Fault Handler: Demand-Zero User Mapping",
+      "accept": [
+        "ops-core/verify.sh x86-page-fault-demand-zero exits 0"
+      ],
+      "depends_on": [
+        "rbos-9481"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9483",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-apic-eoi-timer",
+      "title": "x86 Local APIC Timer EOI and One-Shot Deadline Programming",
+      "goal": "x86 Local APIC Timer EOI and One-Shot Deadline Programming",
+      "accept": [
+        "ops-core/verify.sh x86-apic-eoi-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-9482"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9484",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-superblock-mount-read",
+      "title": "ext2 Driver: Superblock, Group Descriptor and Root Inode Mount Path",
+      "goal": "ext2 Driver: Superblock, Group Descriptor and Root Inode Mount Path",
+      "accept": [
+        "ops-core/verify.sh ext2-superblock-mount-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-9483"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9485",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-serial-uart-console-boot",
+      "title": "QEMU -serial stdio Console Boot Smoke Test",
+      "goal": "QEMU -serial stdio Console Boot Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-serial-uart-console-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-9484"
       ],
       "status": "pending",
       "timeout_min": 120
