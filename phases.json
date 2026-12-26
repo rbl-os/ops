@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8722,
+  "pending": 8743,
   "completed": 30,
   "phases": [
     {
@@ -140205,6 +140205,342 @@
       ],
       "depends_on": [
         "rbos-8755"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8757",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-fault-anon-cow",
+      "title": "MM: Anonymous Copy-on-Write Fault Resolution",
+      "goal": "MM: Anonymous Copy-on-Write Fault Resolution",
+      "accept": [
+        "ops-core/verify.sh mm-page-fault-anon-cow exits 0"
+      ],
+      "depends_on": [
+        "rbos-8756"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8758",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-futex-waitv-timeout",
+      "title": "Kernel: futex_waitv Multi-Wait with Absolute Timeout",
+      "goal": "Kernel: futex_waitv Multi-Wait with Absolute Timeout",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-waitv-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-8757"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8759",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-nvme-admin-async-create-io-cq",
+      "title": "NVMe: Async Admin Create I/O Completion Queue",
+      "goal": "NVMe: Async Admin Create I/O Completion Queue",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-async-create-io-cq exits 0"
+      ],
+      "depends_on": [
+        "rbos-8758"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8760",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-openat2-resolve-no-symlinks",
+      "title": "VFS: openat2 RESOLVE_NO_SYMLINKS Enforcement",
+      "goal": "VFS: openat2 RESOLVE_NO_SYMLINKS Enforcement",
+      "accept": [
+        "ops-core/verify.sh vfs-openat2-resolve-no-symlinks exits 0"
+      ],
+      "depends_on": [
+        "rbos-8759"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8761",
+      "tier": 1,
+      "layer": 5,
+      "component": "ext2-file-handle-open-by-handle",
+      "title": "ext2: Open-by-Handle with Generation Validation",
+      "goal": "ext2: Open-by-Handle with Generation Validation",
+      "accept": [
+        "ops-core/verify.sh ext2-file-handle-open-by-handle exits 0"
+      ],
+      "depends_on": [
+        "rbos-8760"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8762",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-pthread-cond-clock-wait",
+      "title": "Userland: pthread_cond_clockwait Clock Selection",
+      "goal": "Userland: pthread_cond_clockwait Clock Selection",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-cond-clock-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-8761"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8763",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-openat2-no-symlink-smoke",
+      "title": "QEMU: openat2 RESOLVE_NO_SYMLINKS Smoke Test",
+      "goal": "QEMU: openat2 RESOLVE_NO_SYMLINKS Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-openat2-no-symlink-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8762"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8764",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-fsgsbase-user-enable",
+      "title": "x86: Enable FSGSBASE Instructions for User Threads",
+      "goal": "x86: Enable FSGSBASE Instructions for User Threads",
+      "accept": [
+        "ops-core/verify.sh x86-arch-fsgsbase-user-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-8763"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8765",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-sched-cgroup-cpu-weight",
+      "title": "Kernel: Scheduler CPU Weight Shares",
+      "goal": "Kernel: Scheduler CPU Weight Shares",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-cgroup-cpu-weight exits 0"
+      ],
+      "depends_on": [
+        "rbos-8764"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8766",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-lam-supervisor-address-mask",
+      "title": "x86 LAM supervisor pointer masking",
+      "goal": "x86 LAM supervisor pointer masking",
+      "accept": [
+        "ops-core/verify.sh x86-lam-supervisor-address-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-8765"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8767",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-entry-stack-threading-sysret",
+      "title": "x86 SYSRET/sysret entry stack switch",
+      "goal": "x86 SYSRET/sysret entry stack switch",
+      "accept": [
+        "ops-core/verify.sh x86-entry-stack-threading-sysret exits 0"
+      ],
+      "depends_on": [
+        "rbos-8766"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8768",
+      "tier": 2,
+      "layer": 3,
+      "component": "mm-vma-anon-thp-fault-around",
+      "title": "mm VMA anonymous THP fault-around",
+      "goal": "mm VMA anonymous THP fault-around",
+      "accept": [
+        "ops-core/verify.sh mm-vma-anon-thp-fault-around exits 0"
+      ],
+      "depends_on": [
+        "rbos-8767"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8769",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-deadline-migration",
+      "title": "kernel sched deadline task migration",
+      "goal": "kernel sched deadline task migration",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-deadline-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-8768"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8770",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-admin-async-create-sq",
+      "title": "driver NVMe admin async create I/O SQ",
+      "goal": "driver NVMe admin async create I/O SQ",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-async-create-sq exits 0"
+      ],
+      "depends_on": [
+        "rbos-8769"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8771",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-dir-index-htree-lookup",
+      "title": "ext2 directory htree index lookup",
+      "goal": "ext2 directory htree index lookup",
+      "accept": [
+        "ops-core/verify.sh ext2-dir-index-htree-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-8770"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8772",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-pthread-rwlock-pi-futex",
+      "title": "userland pthread rwlock PI futex",
+      "goal": "userland pthread rwlock PI futex",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-rwlock-pi-futex exits 0"
+      ],
+      "depends_on": [
+        "rbos-8771"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8773",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-net-mrg-rxbuf-smoke",
+      "title": "QEMU rbos virtio-net mergeable RX smoke",
+      "goal": "QEMU rbos virtio-net mergeable RX smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-net-mrg-rxbuf-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8772"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8774",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vma-file-fault-serialization",
+      "title": "Serialize concurrent file-backed VMA faults",
+      "goal": "Serialize concurrent file-backed VMA faults",
+      "accept": [
+        "ops-core/verify.sh mm-vma-file-fault-serialization exits 0"
+      ],
+      "depends_on": [
+        "rbos-8773"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8775",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-net-tx-used-reclaim",
+      "title": "Reclaim virtio-net TX descriptors from used ring",
+      "goal": "Reclaim virtio-net TX descriptors from used ring",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-tx-used-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-8774"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8776",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dcache-rcu-mount-walk",
+      "title": "RCU-safe mount traversal during path lookup",
+      "goal": "RCU-safe mount traversal during path lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-rcu-mount-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-8775"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8777",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-pthread-robust-mutex-recover",
+      "title": "Recover robust pthread mutexes after owner exit",
+      "goal": "Recover robust pthread mutexes after owner exit",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-robust-mutex-recover exits 0"
+      ],
+      "depends_on": [
+        "rbos-8776"
       ],
       "status": "pending",
       "timeout_min": 120
