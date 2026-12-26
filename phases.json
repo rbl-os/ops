@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9880,
+  "pending": 9897,
   "completed": 30,
   "phases": [
     {
@@ -158733,6 +158733,278 @@
       ],
       "depends_on": [
         "rbos-9913"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9915",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vma-interval-tree-split-merge",
+      "title": "VMA Interval Tree Insertion, Split, Merge, and Overlap Validation",
+      "goal": "VMA Interval Tree Insertion, Split, Merge, and Overlap Validation",
+      "accept": [
+        "ops-core/verify.sh mm-vma-interval-tree-split-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-9914"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9916",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-e1000-rx-checksum-offload-ring",
+      "title": "E1000 Receive Ring Checksum Offload and Descriptor Refill",
+      "goal": "E1000 Receive Ring Checksum Offload and Descriptor Refill",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-rx-checksum-offload-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-9915"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9917",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-inode-mode-ownership-enforcement",
+      "title": "VFS Inode Mode, Ownership, and Special Permission Enforcement",
+      "goal": "VFS Inode Mode, Ownership, and Special Permission Enforcement",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-mode-ownership-enforcement exits 0"
+      ],
+      "depends_on": [
+        "rbos-9916"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9918",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-tcp-rto-retransmission",
+      "title": "TCP Retransmission Queue, RTO Estimation, and Backoff",
+      "goal": "TCP Retransmission Queue, RTO Estimation, and Backoff",
+      "accept": [
+        "ops-core/verify.sh net-tcp-rto-retransmission exits 0"
+      ],
+      "depends_on": [
+        "rbos-9917"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9919",
+      "tier": 2,
+      "layer": 5,
+      "component": "syscall-socket-connect-recv-send-dispatch",
+      "title": "Socket Syscall Dispatch for connect, bind, listen, accept, send, and recv",
+      "goal": "Socket Syscall Dispatch for connect, bind, listen, accept, send, and recv",
+      "accept": [
+        "ops-core/verify.sh syscall-socket-connect-recv-send-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9918"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9920",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-posix-file-perms-smoke",
+      "title": "Userland File Permission and Metadata Smoke Program",
+      "goal": "Userland File Permission and Metadata Smoke Program",
+      "accept": [
+        "ops-core/verify.sh userland-posix-file-perms-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9919"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9921",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-e1000-tcp-loss-recovery-smoke",
+      "title": "QEMU E1000 TCP Loss and Retransmission Recovery Smoke Test",
+      "goal": "QEMU E1000 TCP Loss and Retransmission Recovery Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-e1000-tcp-loss-recovery-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9920"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9922",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-preemptive-timer-quantum",
+      "title": "Preemptive timer-driven round-robin scheduling",
+      "goal": "Preemptive timer-driven round-robin scheduling",
+      "accept": [
+        "ops-core/verify.sh sched-preemptive-timer-quantum exits 0"
+      ],
+      "depends_on": [
+        "rbos-9921"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9923",
+      "tier": 1,
+      "layer": 4,
+      "component": "pci-config-space-bus-enumeration",
+      "title": "Enumerate PCI buses and assign BAR resources",
+      "goal": "Enumerate PCI buses and assign BAR resources",
+      "accept": [
+        "ops-core/verify.sh pci-config-space-bus-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-9922"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9924",
+      "tier": 1,
+      "layer": 4,
+      "component": "usb-standard-config-descriptor-parser",
+      "title": "Parse USB configuration and interface descriptors",
+      "goal": "Parse USB configuration and interface descriptors",
+      "accept": [
+        "ops-core/verify.sh usb-standard-config-descriptor-parser exits 0"
+      ],
+      "depends_on": [
+        "rbos-9923"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9925",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dentry-cache-path-walk",
+      "title": "Dentry cache and component-wise path resolution",
+      "goal": "Dentry cache and component-wise path resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-cache-path-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-9924"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9926",
+      "tier": 1,
+      "layer": 5,
+      "component": "ext2-read-only-inode-block-map",
+      "title": "Read-only ext2 inode and block mapping",
+      "goal": "Read-only ext2 inode and block mapping",
+      "accept": [
+        "ops-core/verify.sh ext2-read-only-inode-block-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-9925"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9927",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-blk-ext2-user-smoke",
+      "title": "QEMU smoke for virtio-blk ext2 userland boot",
+      "goal": "QEMU smoke for virtio-blk ext2 userland boot",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-blk-ext2-user-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9926"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9928",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-rwlock-writer-preference",
+      "title": "Fair Reader-Writer Lock with Writer Preference and Bounded Handoff",
+      "goal": "Fair Reader-Writer Lock with Writer Preference and Bounded Handoff",
+      "accept": [
+        "ops-core/verify.sh kernel-rwlock-writer-preference exits 0"
+      ],
+      "depends_on": [
+        "rbos-9927"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9929",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext2-hardlink-link-count",
+      "title": "Ext2 Hard-Link Creation, Link-Count Bounds, and Open-Inode Retention",
+      "goal": "Ext2 Hard-Link Creation, Link-Count Bounds, and Open-Inode Retention",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-hardlink-link-count exits 0"
+      ],
+      "depends_on": [
+        "rbos-9928"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9930",
+      "tier": 2,
+      "layer": 5,
+      "component": "syscall-link-unlink-readlink-dispatch",
+      "title": "link, unlink, and readlink Syscall Dispatch with Safe User-Pointer Handling",
+      "goal": "link, unlink, and readlink Syscall Dispatch with Safe User-Pointer Handling",
+      "accept": [
+        "ops-core/verify.sh syscall-link-unlink-readlink-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9929"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9931",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-hardlink-unlink-persist-smoke",
+      "title": "QEMU Ext2 Hard-Link, Symlink, and Unlink Persistence Smoke Test",
+      "goal": "QEMU Ext2 Hard-Link, Symlink, and Unlink Persistence Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-hardlink-unlink-persist-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9930"
       ],
       "status": "pending",
       "timeout_min": 120
