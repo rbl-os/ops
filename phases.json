@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 10217,
+  "pending": 10237,
   "completed": 30,
   "phases": [
     {
@@ -164125,6 +164125,326 @@
       ],
       "depends_on": [
         "rbos-10250"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10252",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-64-debug-register-breakpoints",
+      "title": "Per-thread hardware debug registers and breakpoint/watchpoint delivery",
+      "goal": "Per-thread hardware debug registers and breakpoint/watchpoint delivery",
+      "accept": [
+        "ops-core/verify.sh x86-64-debug-register-breakpoints exits 0"
+      ],
+      "depends_on": [
+        "rbos-10251"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10253",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-soft-dirty-pte-tracking",
+      "title": "Soft-dirty PTE tracking, clear_refs, and pagemap export",
+      "goal": "Soft-dirty PTE tracking, clear_refs, and pagemap export",
+      "accept": [
+        "ops-core/verify.sh mm-soft-dirty-pte-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-10252"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10254",
+      "tier": 2,
+      "layer": 3,
+      "component": "seccomp-bpf-syscall-filter",
+      "title": "Seccomp classic BPF syscall filtering with inherited filter stacks",
+      "goal": "Seccomp classic BPF syscall filtering with inherited filter stacks",
+      "accept": [
+        "ops-core/verify.sh seccomp-bpf-syscall-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-10253"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10255",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-delay-accounting",
+      "title": "Per-task scheduler delay and runtime accounting",
+      "goal": "Per-task scheduler delay and runtime accounting",
+      "accept": [
+        "ops-core/verify.sh sched-delay-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-10254"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10256",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-health-telemetry",
+      "title": "NVMe SMART health log polling and sysfs telemetry",
+      "goal": "NVMe SMART health log polling and sysfs telemetry",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-health-telemetry exits 0"
+      ],
+      "depends_on": [
+        "rbos-10255"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10257",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-mem-dynamic-block-online",
+      "title": "VirtIO-MEM pluggable memory block online/offline driver",
+      "goal": "VirtIO-MEM pluggable memory block online/offline driver",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-mem-dynamic-block-online exits 0"
+      ],
+      "depends_on": [
+        "rbos-10256"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10258",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-memfd-seal-enforcement",
+      "title": "memfd_create and file-seal enforcement on tmpfs-backed inodes",
+      "goal": "memfd_create and file-seal enforcement on tmpfs-backed inodes",
+      "accept": [
+        "ops-core/verify.sh vfs-memfd-seal-enforcement exits 0"
+      ],
+      "depends_on": [
+        "rbos-10257"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10259",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-file-handle-export-ext2",
+      "title": "Exportable file handles for name_to_handle_at/open_by_handle_at",
+      "goal": "Exportable file handles for name_to_handle_at/open_by_handle_at",
+      "accept": [
+        "ops-core/verify.sh vfs-file-handle-export-ext2 exits 0"
+      ],
+      "depends_on": [
+        "rbos-10258"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10260",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-strace-ptrace",
+      "title": "ptrace syscall tracing and userland strace-lite utility",
+      "goal": "ptrace syscall tracing and userland strace-lite utility",
+      "accept": [
+        "ops-core/verify.sh userland-strace-ptrace exits 0"
+      ],
+      "depends_on": [
+        "rbos-10259"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10261",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-next-subsystem-smoke-suite",
+      "title": "Deterministic QEMU smoke suite for next-layer kernel and VFS features",
+      "goal": "Deterministic QEMU smoke suite for next-layer kernel and VFS features",
+      "accept": [
+        "ops-core/verify.sh qemu-next-subsystem-smoke-suite exits 0"
+      ],
+      "depends_on": [
+        "rbos-10260"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10262",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-64-fsgsbase-kernel-swap",
+      "title": "Enable FSGSBASE user base swapping with CR4 gating",
+      "goal": "Enable FSGSBASE user base swapping with CR4 gating",
+      "accept": [
+        "ops-core/verify.sh x86-64-fsgsbase-kernel-swap exits 0"
+      ],
+      "depends_on": [
+        "rbos-10261"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10263",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-anon-folio-migration-compaction",
+      "title": "Anonymous folio migration and compaction pipeline",
+      "goal": "Anonymous folio migration and compaction pipeline",
+      "accept": [
+        "ops-core/verify.sh mm-anon-folio-migration-compaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-10262"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10264",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-rt-bandwidth-throttling",
+      "title": "RT and deadline bandwidth throttling per CPU",
+      "goal": "RT and deadline bandwidth throttling per CPU",
+      "accept": [
+        "ops-core/verify.sh sched-rt-bandwidth-throttling exits 0"
+      ],
+      "depends_on": [
+        "rbos-10263"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10265",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-ncq-port-commands",
+      "title": "AHCI NCQ command issue and completion",
+      "goal": "AHCI NCQ command issue and completion",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-ncq-port-commands exits 0"
+      ],
+      "depends_on": [
+        "rbos-10264"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10266",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-framebuffer",
+      "title": "Virtio GPU 2D framebuffer and cursor support",
+      "goal": "Virtio GPU 2D framebuffer and cursor support",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-framebuffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-10265"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10267",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-fw-cfg-kernel-args",
+      "title": "QEMU fw_cfg boot parameter and SMBIOS export",
+      "goal": "QEMU fw_cfg boot parameter and SMBIOS export",
+      "accept": [
+        "ops-core/verify.sh qemu-fw-cfg-kernel-args exits 0"
+      ],
+      "depends_on": [
+        "rbos-10266"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10268",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-syscall-table-dispatch",
+      "title": "Syscall Table Dispatch, ABI Register Validation, and User Return Path",
+      "goal": "Syscall Table Dispatch, ABI Register Validation, and User Return Path",
+      "accept": [
+        "ops-core/verify.sh kernel-syscall-table-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-10267"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10269",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-copy-from-user-validation",
+      "title": "Fault-Safe copy_from_user and copy_to_user with Page Pinning",
+      "goal": "Fault-Safe copy_from_user and copy_to_user with Page Pinning",
+      "accept": [
+        "ops-core/verify.sh mm-copy-from-user-validation exits 0"
+      ],
+      "depends_on": [
+        "rbos-10268"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10270",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fd-install-dup-close",
+      "title": "File Descriptor Installation, dup/dup2/dup3, and Close Semantics",
+      "goal": "File Descriptor Installation, dup/dup2/dup3, and Close Semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-fd-install-dup-close exits 0"
+      ],
+      "depends_on": [
+        "rbos-10269"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-10271",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-fork-waitpid",
+      "title": "POSIX fork, exit, and waitpid Process Lifecycle",
+      "goal": "POSIX fork, exit, and waitpid Process Lifecycle",
+      "accept": [
+        "ops-core/verify.sh userland-posix-fork-waitpid exits 0"
+      ],
+      "depends_on": [
+        "rbos-10270"
       ],
       "status": "pending",
       "timeout_min": 120
