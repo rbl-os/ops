@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8817,
+  "pending": 8836,
   "completed": 30,
   "phases": [
     {
@@ -141725,6 +141725,310 @@
       ],
       "depends_on": [
         "rbos-8850"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8852",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kpti-pcid-isolation",
+      "title": "Split user/kernel page tables with PCID-aware CR3 switching and SMEP/SMAP enforcement",
+      "goal": "Split user/kernel page tables with PCID-aware CR3 switching and SMEP/SMAP enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-kpti-pcid-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-8851"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8853",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-ist-double-fault-stacks",
+      "title": "Per-CPU IST stacks and safe handling for double fault, NMI, and machine check",
+      "goal": "Per-CPU IST stacks and safe handling for double fault, NMI, and machine check",
+      "accept": [
+        "ops-core/verify.sh x86-ist-double-fault-stacks exits 0"
+      ],
+      "depends_on": [
+        "rbos-8852"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8854",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-hugepage-fault-coalescing",
+      "title": "2 MiB huge-page allocation, fault coalescing, and split-on-protect",
+      "goal": "2 MiB huge-page allocation, fault coalescing, and split-on-protect",
+      "accept": [
+        "ops-core/verify.sh mm-hugepage-fault-coalescing exits 0"
+      ],
+      "depends_on": [
+        "rbos-8853"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8855",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-cpu-affinity-balancer",
+      "title": "Per-task CPU affinity masks with load-balanced migration",
+      "goal": "Per-task CPU affinity masks with load-balanced migration",
+      "accept": [
+        "ops-core/verify.sh sched-cpu-affinity-balancer exits 0"
+      ],
+      "depends_on": [
+        "rbos-8854"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8856",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-net-multiqueue-rss",
+      "title": "VirtIO-Net multi-queue receive/transmit with queue steering and checksum offload",
+      "goal": "VirtIO-Net multi-queue receive/transmit with queue steering and checksum offload",
+      "accept": [
+        "ops-core/verify.sh virtio-net-multiqueue-rss exits 0"
+      ],
+      "depends_on": [
+        "rbos-8855"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8857",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-gpu-scanout-fence",
+      "title": "VirtIO-GPU scanout page-flip with fences and damage rectangles",
+      "goal": "VirtIO-GPU scanout page-flip with fences and damage rectangles",
+      "accept": [
+        "ops-core/verify.sh virtio-gpu-scanout-fence exits 0"
+      ],
+      "depends_on": [
+        "rbos-8856"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8858",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-readwrite-journal",
+      "title": "Ext2 read/write filesystem with ordered metadata journaling and crash recovery",
+      "goal": "Ext2 read/write filesystem with ordered metadata journaling and crash recovery",
+      "accept": [
+        "ops-core/verify.sh ext2-readwrite-journal exits 0"
+      ],
+      "depends_on": [
+        "rbos-8857"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8859",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-file-locks-flock",
+      "title": "Advisory POSIX fcntl and BSD flock locks with blocking and deadlock detection",
+      "goal": "Advisory POSIX fcntl and BSD flock locks with blocking and deadlock detection",
+      "accept": [
+        "ops-core/verify.sh vfs-file-locks-flock exits 0"
+      ],
+      "depends_on": [
+        "rbos-8858"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8860",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-job-control-session",
+      "title": "POSIX sessions, process groups, controlling TTY, and shell job control",
+      "goal": "POSIX sessions, process groups, controlling TTY, and shell job control",
+      "accept": [
+        "ops-core/verify.sh userland-job-control-session exits 0"
+      ],
+      "depends_on": [
+        "rbos-8859"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8861",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-record-replay-harness",
+      "title": "Deterministic QEMU record/replay and snapshot regression harness",
+      "goal": "Deterministic QEMU record/replay and snapshot regression harness",
+      "accept": [
+        "ops-core/verify.sh qemu-record-replay-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-8860"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8862",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-umip-cr-guard",
+      "title": "x86 UMIP CR0/CR4/CR3 Protection and Emulation",
+      "goal": "x86 UMIP CR0/CR4/CR3 Protection and Emulation",
+      "accept": [
+        "ops-core/verify.sh x86-arch-umip-cr-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-8861"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8863",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-membarrier-expedited-sync",
+      "title": "membarrier(2) Expedited Cross-CPU Core Serialization",
+      "goal": "membarrier(2) Expedited Cross-CPU Core Serialization",
+      "accept": [
+        "ops-core/verify.sh mm-membarrier-expedited-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-8862"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8864",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-cgroup-memory-limit",
+      "title": "Memory Cgroup Accounting, Hierarchical Limits, and OOM Selection",
+      "goal": "Memory Cgroup Accounting, Hierarchical Limits, and OOM Selection",
+      "accept": [
+        "ops-core/verify.sh kernel-cgroup-memory-limit exits 0"
+      ],
+      "depends_on": [
+        "rbos-8863"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8865",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-virgl-context",
+      "title": "VirtIO-GPU VirGL 3D Context and Command Submission",
+      "goal": "VirtIO-GPU VirGL 3D Context and Command Submission",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-virgl-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-8864"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8866",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-direct-io-o-direct",
+      "title": "VFS O_DIRECT Bypass with Alignment and Coherency Enforcement",
+      "goal": "VFS O_DIRECT Bypass with Alignment and Coherency Enforcement",
+      "accept": [
+        "ops-core/verify.sh vfs-direct-io-o-direct exits 0"
+      ],
+      "depends_on": [
+        "rbos-8865"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8867",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-spawn-vfork",
+      "title": "vfork(2) and posix_spawn(3) Userland Process Creation",
+      "goal": "vfork(2) and posix_spawn(3) Userland Process Creation",
+      "accept": [
+        "ops-core/verify.sh userland-posix-spawn-vfork exits 0"
+      ],
+      "depends_on": [
+        "rbos-8866"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8868",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virgl-scanout-smoke",
+      "title": "QEMU VirGL Scanout and 3D Context Smoke Harness",
+      "goal": "QEMU VirGL Scanout and 3D Context Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virgl-scanout-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-8867"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8869",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-aer-fault-injection-harness",
+      "title": "QEMU PCIe AER Fault-Injection and Recovery Harness",
+      "goal": "QEMU PCIe AER Fault-Injection and Recovery Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-aer-fault-injection-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-8868"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-8870",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-cgroup-oom-stress-harness",
+      "title": "QEMU Cgroup Memory Pressure and OOM Smoke Harness",
+      "goal": "QEMU Cgroup Memory Pressure and OOM Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-cgroup-oom-stress-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-8869"
       ],
       "status": "pending",
       "timeout_min": 120
