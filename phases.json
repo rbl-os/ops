@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9076,
+  "pending": 9099,
   "completed": 30,
   "phases": [
     {
@@ -145869,6 +145869,374 @@
       ],
       "depends_on": [
         "rbos-9109"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9111",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-syscall-entry-gs-stack-guard",
+      "title": "x86-64: SYSCALL Entry GS Swap and Kernel Stack Bounds Guard",
+      "goal": "x86-64: SYSCALL Entry GS Swap and Kernel Stack Bounds Guard",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-syscall-entry-gs-stack-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-9110"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9112",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-zone-watermark-kcompactd-reclaim",
+      "title": "MM: Zone Watermark Boost, kcompactd Wakeup and Reclaim Priority Ordering",
+      "goal": "MM: Zone Watermark Boost, kcompactd Wakeup and Reclaim Priority Ordering",
+      "accept": [
+        "ops-core/verify.sh mm-zone-watermark-kcompactd-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9111"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9113",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-softirq-budget-napi-throttle",
+      "title": "Kernel: Softirq Execution Budget and NAPI Deferred Throttling",
+      "goal": "Kernel: Softirq Execution Budget and NAPI Deferred Throttling",
+      "accept": [
+        "ops-core/verify.sh kernel-softirq-budget-napi-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-9112"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9114",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-vsock-credit-flow-control",
+      "title": "VirtIO-VSock: Credit-Based Flow Control and Stream Shutdown",
+      "goal": "VirtIO-VSock: Credit-Based Flow Control and Stream Shutdown",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-vsock-credit-flow-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-9113"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9115",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-shrinker-mount-pin-protect",
+      "title": "VFS: Dentry Shrinker with Mount Pin and Rename-Race Protection",
+      "goal": "VFS: Dentry Shrinker with Mount Pin and Rename-Race Protection",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-shrinker-mount-pin-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-9114"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9116",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-symlink-fast-slow-link-conversion",
+      "title": "Ext2: Fast Symlink Storage and Slow-to-Fast Link Conversion on Truncate",
+      "goal": "Ext2: Fast Symlink Storage and Slow-to-Fast Link Conversion on Truncate",
+      "accept": [
+        "ops-core/verify.sh ext2-symlink-fast-slow-link-conversion exits 0"
+      ],
+      "depends_on": [
+        "rbos-9115"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9117",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-ldconfig-cache-rebuild",
+      "title": "Userland: ldconfig Cache Rebuild and Library Search Resolution",
+      "goal": "Userland: ldconfig Cache Rebuild and Library Search Resolution",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-ldconfig-cache-rebuild exits 0"
+      ],
+      "depends_on": [
+        "rbos-9116"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9118",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-balloon-hinting-harness",
+      "title": "QEMU: VirtIO-Balloon Free-Page Hinting and Deflate Smoke Harness",
+      "goal": "QEMU: VirtIO-Balloon Free-Page Hinting and Deflate Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-balloon-hinting-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9117"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9119",
+      "tier": 1,
+      "layer": 5,
+      "component": "sim-vfs-dcache-invalidation-model",
+      "title": "Tier 1 OS Simulator: Dentry Cache Invalidation and Rename Model",
+      "goal": "Tier 1 OS Simulator: Dentry Cache Invalidation and Rename Model",
+      "accept": [
+        "ops-core/verify.sh sim-vfs-dcache-invalidation-model exits 0"
+      ],
+      "depends_on": [
+        "rbos-9118"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9120",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-ioapic-msi-vector-remap",
+      "title": "IOAPIC/MSI Routing: Per-CPU Vector Affinity and Mask/Unmask",
+      "goal": "IOAPIC/MSI Routing: Per-CPU Vector Affinity and Mask/Unmask",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-ioapic-msi-vector-remap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9119"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9121",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-preempt-rcu-grace-period",
+      "title": "Preemptible RCU: Grace Periods and Callback Offload",
+      "goal": "Preemptible RCU: Grace Periods and Callback Offload",
+      "accept": [
+        "ops-core/verify.sh kernel-preempt-rcu-grace-period exits 0"
+      ],
+      "depends_on": [
+        "rbos-9120"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9122",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-zone-compaction-migrate-types",
+      "title": "Zone Compaction: Migratetype Isolation and Page Migration",
+      "goal": "Zone Compaction: Migratetype Isolation and Page Migration",
+      "accept": [
+        "ops-core/verify.sh mm-zone-compaction-migrate-types exits 0"
+      ],
+      "depends_on": [
+        "rbos-9121"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9123",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-numa-task-affinity-balance",
+      "title": "NUMA Scheduler: Task Affinity and Periodic Load Balancing",
+      "goal": "NUMA Scheduler: Task Affinity and Periodic Load Balancing",
+      "accept": [
+        "ops-core/verify.sh sched-numa-task-affinity-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-9122"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9124",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rx-irq-coalesce",
+      "title": "Virtio-Net RX Coalescing: Adaptive Interrupt Moderation",
+      "goal": "Virtio-Net RX Coalescing: Adaptive Interrupt Moderation",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-irq-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-9123"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9125",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-openat2-empty-path-resolution",
+      "title": "Openat2 Empty-Path Resolution and AT_EMPTY_PATH Semantics",
+      "goal": "Openat2 Empty-Path Resolution and AT_EMPTY_PATH Semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-openat2-empty-path-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-9124"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9126",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext4-delalloc-reservation-commit",
+      "title": "Ext4 Delayed Allocation: Reservation Windows and Commit",
+      "goal": "Ext4 Delayed Allocation: Reservation Windows and Commit",
+      "accept": [
+        "ops-core/verify.sh ext4-delalloc-reservation-commit exits 0"
+      ],
+      "depends_on": [
+        "rbos-9125"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9127",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dlinker-symbol-version-script",
+      "title": "Dynamic Linker: GNU Symbol Versioning and Version Scripts",
+      "goal": "Dynamic Linker: GNU Symbol Versioning and Version Scripts",
+      "accept": [
+        "ops-core/verify.sh userland-dlinker-symbol-version-script exits 0"
+      ],
+      "depends_on": [
+        "rbos-9126"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9128",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-proc-self-exe-reopen",
+      "title": "Procfs Self Executable Reopen and Replaced-Image Identity",
+      "goal": "Procfs Self Executable Reopen and Replaced-Image Identity",
+      "accept": [
+        "ops-core/verify.sh userland-proc-self-exe-reopen exits 0"
+      ],
+      "depends_on": [
+        "rbos-9127"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9129",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-block-multiqueue-stress-harness",
+      "title": "QEMU Block Multiqueue Stress and Crash-Recovery Harness",
+      "goal": "QEMU Block Multiqueue Stress and Crash-Recovery Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-block-multiqueue-stress-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9128"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9130",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-key-locker-iwkey-load",
+      "title": "x86-64: Intel Key Locker LOADIWKEY Setup and AES Key-Handle Encode",
+      "goal": "x86-64: Intel Key Locker LOADIWKEY Setup and AES Key-Handle Encode",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-key-locker-iwkey-load exits 0"
+      ],
+      "depends_on": [
+        "rbos-9129"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9131",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-ethtool-coalesce-set",
+      "title": "VirtIO-Net: Per-Queue IRQ Coalescing via Ethtool and Netlink",
+      "goal": "VirtIO-Net: Per-Queue IRQ Coalescing via Ethtool and Netlink",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-ethtool-coalesce-set exits 0"
+      ],
+      "depends_on": [
+        "rbos-9130"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9132",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-move-shared-subtree",
+      "title": "VFS: Mount Move Across Shared Peer Groups with Propagation",
+      "goal": "VFS: Mount Move Across Shared Peer Groups with Propagation",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-move-shared-subtree exits 0"
+      ],
+      "depends_on": [
+        "rbos-9131"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9133",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-mount-move-propagation-harness",
+      "title": "QEMU: Mount-Move Propagation Harness with Shared and Private Peer Verification",
+      "goal": "QEMU: Mount-Move Propagation Harness with Shared and Private Peer Verification",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-mount-move-propagation-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9132"
       ],
       "status": "pending",
       "timeout_min": 120
