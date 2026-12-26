@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9416,
+  "pending": 9433,
   "completed": 30,
   "phases": [
     {
@@ -151309,6 +151309,278 @@
       ],
       "depends_on": [
         "rbos-9449"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9451",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-hpet-deadline-timer",
+      "title": "Program HPET comparator for per-CPU deadlines",
+      "goal": "Program HPET comparator for per-CPU deadlines",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-deadline-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-9450"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9452",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-dcache-lru",
+      "title": "VFS dentry cache LRU eviction",
+      "goal": "VFS dentry cache LRU eviction",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-9451"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9453",
+      "tier": 1,
+      "layer": 3,
+      "component": "ext2-double-indirect-blocks",
+      "title": "Ext2 double-indirect block mapping",
+      "goal": "Ext2 double-indirect block mapping",
+      "accept": [
+        "ops-core/verify.sh ext2-double-indirect-blocks exits 0"
+      ],
+      "depends_on": [
+        "rbos-9452"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9454",
+      "tier": 2,
+      "layer": 5,
+      "component": "elf-auxv-stack-init",
+      "title": "ELF auxiliary vector and initial stack setup",
+      "goal": "ELF auxiliary vector and initial stack setup",
+      "accept": [
+        "ops-core/verify.sh elf-auxv-stack-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-9453"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9455",
+      "tier": 2,
+      "layer": 4,
+      "component": "ahci-ncq-command-issue",
+      "title": "AHCI NCQ command issue and completion",
+      "goal": "AHCI NCQ command issue and completion",
+      "accept": [
+        "ops-core/verify.sh ahci-ncq-command-issue exits 0"
+      ],
+      "depends_on": [
+        "rbos-9454"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9456",
+      "tier": 2,
+      "layer": 3,
+      "component": "tmpfs-hardlink-support",
+      "title": "Tmpfs hard links and link counting",
+      "goal": "Tmpfs hard links and link counting",
+      "accept": [
+        "ops-core/verify.sh tmpfs-hardlink-support exits 0"
+      ],
+      "depends_on": [
+        "rbos-9455"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9457",
+      "tier": 2,
+      "layer": 1,
+      "component": "qemu-fw-cfg-dma-read",
+      "title": "QEMU fw_cfg DMA interface reader",
+      "goal": "QEMU fw_cfg DMA interface reader",
+      "accept": [
+        "ops-core/verify.sh qemu-fw-cfg-dma-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-9456"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9458",
+      "tier": 1,
+      "layer": 1,
+      "component": "acpi-madt-ioapic-override-enumeration",
+      "title": "Parse MADT IOAPIC and interrupt-source override entries",
+      "goal": "Parse MADT IOAPIC and interrupt-source override entries",
+      "accept": [
+        "ops-core/verify.sh acpi-madt-ioapic-override-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-9457"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9459",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-idt-vector-allocation",
+      "title": "Add dynamic IDT vector allocator with reserved-vector tracking",
+      "goal": "Add dynamic IDT vector allocator with reserved-vector tracking",
+      "accept": [
+        "ops-core/verify.sh x86-idt-vector-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9458"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9460",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-blk-request-completion-ring",
+      "title": "Complete virtio-blk requests through used-ring polling and IRQ paths",
+      "goal": "Complete virtio-blk requests through used-ring polling and IRQ paths",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-request-completion-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-9459"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9461",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-net-tx-queue-reclaim",
+      "title": "Reclaim virtio-net transmit descriptors after device completion",
+      "goal": "Reclaim virtio-net transmit descriptors after device completion",
+      "accept": [
+        "ops-core/verify.sh virtio-net-tx-queue-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9460"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9462",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-inode-block-allocation",
+      "title": "Allocate and free ext2 file data blocks with bitmap consistency",
+      "goal": "Allocate and free ext2 file data blocks with bitmap consistency",
+      "accept": [
+        "ops-core/verify.sh ext2-inode-block-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9461"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9463",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-elf-load-segment-permissions",
+      "title": "Enforce ELF program-header segment permissions during userland load",
+      "goal": "Enforce ELF program-header segment permissions during userland load",
+      "accept": [
+        "ops-core/verify.sh userland-elf-load-segment-permissions exits 0"
+      ],
+      "depends_on": [
+        "rbos-9462"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9464",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-stack-guard-pages",
+      "title": "Per-CPU Kernel Stacks with Guard Pages and IST Overflow Isolation",
+      "goal": "Per-CPU Kernel Stacks with Guard Pages and IST Overflow Isolation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-stack-guard-pages exits 0"
+      ],
+      "depends_on": [
+        "rbos-9463"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9465",
+      "tier": 2,
+      "layer": 2,
+      "component": "vmm-page-table-reclaim",
+      "title": "Recursive Page-Table Teardown and Frame Reclamation on Unmap",
+      "goal": "Recursive Page-Table Teardown and Frame Reclamation on Unmap",
+      "accept": [
+        "ops-core/verify.sh vmm-page-table-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9464"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9466",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-runnable-load-balance",
+      "title": "SMP Runnable Load Balancing with Periodic Migration and Idle Pull",
+      "goal": "SMP Runnable Load Balancing with Periodic Migration and Idle Pull",
+      "accept": [
+        "ops-core/verify.sh sched-runnable-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-9465"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9467",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-directory-entry-create-unlink",
+      "title": "Ext2 Writable Directory Entry Creation, Deletion, and Link Counts",
+      "goal": "Ext2 Writable Directory Entry Creation, Deletion, and Link Counts",
+      "accept": [
+        "ops-core/verify.sh ext2-directory-entry-create-unlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-9466"
       ],
       "status": "pending",
       "timeout_min": 120
