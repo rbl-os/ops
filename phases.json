@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9311,
+  "pending": 9325,
   "completed": 30,
   "phases": [
     {
@@ -149629,6 +149629,230 @@
       ],
       "depends_on": [
         "rbos-9344"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9346",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-page-fault-handler",
+      "title": "x86-64 Page-Fault Handler with Demand Paging and W^X Enforcement",
+      "goal": "x86-64 Page-Fault Handler with Demand Paging and W^X Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-page-fault-handler exits 0"
+      ],
+      "depends_on": [
+        "rbos-9345"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9347",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-elf-loader",
+      "title": "ELF64 User Program Loader and VFS-Backed Execution Path",
+      "goal": "ELF64 User Program Loader and VFS-Backed Execution Path",
+      "accept": [
+        "ops-core/verify.sh vfs-elf-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-9346"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9348",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-pipe-fifo",
+      "title": "Kernel Pipe and FIFO with Blocking, Slicing, and EPIPE Semantics",
+      "goal": "Kernel Pipe and FIFO with Blocking, Slicing, and EPIPE Semantics",
+      "accept": [
+        "ops-core/verify.sh kernel-pipe-fifo exits 0"
+      ],
+      "depends_on": [
+        "rbos-9347"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9349",
+      "tier": 2,
+      "layer": 3,
+      "component": "syscall-abi-dispatch",
+      "title": "Stable User-Kernel Syscall ABI and Table-Driven Dispatch",
+      "goal": "Stable User-Kernel Syscall ABI and Table-Driven Dispatch",
+      "accept": [
+        "ops-core/verify.sh syscall-abi-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9348"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9350",
+      "tier": 1,
+      "layer": 5,
+      "component": "ext2-readonly-vfs",
+      "title": "Ext2 Read-Only Filesystem Driver for VFS Mounts",
+      "goal": "Ext2 Read-Only Filesystem Driver for VFS Mounts",
+      "accept": [
+        "ops-core/verify.sh ext2-readonly-vfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-9349"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9351",
+      "tier": 2,
+      "layer": 1,
+      "component": "qemu-fw-cfg-platform",
+      "title": "QEMU fw_cfg Platform Discovery and Boot Parameter Table",
+      "goal": "QEMU fw_cfg Platform Discovery and Boot Parameter Table",
+      "accept": [
+        "ops-core/verify.sh qemu-fw-cfg-platform exits 0"
+      ],
+      "depends_on": [
+        "rbos-9350"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9352",
+      "tier": 2,
+      "layer": 3,
+      "component": "smp-ap-bringup",
+      "title": "x86-64 SMP Application Processor Bring-Up and Per-CPU State",
+      "goal": "x86-64 SMP Application Processor Bring-Up and Per-CPU State",
+      "accept": [
+        "ops-core/verify.sh smp-ap-bringup exits 0"
+      ],
+      "depends_on": [
+        "rbos-9351"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9353",
+      "tier": 1,
+      "layer": 2,
+      "component": "pci-config-space-ecam",
+      "title": "PCI ECAM config-space enumeration",
+      "goal": "PCI ECAM config-space enumeration",
+      "accept": [
+        "ops-core/verify.sh pci-config-space-ecam exits 0"
+      ],
+      "depends_on": [
+        "rbos-9352"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9354",
+      "tier": 2,
+      "layer": 4,
+      "component": "kernel-process-scheduler",
+      "title": "Preemptive process scheduler",
+      "goal": "Preemptive process scheduler",
+      "accept": [
+        "ops-core/verify.sh kernel-process-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-9353"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9355",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-mount-table",
+      "title": "VFS mount table and path resolution",
+      "goal": "VFS mount table and path resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-9354"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9356",
+      "tier": 2,
+      "layer": 4,
+      "component": "tmpfs-ramfs-filesystem",
+      "title": "In-memory tmpfs filesystem",
+      "goal": "In-memory tmpfs filesystem",
+      "accept": [
+        "ops-core/verify.sh tmpfs-ramfs-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-9355"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9357",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-tss-ist-fault-stack",
+      "title": "TSS Ring Transition Stack and IST Fault Stack Setup",
+      "goal": "TSS Ring Transition Stack and IST Fault Stack Setup",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-tss-ist-fault-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-9356"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9358",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vma-tlb-shootdown",
+      "title": "VMA Range Teardown and Cross-CPU TLB Shootdown",
+      "goal": "VMA Range Teardown and Cross-CPU TLB Shootdown",
+      "accept": [
+        "ops-core/verify.sh mm-vma-tlb-shootdown exits 0"
+      ],
+      "depends_on": [
+        "rbos-9357"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9359",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-pci-modern-msix",
+      "title": "VirtIO-PCI Modern Capability BAR and MSI-X Queue Interrupts",
+      "goal": "VirtIO-PCI Modern Capability BAR and MSI-X Queue Interrupts",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-pci-modern-msix exits 0"
+      ],
+      "depends_on": [
+        "rbos-9358"
       ],
       "status": "pending",
       "timeout_min": 120
