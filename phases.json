@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9690,
+  "pending": 9710,
   "completed": 30,
   "phases": [
     {
@@ -155693,6 +155693,326 @@
       ],
       "depends_on": [
         "rbos-9723"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9725",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-job-control-sigstop-continue-state",
+      "title": "Kernel job-control stop, continue, and wait state machine",
+      "goal": "Kernel job-control stop, continue, and wait state machine",
+      "accept": [
+        "ops-core/verify.sh kernel-job-control-sigstop-continue-state exits 0"
+      ],
+      "depends_on": [
+        "rbos-9724"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9726",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-pipe-splice-tee-buffer-refcount",
+      "title": "Pipe splice/tee buffer reference counting and atomic rollback",
+      "goal": "Pipe splice/tee buffer reference counting and atomic rollback",
+      "accept": [
+        "ops-core/verify.sh vfs-pipe-splice-tee-buffer-refcount exits 0"
+      ],
+      "depends_on": [
+        "rbos-9725"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9727",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-tmpfs-seek-hole-data-fallocate-zero",
+      "title": "tmpfs SEEK_DATA/SEEK_HOLE and fallocate mode semantics",
+      "goal": "tmpfs SEEK_DATA/SEEK_HOLE and fallocate mode semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-seek-hole-data-fallocate-zero exits 0"
+      ],
+      "depends_on": [
+        "rbos-9726"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9728",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-procfs-pid-job-control-status-read",
+      "title": "procfs per-PID job-control and signal status exposure",
+      "goal": "procfs per-PID job-control and signal status exposure",
+      "accept": [
+        "ops-core/verify.sh vfs-procfs-pid-job-control-status-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-9727"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9729",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-coreutils-timeout-sigterm-race",
+      "title": "timeout process-group signaling and exit-status race handling",
+      "goal": "timeout process-group signaling and exit-status race handling",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-timeout-sigterm-race exits 0"
+      ],
+      "depends_on": [
+        "rbos-9728"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9730",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-init-session-orphan-sighup-reap",
+      "title": "Init session orphan reaping and SIGHUP/SIGCONT delivery",
+      "goal": "Init session orphan reaping and SIGHUP/SIGCONT delivery",
+      "accept": [
+        "ops-core/verify.sh userland-init-session-orphan-sighup-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9729"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9731",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-pty-interactive-job-control-smoke",
+      "title": "QEMU serial PTY interactive job-control smoke test",
+      "goal": "QEMU serial PTY interactive job-control smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-pty-interactive-job-control-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9730"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9732",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-64-msr-safe-access-filter",
+      "title": "x86-64 Safe MSR Access Filter and #GP Fault Recovery",
+      "goal": "x86-64 Safe MSR Access Filter and #GP Fault Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-64-msr-safe-access-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-9731"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9733",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-thp-khugepaged-collapse-backoff",
+      "title": "Khugepaged Collapse Backoff and Per-mm Scan Budget",
+      "goal": "Khugepaged Collapse Backoff and Per-mm Scan Budget",
+      "accept": [
+        "ops-core/verify.sh mm-thp-khugepaged-collapse-backoff exits 0"
+      ],
+      "depends_on": [
+        "rbos-9732"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9734",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-eevdf-vruntime-wrap-guard",
+      "title": "EEVDF vruntime Wrap and Deadline Underflow Guard",
+      "goal": "EEVDF vruntime Wrap and Deadline Underflow Guard",
+      "accept": [
+        "ops-core/verify.sh sched-eevdf-vruntime-wrap-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-9733"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9735",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-console-vdagent-port",
+      "title": "VirtIO Console VDAgent Port Naming and TTY Control Messages",
+      "goal": "VirtIO Console VDAgent Port Naming and TTY Control Messages",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-console-vdagent-port exits 0"
+      ],
+      "depends_on": [
+        "rbos-9734"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9736",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-parallel-rename-barrier",
+      "title": "VFS Parallel Rename Barrier Against RCU Lookup",
+      "goal": "VFS Parallel Rename Barrier Against RCU Lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-parallel-rename-barrier exits 0"
+      ],
+      "depends_on": [
+        "rbos-9735"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9737",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-shell-pipefail-pipeline-status",
+      "title": "POSIX Shell pipefail and PIPESTATUS Pipeline Reporting",
+      "goal": "POSIX Shell pipefail and PIPESTATUS Pipeline Reporting",
+      "accept": [
+        "ops-core/verify.sh userland-shell-pipefail-pipeline-status exits 0"
+      ],
+      "depends_on": [
+        "rbos-9736"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9738",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-shell-errexit-nounset-xtrace",
+      "title": "Shell errexit, nounset, and xtrace Option Semantics",
+      "goal": "Shell errexit, nounset, and xtrace Option Semantics",
+      "accept": [
+        "ops-core/verify.sh userland-shell-errexit-nounset-xtrace exits 0"
+      ],
+      "depends_on": [
+        "rbos-9737"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9739",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-coreutils-env-command-exec",
+      "title": "Coreutils env Environment Overlay and Command Execution",
+      "goal": "Coreutils env Environment Overlay and Command Execution",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-env-command-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-9738"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9740",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-msr-filter-smoke",
+      "title": "QEMU x86-64 MSR Filter Fault-Recovery Boot Smoke Harness",
+      "goal": "QEMU x86-64 MSR Filter Fault-Recovery Boot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-msr-filter-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9739"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9741",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-console-vdagent-resize-smoke",
+      "title": "QEMU VirtIO Console VDAgent Port and Resize Smoke Harness",
+      "goal": "QEMU VirtIO Console VDAgent Port and Resize Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-console-vdagent-resize-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9740"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9742",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-64-iommu-dma-remap",
+      "title": "x86-64 IOMMU DMA Remapping Tables and Device Isolation",
+      "goal": "x86-64 IOMMU DMA Remapping Tables and Device Isolation",
+      "accept": [
+        "ops-core/verify.sh x86-64-iommu-dma-remap exits 0"
+      ],
+      "depends_on": [
+        "rbos-9741"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9743",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext4-journal-replay-orphan-cleanup",
+      "title": "ext4 Journal Replay, Checkpoint Recovery, and Orphan Cleanup",
+      "goal": "ext4 Journal Replay, Checkpoint Recovery, and Orphan Cleanup",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-journal-replay-orphan-cleanup exits 0"
+      ],
+      "depends_on": [
+        "rbos-9742"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9744",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-virtio-blk-iommu-smoke",
+      "title": "QEMU x86-64 Virtio-blk IOMMU Boot and Filesystem Smoke",
+      "goal": "QEMU x86-64 Virtio-blk IOMMU Boot and Filesystem Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-virtio-blk-iommu-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-9743"
       ],
       "status": "pending",
       "timeout_min": 120
