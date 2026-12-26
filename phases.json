@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8997,
+  "pending": 9018,
   "completed": 30,
   "phases": [
     {
@@ -144605,6 +144605,342 @@
       ],
       "depends_on": [
         "rbos-9030"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9032",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-fault-cow-write-protect",
+      "title": "MM: Copy-on-Write Page Fault Handling & Write-Protect Accounting",
+      "goal": "MM: Copy-on-Write Page Fault Handling & Write-Protect Accounting",
+      "accept": [
+        "ops-core/verify.sh mm-page-fault-cow-write-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-9031"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9033",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-xsave-fpu-lazy-switch",
+      "title": "x86-64: XSAVE/XRSTOR FPU State & Lazy Context Ownership",
+      "goal": "x86-64: XSAVE/XRSTOR FPU State & Lazy Context Ownership",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-xsave-fpu-lazy-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-9032"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9034",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-virtio-net-mrg-rx-buffers",
+      "title": "Virtio-Net: Mergeable RX Buffer Chaining & Refill Management",
+      "goal": "Virtio-Net: Mergeable RX Buffer Chaining & Refill Management",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-mrg-rx-buffers exits 0"
+      ],
+      "depends_on": [
+        "rbos-9033"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9035",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-iommu-dma-remap-policy",
+      "title": "x86-64: IOMMU DMA Remapping Domain & IOTLB Invalidation",
+      "goal": "x86-64: IOMMU DMA Remapping Domain & IOTLB Invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-iommu-dma-remap-policy exits 0"
+      ],
+      "depends_on": [
+        "rbos-9034"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9036",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-async-event-completion",
+      "title": "NVMe: Asynchronous Event Request Completion & Event Reporting",
+      "goal": "NVMe: Asynchronous Event Request Completion & Event Reporting",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-async-event-completion exits 0"
+      ],
+      "depends_on": [
+        "rbos-9035"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9037",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dentry-negative-lookup-revalidate",
+      "title": "VFS: Dentry Negative-Lookup Caching & Invalidation Semantics",
+      "goal": "VFS: Dentry Negative-Lookup Caching & Invalidation Semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-negative-lookup-revalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-9036"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9038",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fanotify-mark-mount-filter",
+      "title": "VFS: Fanotify Mount Marks & Permission Event Delivery",
+      "goal": "VFS: Fanotify Mount Marks & Permission Event Delivery",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-mark-mount-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-9037"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9039",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-spawn-action-pipe-fd",
+      "title": "Userland: posix_spawn File Actions & CLOEXEC Error Pipe",
+      "goal": "Userland: posix_spawn File Actions & CLOEXEC Error Pipe",
+      "accept": [
+        "ops-core/verify.sh userland-posix-spawn-action-pipe-fd exits 0"
+      ],
+      "depends_on": [
+        "rbos-9038"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9040",
+      "tier": 2,
+      "layer": 5,
+      "component": "ipc-posix-shm-hugetlb-truncate",
+      "title": "IPC: POSIX SHM Hugepage Truncate & Hole-Punch Semantics",
+      "goal": "IPC: POSIX SHM Hugepage Truncate & Hole-Punch Semantics",
+      "accept": [
+        "ops-core/verify.sh ipc-posix-shm-hugetlb-truncate exits 0"
+      ],
+      "depends_on": [
+        "rbos-9039"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9041",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-smbios-dmi-table-harness",
+      "title": "QEMU: SMBIOS/DMI Table Parsing & Boot Harness",
+      "goal": "QEMU: SMBIOS/DMI Table Parsing & Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smbios-dmi-table-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9040"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9042",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-tsc-deadline-clockevent",
+      "title": "x86 TSC-deadline clockevent",
+      "goal": "x86 TSC-deadline clockevent",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-tsc-deadline-clockevent exits 0"
+      ],
+      "depends_on": [
+        "rbos-9041"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9043",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-pci-msi-x-table-program",
+      "title": "PCI MSI-X table programming",
+      "goal": "PCI MSI-X table programming",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msi-x-table-program exits 0"
+      ],
+      "depends_on": [
+        "rbos-9042"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9044",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-slab-percpu-cache-drain",
+      "title": "Slab per-CPU cache drain",
+      "goal": "Slab per-CPU cache drain",
+      "accept": [
+        "ops-core/verify.sh mm-slab-percpu-cache-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-9043"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9045",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dentry-shrinker-reclaim",
+      "title": "Dentry and inode shrinker reclaim",
+      "goal": "Dentry and inode shrinker reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-shrinker-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-9044"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9046",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-dynamic-linker-relro-relocation",
+      "title": "Dynamic linker RELRO relocation",
+      "goal": "Dynamic linker RELRO relocation",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-linker-relro-relocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9045"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9047",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-admin-queue-harness",
+      "title": "QEMU NVMe admin queue harness",
+      "goal": "QEMU NVMe admin queue harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-admin-queue-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-9046"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9048",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-pku-user-shadow-stack",
+      "title": "x86 PKU user shadow stack",
+      "goal": "x86 PKU user shadow stack",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-pku-user-shadow-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-9047"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9049",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-percpu-pagevec-drain",
+      "title": "Per-CPU Pagevec Batching and Drain-to-Buddy Reclaim",
+      "goal": "Per-CPU Pagevec Batching and Drain-to-Buddy Reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-percpu-pagevec-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-9048"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9050",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-blk-discard-request",
+      "title": "VirtIO Block DISCARD Request Support for TRIM/FITRIM",
+      "goal": "VirtIO Block DISCARD Request Support for TRIM/FITRIM",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-discard-request exits 0"
+      ],
+      "depends_on": [
+        "rbos-9049"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9051",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-writeback-dirty-inode-throttle",
+      "title": "Dirty Inode Writeback Throttling and Background Flusher",
+      "goal": "Dirty Inode Writeback Throttling and Background Flusher",
+      "accept": [
+        "ops-core/verify.sh vfs-writeback-dirty-inode-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-9050"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9052",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-rbos-mountinfo-cli",
+      "title": "Userland rbos-mountinfo Utility for Mount and Superblock Inspection",
+      "goal": "Userland rbos-mountinfo Utility for Mount and Superblock Inspection",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-mountinfo-cli exits 0"
+      ],
+      "depends_on": [
+        "rbos-9051"
       ],
       "status": "pending",
       "timeout_min": 120
