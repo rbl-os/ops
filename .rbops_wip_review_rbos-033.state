@@ -1,0 +1,61 @@
+ROUND=1
+[0m→ [0mRead sim/src/kpipe.rb [90m[offset=4490, limit=720][0m
+> reviewer · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/src/kpipe.rb [90m[limit=220][0m
+[0m✱ [0mGrep "^    to (kp_clamp_capacity|kp_ensure_count|kp_data_len|kp_clamp_data_offset|kp_is_integer|kp_bytes_valid|kp_bytes_valid_range|kp_is_valid_fd|kp_zero_list|kp_ring_normalize|kp_ring_core_valid|kp_list_set|kp_ring_capacity_safe|kp_ring_count_safe|kp_safe_saturating_add)" [90min sim/src/kpipe.rb · 18 matches[0m
+> reviewer · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/src/kpipe.rb [90m[offset=1680, limit=360][0m
+[0m→ [0mRead sim/src/kpipe.rb [90m[offset=6180, limit=520][0m
+> reviewer · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/src/kpipe.rb [90m[offset=6939, limit=930][0m
+> reviewer · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/src/kpipe.rb [90m[offset=5430, limit=290][0m
+[0m→ [0mRead sim/src/kpipe.rb [90m[offset=6674, limit=266][0m
+> reviewer · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await Promise.allSettled([\n  tools.read({path:\"/home/runner/work/ops/ops/target-repo/sim/src/kpipe.rb\", offset:4109, limit:381}),\n  tools.grep({pattern:\"^test |expect .* to (be|not be)|//|skip\", path:\"/home/runner/work/ops/ops/target-repo/sim/tests/sim-kpipe-ringbuf_test.rb\", limit:400})\n]); return r;"} 
+> reviewer · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await Promise.allSettled([\ntools.read({path:\"/home/runner/work/ops/ops/target-repo/sim/src/kpipe.rb\",offset:5720,limit:460}),\ntools.read({path:\"/home/runner/work/ops/ops/target-repo/sim/tests/sim-kpipe-ringbuf_test.rb\",offset:690,limit:700})\n]);return r;"} 
+> reviewer · deepseek-v4.1-flash-free
+[BLOCKER] Fail-open close validation: `kpipe_close_read` and `kpipe_close_write` only check `is_record` plus `read_open is no`/`write_open is no` before mutating state and returning `ok: yes`. They never call `kp_pipe_runtime_valid`, and non-boolean/missing endpoint flags bypass the `is no` guard. A malformed pipe passes `kp_service_closed_owned`'s validation failure but close still reports success. Fix: validate canonical/runtime state first and fail closed with `bad_pipe` without mutation. `sim/src/kpipe.rb:7013-7047`
+
+[BLOCKER] Non-canonical waiter acceptance / sequence hijack: `kp_service_waiter_valid` silently defaults missing `data`, `offset`, `written`, `count`, and `seq` to 0 instead of requiring canonical fields. A caller can inject a waiter with no `seq` (and missing fields) into `read_waiters`/`write_waiters`; it is accepted and produces a completion with `seq: 0`, colliding with legitimate completions and enabling ambiguous `take_completion` selection. Fix: require non-`nothing`, correctly typed canonical waiter fields and enforce unique sequence numbers. `sim/src/kpipe.rb:5446-5504` (defaults at `5463-5466`, `5473-5476`, `5483-5496`)
+
+[MAJOR] Incomplete runtime validation: `kp_pipe_runtime_valid` checks record/list existence and counters, but does not validate `next_seq`, `kind`, `last_reason`, waiter/completion list length bounds (`<= KPIPE_MAX_WAITERS`/`<= KPIPE_MAX_COMPLETIONS`), or waiter/completion entry shapes. Service paths therefore rely on ad-hoc per-entry checks and can accept oversized or malformed queues. Fix: make `kp_pipe_runtime_valid` enforce all structural invariants, not just scalar counters. `sim/src/kpipe.rb:5562-5621`
+
+[MAJOR] Non-atomic table commit / partial budget mutation: `kp_table_commit_pipe` mutates other pipes' `queued_budget`/`completion_budget` in place inside the rebuild loop (`4282-4283`) and can subsequently return `nothing` on a later pipe's negative budget (`4270`, `4277`). Callers such as `kpipe_table_write` then return the mutated normalized table on the `resource_limit` path, leaving partial state changes after a failed operation. Fix: compute all budgets into a new list first, validate everything, then commit; preserve the original table on failure. `sim/src/kpipe.rb:4208-4292` (caller rollback gap `sim/src/kpipe.rb:7500-7510`)
+
+[MAJOR] Algorithmic DoS via O(capacity)/O(table) normalization on every operation: `kp_ring_normalize` clones and deep-checks the entire ring (`kp_ring_chunks_canonical` compares every byte, `kp_ring_chunks_canonical` lines `1742-1790`; `kp_ring_clone_sealed` snapshots flat buffer plus every chunk `1865-1918`; `kp_ring_normalize` `1974-1988`). Every single-byte `kpipe_write`/`kpipe_read` copies the whole pipe (`6366-6368`, `6533-6535`), and every table operation normalizes/copies the entire table (`7462-7463`, `7602-7603`, `7746-7747`). A valid 64 KiB ring with 1-byte operations, or a 64-pipe table, causes repeated ~64K–262K element copies/checks per syscall-sized action. Fix: maintain trusted internal canonical state and validate only changed slices at mutation boundaries (or add structural versioning/immutable-style sharing), with bounded validation for untrusted ingress. `sim/src/kpipe.rb:1742-1790, 1865-1918, 1974-1988, 6366-6368, 6533-6535, 7462-7463, 7602-7603, 7746-7747`
+
+[MAJOR] Aliasable queued writer payload: `kp_pipe_write_block_owned` stores the caller's `kp057_data` list directly in the waiter record (`data: kp057_data`) rather than snapshotting it, while `kpipe_write_block` copies only the pipe, not the payload. Later servicing reads that stored list (`5720-5890`), so mutable alias semantics can mutate queued bytes after validation/budget accounting. Fix: deep/snapshot-copy payload bytes at enqueue and validate size/bytes on the snapshot. `sim/src/kpipe.rb:6906-6913` (public entry `6932-6935`)
+
+Tests are substantive, but need adversarial regressions for malformed pipe records passed to `close_read`/`close_write`, non-canonical waiters missing `seq`/fields and duplicate-sequence selection, commit-rollback preservation on `resource_limit`, and amplification/time bounds for repeated operations on max-capacity rings/tables.
+
+NEEDS_MORE_SLICES: Fail-closed canonical validation at every public boundary (close, service, waiter/completion ingress), atomic table budget commits, alias-safe waiter snapshots, and removal of per-operation full-ring/full-table copies via trusted incremental state validation.
+timestamp=2026-12-26T02:49:19.110Z level=INFO run=4cf62454 message="Sent HTTP response" http.span=136558 role=server http.method=GET http.url=/api/event http.status=200
+timestamp=2026-12-26T02:49:19.121Z level=INFO run=4cf62454 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-26T02:49:19.121Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/work/ops/ops/target-repo/.git/HEAD type=file http.span=136678 role=server
+timestamp=2026-12-26T02:49:19.124Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/.config/opencode/skill type=file role=server
+timestamp=2026-12-26T02:49:19.124Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/.config/opencode/skills type=file role=server
+timestamp=2026-12-26T02:49:19.124Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/.opencode/skill type=file role=server
+timestamp=2026-12-26T02:49:19.124Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/.opencode/skills type=file role=server
+timestamp=2026-12-26T02:49:19.126Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/CLAUDE.md type=file role=server
+timestamp=2026-12-26T02:49:19.126Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/AGENTS.md type=file role=server
+timestamp=2026-12-26T02:49:19.126Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/work/CLAUDE.md type=file role=server
+timestamp=2026-12-26T02:49:19.127Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/work/AGENTS.md type=file role=server
+timestamp=2026-12-26T02:49:19.127Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/work/ops/CLAUDE.md type=file role=server
+timestamp=2026-12-26T02:49:19.127Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/work/ops/AGENTS.md type=file role=server
+timestamp=2026-12-26T02:49:19.127Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/work/ops/ops/CLAUDE.md type=file role=server
+timestamp=2026-12-26T02:49:19.127Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/work/ops/ops/AGENTS.md type=file role=server
+timestamp=2026-12-26T02:49:19.127Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/work/ops/ops/target-repo/CLAUDE.md type=file role=server
+timestamp=2026-12-26T02:49:19.127Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/work/ops/ops/target-repo/AGENTS.md type=file role=server
+timestamp=2026-12-26T02:49:19.127Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/.config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-26T02:49:19.136Z level=INFO run=4cf62454 message="watcher stopped" path=/etc type=entries http.span=136693 role=server
+timestamp=2026-12-26T02:49:19.136Z level=INFO run=4cf62454 message="watcher stopped" path=/ type=entries http.span=136693 role=server
+timestamp=2026-12-26T02:49:19.137Z level=INFO run=4cf62454 message="watcher stopped" path=/home type=entries http.span=136694 role=server
+timestamp=2026-12-26T02:49:19.137Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner type=entries http.span=136694 role=server
+timestamp=2026-12-26T02:49:19.137Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/work type=entries http.span=136694 role=server
+timestamp=2026-12-26T02:49:19.137Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/work/ops type=entries http.span=136694 role=server
+timestamp=2026-12-26T02:49:19.137Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/work/ops/ops type=entries http.span=136694 role=server
+timestamp=2026-12-26T02:49:19.137Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/work/ops/ops/target-repo type=entries http.span=136694 role=server
+timestamp=2026-12-26T02:49:19.137Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/.config/opencode type=directory http.span=136694 role=server
+timestamp=2026-12-26T02:49:19.137Z level=INFO run=4cf62454 message="watcher stopped" path=/home/runner/.opencode type=directory http.span=136694 role=server
