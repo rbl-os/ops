@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 9478,
+  "pending": 9494,
   "completed": 30,
   "phases": [
     {
@@ -152301,6 +152301,262 @@
       ],
       "depends_on": [
         "rbos-9511"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9513",
+      "tier": 1,
+      "layer": 4,
+      "component": "ext2-block-bitmap-allocator",
+      "title": "ext2 block and inode bitmap allocator",
+      "goal": "ext2 block and inode bitmap allocator",
+      "accept": [
+        "ops-core/verify.sh ext2-block-bitmap-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-9512"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9514",
+      "tier": 1,
+      "layer": 2,
+      "component": "ahci-port-dma-recovery",
+      "title": "AHCI port DMA error recovery and reset",
+      "goal": "AHCI port DMA error recovery and reset",
+      "accept": [
+        "ops-core/verify.sh ahci-port-dma-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-9513"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9515",
+      "tier": 1,
+      "layer": 2,
+      "component": "e1000-rx-descriptor-refill",
+      "title": "e1000 RX descriptor ring refill and OOM backoff",
+      "goal": "e1000 RX descriptor ring refill and OOM backoff",
+      "accept": [
+        "ops-core/verify.sh e1000-rx-descriptor-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-9514"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9516",
+      "tier": 1,
+      "layer": 1,
+      "component": "scheduler-cfs-load-balance",
+      "title": "SMP load balancing across run queues",
+      "goal": "SMP load balancing across run queues",
+      "accept": [
+        "ops-core/verify.sh scheduler-cfs-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-9515"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9517",
+      "tier": 2,
+      "layer": 2,
+      "component": "usb-kbd-hid-report-parser",
+      "title": "USB HID report descriptor parser for boot keyboard",
+      "goal": "USB HID report descriptor parser for boot keyboard",
+      "accept": [
+        "ops-core/verify.sh usb-kbd-hid-report-parser exits 0"
+      ],
+      "depends_on": [
+        "rbos-9516"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9518",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-init-service-ordering",
+      "title": "Init service dependency ordering",
+      "goal": "Init service dependency ordering",
+      "accept": [
+        "ops-core/verify.sh userland-init-service-ordering exits 0"
+      ],
+      "depends_on": [
+        "rbos-9517"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9519",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-linuxboot-kernel-cmdline",
+      "title": "QEMU test harness kernel cmdline matrix",
+      "goal": "QEMU test harness kernel cmdline matrix",
+      "accept": [
+        "ops-core/verify.sh qemu-linuxboot-kernel-cmdline exits 0"
+      ],
+      "depends_on": [
+        "rbos-9518"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9520",
+      "tier": 1,
+      "layer": 4,
+      "component": "fat32-cluster-chain-write",
+      "title": "FAT32 cluster chain extension on write",
+      "goal": "FAT32 cluster chain extension on write",
+      "accept": [
+        "ops-core/verify.sh fat32-cluster-chain-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-9519"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9521",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-msi-vector-allocation",
+      "title": "MSI vector allocator and routing",
+      "goal": "MSI vector allocator and routing",
+      "accept": [
+        "ops-core/verify.sh x86-msi-vector-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-9520"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9522",
+      "tier": 1,
+      "layer": 2,
+      "component": "pci-ecam-mmconfig",
+      "title": "PCI ECAM configuration access",
+      "goal": "PCI ECAM configuration access",
+      "accept": [
+        "ops-core/verify.sh pci-ecam-mmconfig exits 0"
+      ],
+      "depends_on": [
+        "rbos-9521"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9523",
+      "tier": 1,
+      "layer": 2,
+      "component": "acpi-madt-ioapic-routing",
+      "title": "MADT IOAPIC and interrupt routing",
+      "goal": "MADT IOAPIC and interrupt routing",
+      "accept": [
+        "ops-core/verify.sh acpi-madt-ioapic-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-9522"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9524",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-blk-virtqueue-request",
+      "title": "Virtio block request pipeline",
+      "goal": "Virtio block request pipeline",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-virtqueue-request exits 0"
+      ],
+      "depends_on": [
+        "rbos-9523"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9525",
+      "tier": 1,
+      "layer": 4,
+      "component": "ext2-inode-block-map-read",
+      "title": "Ext2 inode block map reads",
+      "goal": "Ext2 inode block map reads",
+      "accept": [
+        "ops-core/verify.sh ext2-inode-block-map-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-9524"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9526",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-fw-cfg-boot-probe",
+      "title": "QEMU fw_cfg boot and device probe",
+      "goal": "QEMU fw_cfg boot and device probe",
+      "accept": [
+        "ops-core/verify.sh qemu-fw-cfg-boot-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-9525"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9527",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pcid-tlb-flush",
+      "title": "Tier 2 Layer 1: PCID-tagged address spaces and selective TLB invalidation",
+      "goal": "Tier 2 Layer 1: PCID-tagged address spaces and selective TLB invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-pcid-tlb-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-9526"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-9528",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-path-walk-permissions",
+      "title": "Tier 2 Layer 5: Credentialed VFS path walk with symlink and permission checks",
+      "goal": "Tier 2 Layer 5: Credentialed VFS path walk with symlink and permission checks",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk-permissions exits 0"
+      ],
+      "depends_on": [
+        "rbos-9527"
       ],
       "status": "pending",
       "timeout_min": 120
